@@ -2845,7 +2845,7 @@ function resolveImagePath(value) {
 
         };
 
-        loader.src = IMAGE_DIRECTORY + system.image;
+        loader.src = resolveImagePath(system.image);
 
       }
 
