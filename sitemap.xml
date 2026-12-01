@@ -92,8 +92,17 @@
   </url>
 
   <url>
-  <loc>https://halocyberlife.com/qibs-engineering-blog.html</loc>
+    <loc>https://halocyberlife.com/qibs-engineering-blog.html</loc>
   </url>
+
+  <url>
+    <loc>https://halocyberlife.com/blog/harmonicresonance.html</loc>
+  </url>
+
+  <url>
+    <loc>https://halocyberlife.com/blog/Rotatrix%20%7C%20Pyramids%20%26%20Hidden%20Architecture.html</loc>
+  </url>
+
   <!-- ========================================
        HALOCYBERLIFE — PATENT DOCUMENTATION
   ========================================= -->
@@ -119,6 +128,7 @@
   ========================================= -->
 
   <url>
-    <loc>https://halocyberlife.com/Privacy%20%26%20Terms.html</loc>
+    <loc>https://halocyberlife.com/privacy-terms.html</loc>
   </url>
+
 </urlset>
