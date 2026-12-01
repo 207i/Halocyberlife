@@ -2780,7 +2780,7 @@ function resolveImagePath(value) {
 
         });
 
-        image.src = IMAGE_DIRECTORY + image.dataset.src;
+        image.src = resolveImagePath(image.dataset.src);
 
       });
 
