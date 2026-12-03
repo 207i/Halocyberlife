@@ -1,19 +1,31 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- ==================================================
+  <!-- =====================================================
        HALOCYBERLIFE™
        BIOTREE™ — ARCHITECTURE INSPIRED BY LIFE
-       Original Concept: Luis Amaya
-       Website Version: 3.0
-       Digital Architectural Exhibition
-  ================================================== -->
 
-  <!-- SEO -->
+       Original Concept & Development: Luis Amaya
+       Website Version: 3.1
+       Edition: Integrated Architectural Exhibition
+       Studio Version: 1.0
+
+       PUBLIC RESEARCH PRESENTATION
+       Private engineering specifications excluded.
+
+       MASTER HTML — CONSOLIDATED EDITION
+       ===================================================== -->
+
+  <!-- =====================================================
+       SEARCH ENGINE OPTIMIZATION
+       ===================================================== -->
 
   <title>BioTree™ — Architecture Inspired by Life | HaloCyberLife</title>
 
@@ -21,7 +33,10 @@
         content="Explore BioTree™, an original biomimetic architecture concept integrating solar energy, thermal storage, atmospheric water recovery and public infrastructure.">
 
   <meta name="author" content="Luis Amaya">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <meta name="robots"
+        content="index, follow, max-image-preview:large">
+
   <meta name="theme-color" content="#050814">
 
   <link rel="canonical"
@@ -54,7 +69,7 @@
         sizes="any">
 
   <link rel="apple-touch-icon"
-        href="/images/favicons/apple-touch-icon.webp">
+        href="/images/favicons/apple-touch-icon.png">
 
   <!-- GOOGLE FONTS -->
 
@@ -97,9 +112,9 @@
     gtag('config', 'G-0HZN617CB1');
   </script>
 
-  <!-- ==================================================
+  <!-- =====================================================
        STRUCTURED DATA
-  ================================================== -->
+       ===================================================== -->
 
   <script type="application/ld+json">
   {
@@ -149,8 +164,8 @@
           "Solar architecture",
           "Thermal energy storage",
           "Atmospheric water recovery",
-          "Environmental infrastructure",
           "Climate-responsive design",
+          "Environmental infrastructure",
           "Public architecture"
         ]
       },
@@ -202,9 +217,9 @@
   }
   </script>
 
-  <!-- ==================================================
-       BIOTREE V3 — COMPLETE DESIGN SYSTEM
-  ================================================== -->
+  <!-- =====================================================
+       BIOTREE V3.1 — COMPLETE DESIGN SYSTEM
+       ===================================================== -->
 
   <style>
 
@@ -220,7 +235,7 @@
       --bt-muted: #aab3c8;
       --bt-secondary: #899aab;
       --bt-blue: #7dd3fc;
-      --bt-line: rgba(52, 211, 153, .20);
+      --bt-line: rgba(52,211,153,.20);
       --bt-font: 'Inter', sans-serif;
       --bt-display: 'Michroma', sans-serif;
     }
@@ -250,18 +265,21 @@
     }
 
     .bt-main a:focus-visible,
-    .bt-main button:focus-visible {
+    .bt-main button:focus-visible,
+    .bt-main summary:focus-visible {
       outline: 2px solid var(--bt-mint);
-      outline-offset: 5px;
+      outline-offset: 4px;
     }
 
     .bt-main section[id] {
       scroll-margin-top: 100px;
     }
 
-    /* HEADER COMPATIBILITY */
+    /* =====================================================
+       HALOCYBERLIFE HEADER COMPATIBILITY
+       ===================================================== */
 
-    .neon-header .logo-pair {
+    .biotree-page .neon-header .logo-pair {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -270,7 +288,7 @@
       overflow: hidden;
     }
 
-    .neon-header .halo-color-logo {
+    .biotree-page .neon-header .halo-color-logo {
       display: block;
       width: 120px;
       height: 120px;
@@ -281,17 +299,19 @@
       filter: none;
     }
 
-    .neon-link.color-projects {
+    .biotree-page .neon-link.color-projects {
       color: #34d399;
       border-color: #34d399;
     }
 
-    .color-rpas {
+    .biotree-page .color-rpas {
       color: #7c5cff;
-      text-shadow: 0 0 10px rgba(124, 92, 255, .7);
+      text-shadow: 0 0 10px rgba(124,92,255,.7);
     }
 
-    /* GENERAL LAYOUT */
+    /* =====================================================
+       GENERAL LAYOUT
+       ===================================================== */
 
     .bt-container {
       width: min(1440px, calc(100% - 48px));
@@ -299,7 +319,7 @@
     }
 
     .bt-section {
-      padding: 85px 0;
+      padding: 75px 0;
     }
 
     .bt-kicker {
@@ -307,7 +327,7 @@
       color: var(--bt-mint);
       font-size: .72rem;
       font-weight: 600;
-      letter-spacing: .19em;
+      letter-spacing: .16em;
       text-transform: uppercase;
       line-height: 1.7;
     }
@@ -354,7 +374,7 @@
       padding: 13px 23px;
       border: 1px solid var(--bt-green);
       border-radius: 7px;
-      background: rgba(52, 211, 153, .08);
+      background: rgba(52,211,153,.08);
       color: var(--bt-mint);
       font-size: .82rem;
       font-weight: 600;
@@ -365,18 +385,23 @@
     }
 
     .bt-button:hover {
-      background: rgba(52, 211, 153, .17);
+      background: rgba(52,211,153,.17);
       border-color: var(--bt-mint);
+    }
+
+    .bt-button:disabled {
+      opacity: .5;
+      cursor: default;
     }
 
     .bt-button-gold {
       border-color: var(--bt-bronze);
       color: var(--bt-gold);
-      background: rgba(214, 173, 120, .05);
+      background: rgba(214,173,120,.05);
     }
 
     .bt-button-gold:hover {
-      background: rgba(214, 173, 120, .12);
+      background: rgba(214,173,120,.12);
       border-color: var(--bt-gold);
     }
 
@@ -386,7 +411,7 @@
       line-height: 1.8;
     }
 
-    /* BREADCRUMBS */
+    /* BREADCRUMB */
 
     .bt-breadcrumb {
       padding: 24px 0;
@@ -408,9 +433,9 @@
       margin-inline: 7px;
     }
 
-    /* ==================================================
+    /* =====================================================
        CINEMATIC HERO
-    ================================================== */
+       ===================================================== */
 
     .bt-hero {
       position: relative;
@@ -444,13 +469,13 @@
       background:
         linear-gradient(
           180deg,
-          rgba(5, 8, 20, .30),
-          rgba(5, 8, 20, .68) 60%,
+          rgba(5,8,20,.30),
+          rgba(5,8,20,.68) 60%,
           #050814
         ),
         radial-gradient(
           ellipse at top,
-          rgba(52, 211, 153, .12),
+          rgba(52,211,153,.12),
           transparent 65%
         );
     }
@@ -467,15 +492,20 @@
       line-height: 1.2;
       letter-spacing: -.035em;
       color: var(--bt-mint);
-      background: linear-gradient(
-        110deg,
-        #34d399,
-        #c9f9e6,
-        #d6ad78
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
+    }
+
+    @supports (background-clip: text) {
+      .bt-hero h1 {
+        background: linear-gradient(
+          110deg,
+          #34d399,
+          #c9f9e6,
+          #d6ad78
+        );
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+      }
     }
 
     .bt-hero h2 {
@@ -509,7 +539,7 @@
       padding: 9px 17px;
       border: 1px solid var(--bt-line);
       border-radius: 30px;
-      background: rgba(5, 8, 20, .65);
+      background: rgba(5,8,20,.65);
       color: var(--bt-mint);
       font-size: .73rem;
       line-height: 1.6;
@@ -528,9 +558,10 @@
       margin: 22px 0 0;
       color: var(--bt-secondary);
       font-size: .7rem;
+      line-height: 1.7;
     }
 
-    /* SECTION NAVIGATION */
+    /* EXHIBITION SECTION NAVIGATION */
 
     .bt-index {
       display: flex;
@@ -553,9 +584,9 @@
       color: var(--bt-mint);
     }
 
-    /* ==================================================
+    /* =====================================================
        ARCHITECTURAL GALLERY
-    ================================================== */
+       ===================================================== */
 
     .bt-gallery {
       overflow: hidden;
@@ -646,7 +677,7 @@
       z-index: 2;
       padding: 9px 11px;
       border-radius: 5px;
-      background: rgba(5, 8, 20, .88);
+      background: rgba(5,8,20,.88);
       color: var(--bt-mint);
       font-size: .64rem;
       letter-spacing: .08em;
@@ -659,7 +690,7 @@
       z-index: 3;
       min-height: 38px;
       padding: 9px 13px;
-      background: rgba(5, 8, 20, .93);
+      background: rgba(5,8,20,.93);
       color: var(--bt-mint);
       border: 1px solid var(--bt-line);
       border-radius: 6px;
@@ -667,19 +698,11 @@
       cursor: pointer;
     }
 
-    .bt-viewport:fullscreen,
-    .bt-viewport.bt-expanded {
+    .bt-viewport:fullscreen {
       width: 100%;
       height: 100%;
       min-height: 0;
       background: #050814;
-    }
-
-    .bt-viewport.bt-expanded {
-      position: fixed;
-      inset: 0;
-      z-index: 99999;
-      height: 100dvh;
     }
 
     .bt-gallery-info {
@@ -709,9 +732,9 @@
     }
 
     .bt-gallery-button {
-      min-height: 52px;
+      min-height: 48px;
       padding: 12px 9px;
-      border: 1px solid rgba(255, 255, 255, .09);
+      border: 1px solid rgba(255,255,255,.09);
       border-radius: 7px;
       background: var(--bt-deep);
       color: var(--bt-muted);
@@ -724,7 +747,7 @@
     .bt-gallery-button[aria-pressed="true"] {
       color: var(--bt-mint);
       border-color: var(--bt-green);
-      background: rgba(52, 211, 153, .08);
+      background: rgba(52,211,153,.08);
     }
 
     .bt-gallery-status {
@@ -734,13 +757,208 @@
       line-height: 1.7;
     }
 
-    /* ==================================================
+    /* =====================================================
+       BIOTREE STUDIO — EMBEDDED 3D EXHIBITION
+       ===================================================== */
+
+    #studio {
+      background:
+        radial-gradient(
+          ellipse at 50% 0%,
+          rgba(52,211,153,.055),
+          transparent 70%
+        );
+    }
+
+    #studio .bt3d-shell {
+      overflow: hidden;
+      border: 1px solid rgba(52,211,153,.25);
+      border-radius: 18px;
+      background: var(--bt-panel);
+      box-shadow: 0 20px 60px rgba(0,0,0,.22);
+    }
+
+    #studio .bt3d-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding: 22px;
+      border-bottom: 1px solid var(--bt-line);
+    }
+
+    #studio .bt3d-header h3 {
+      margin: 0;
+      color: var(--bt-mint);
+      font-size: 1rem;
+    }
+
+    #studio .bt3d-layout {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) 265px;
+      align-items: stretch;
+    }
+
+    #studio .bt3d-stage {
+      position: relative;
+      min-width: 0;
+      height: clamp(400px,68vh,800px);
+      overflow: hidden;
+      background: #101d2c;
+    }
+
+    #studio .bt3d-canvas {
+      position: absolute;
+      inset: 0;
+    }
+
+    #studio .bt3d-canvas canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    #studio .bt3d-cover {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
+      overflow: auto;
+      background:
+        linear-gradient(
+          rgba(5,8,20,.35),
+          rgba(5,8,20,.92)
+        ),
+        url('/images/BioTree/Futuristic%20BioTree%20Night%20Plaza.png')
+        center / cover,
+        #101d2c;
+    }
+
+    #studio .bt3d-cover-copy {
+      max-width: 470px;
+      padding: 28px;
+      border: 1px solid var(--bt-line);
+      border-radius: 14px;
+      background: rgba(5,8,20,.85);
+      backdrop-filter: blur(12px);
+    }
+
+    #studio .bt3d-cover h3 {
+      margin: 0 0 14px;
+      color: var(--bt-mint);
+      font-family: var(--bt-display);
+      font-size: 1.3rem;
+      line-height: 1.7;
+    }
+
+    #studio .bt3d-cover p {
+      color: var(--bt-muted);
+      font-size: .85rem;
+      line-height: 1.8;
+    }
+
+    #studio .bt3d-cover .bt-kicker {
+      color: var(--bt-gold);
+    }
+
+    #studio .bt3d-sidebar {
+      min-width: 0;
+      max-height: clamp(400px,68vh,800px);
+      padding: 20px;
+      overflow-y: auto;
+      border-left: 1px solid var(--bt-line);
+    }
+
+    #studio .bt3d-sidebar h4 {
+      margin: 18px 0 12px;
+      color: var(--bt-gold);
+      font-size: .8rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    #studio .bt3d-buttons {
+      display: grid;
+      gap: 8px;
+    }
+
+    #studio .bt3d-button {
+      width: 100%;
+      min-height: 42px;
+      padding: 10px 12px;
+      border: 1px solid var(--bt-line);
+      border-radius: 7px;
+      background: var(--bt-deep);
+      color: var(--bt-muted);
+      font-size: .8rem;
+      line-height: 1.5;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    #studio .bt3d-button:hover,
+    #studio .bt3d-button[aria-pressed="true"] {
+      color: var(--bt-mint);
+      border-color: var(--bt-green);
+      background: rgba(52,211,153,.09);
+    }
+
+    #studio .bt3d-button:disabled {
+      opacity: .45;
+      cursor: default;
+    }
+
+    #studio .bt3d-button:disabled:hover {
+      border-color: var(--bt-line);
+      background: var(--bt-deep);
+      color: var(--bt-muted);
+    }
+
+    #studio .bt3d-footer {
+      padding: 22px;
+      border-top: 1px solid var(--bt-line);
+      background: var(--bt-deep);
+    }
+
+    #studio .bt3d-footer h3 {
+      margin: 0 0 10px;
+      color: var(--bt-mint);
+      font-size: 1.2rem;
+    }
+
+    #studio .bt3d-footer p:not(.bt-kicker) {
+      color: var(--bt-muted);
+      font-size: .85rem;
+      line-height: 1.8;
+    }
+
+    #studio .bt3d-stage:fullscreen {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+    }
+
+    #studio .bt3d-fullscreen {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      width: auto;
+      background: rgba(5,8,20,.92);
+    }
+
+    /* =====================================================
        BIOLOGICAL ANATOMY EXPLORER
-    ================================================== */
+       ===================================================== */
 
     .bt-anatomy-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0,1fr) minmax(0,1fr);
       gap: 24px;
       align-items: start;
     }
@@ -774,7 +992,9 @@
 
     .bt-diagram .bt-organ.is-highlighted {
       opacity: 1;
-      filter: drop-shadow(0 0 6px rgba(110, 231, 183, .6));
+      filter: drop-shadow(
+        0 0 6px rgba(110,231,183,.6)
+      );
     }
 
     .bt-diagram-caption {
@@ -796,7 +1016,7 @@
 
     .bt-organ-controls {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2,minmax(0,1fr));
       gap: 10px;
     }
 
@@ -806,7 +1026,7 @@
       gap: 10px;
       min-height: 52px;
       padding: 12px;
-      border: 1px solid rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255,255,255,.08);
       border-radius: 7px;
       background: var(--bt-deep);
       color: var(--bt-muted);
@@ -821,14 +1041,14 @@
       height: 9px;
       flex-shrink: 0;
       border-radius: 50%;
-      background: var(--organ-color, #34d399);
+      background: var(--organ-color,#34d399);
     }
 
     .bt-organ-button:hover,
     .bt-organ-button[aria-pressed="true"] {
-      border-color: var(--organ-color, #34d399);
+      border-color: var(--organ-color,#34d399);
       color: var(--bt-text);
-      background: rgba(52, 211, 153, .05);
+      background: rgba(52,211,153,.05);
     }
 
     .bt-organ-description {
@@ -882,19 +1102,19 @@
       line-height: 1.8;
     }
 
-    /* ==================================================
+    /* =====================================================
        ENGINEERING FEATURE CARDS
-    ================================================== */
+       ===================================================== */
 
     .bt-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(3,minmax(0,1fr));
       gap: 20px;
     }
 
     .bt-card {
       padding: 28px;
-      border: 1px solid rgba(255, 255, 255, .09);
+      border: 1px solid rgba(255,255,255,.09);
       border-radius: 13px;
       background: var(--bt-panel);
     }
@@ -922,7 +1142,9 @@
       line-height: 1.85;
     }
 
-    /* CLIMATE PROTECTION */
+    /* =====================================================
+       CLIMATE RESPONSIVE DESIGN
+       ===================================================== */
 
     .bt-climate-section {
       border-top: 1px solid var(--bt-line);
@@ -930,7 +1152,7 @@
       background:
         radial-gradient(
           ellipse at 0% 50%,
-          rgba(214, 173, 120, .08),
+          rgba(214,173,120,.08),
           transparent 55%
         ),
         var(--bt-deep);
@@ -938,13 +1160,13 @@
 
     .bt-climate-layout {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2,minmax(0,1fr));
       gap: 22px;
     }
 
     .bt-climate-card {
       padding: 35px;
-      border: 1px solid rgba(214, 173, 120, .25);
+      border: 1px solid rgba(214,173,120,.25);
       border-radius: 14px;
       background: #101725;
     }
@@ -971,15 +1193,15 @@
       margin: 30px 0 0;
       padding: 25px;
       border-left: 3px solid var(--bt-green);
-      background: rgba(52, 211, 153, .045);
+      background: rgba(52,211,153,.045);
       color: var(--bt-mint);
       font-size: 1rem;
       line-height: 1.85;
     }
 
-    /* ==================================================
+    /* =====================================================
        ARCHITECTURAL FEATURE IMAGES
-    ================================================== */
+       ===================================================== */
 
     .bt-feature {
       display: grid;
@@ -988,7 +1210,7 @@
       gap: 35px;
       margin-bottom: 30px;
       padding: 25px;
-      border: 1px solid rgba(255, 255, 255, .09);
+      border: 1px solid rgba(255,255,255,.09);
       border-radius: 16px;
       background: var(--bt-panel);
     }
@@ -999,7 +1221,7 @@
 
     .bt-feature h3 {
       margin: 0 0 18px;
-      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+      font-size: clamp(1.3rem,2.5vw,1.9rem);
       line-height: 1.55;
     }
 
@@ -1037,22 +1259,22 @@
       background:
         radial-gradient(
           ellipse at center,
-          rgba(52, 211, 153, .07),
+          rgba(52,211,153,.07),
           transparent
         );
     }
 
-    /* APPLICATIONS */
+    /* COMMUNITY APPLICATIONS */
 
     .bt-application-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2,minmax(0,1fr));
       gap: 24px;
     }
 
     .bt-application {
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, .09);
+      border: 1px solid rgba(255,255,255,.09);
       border-radius: 14px;
       background: var(--bt-panel);
     }
@@ -1078,94 +1300,15 @@
       line-height: 1.85;
     }
 
-    /* ==================================================
-       3D STUDIO ENTRY
-    ================================================== */
-
-    .bt-studio {
-      position: relative;
-      overflow: hidden;
-      padding: 65px 35px;
-      border: 1px solid var(--bt-line);
-      border-radius: 20px;
-      background:
-        radial-gradient(
-          ellipse at top,
-          rgba(52, 211, 153, .12),
-          transparent 65%
-        ),
-        #0b1322;
-      text-align: center;
-    }
-
-    .bt-studio-emblem {
-      width: 95px;
-      height: 95px;
-      margin: 0 auto 25px;
-      display: grid;
-      place-items: center;
-      border-radius: 18px;
-      border: 1px solid var(--bt-line);
-      color: var(--bt-mint);
-      background: rgba(52, 211, 153, .04);
-    }
-
-    .bt-studio-emblem svg {
-      width: 58px;
-      height: 58px;
-    }
-
-    .bt-studio h2 {
-      margin: 0 0 20px;
-      color: var(--bt-mint);
-      font-family: var(--bt-display);
-      font-size: clamp(1.5rem, 4vw, 3rem);
-      line-height: 1.5;
-      font-weight: 400;
-    }
-
-    .bt-studio-intro {
-      max-width: 750px;
-      margin: 0 auto;
-      color: var(--bt-muted);
-      line-height: 1.9;
-    }
-
-    .bt-studio-features {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      max-width: 900px;
-      gap: 15px;
-      margin: 35px auto;
-    }
-
-    .bt-studio-features div {
-      padding: 23px 12px;
-      border: 1px solid var(--bt-line);
-      border-radius: 9px;
-      background: rgba(5, 8, 20, .5);
-    }
-
-    .bt-studio-features strong {
-      display: block;
-      color: var(--bt-gold);
-      margin-bottom: 9px;
-      font-size: 1rem;
-    }
-
-    .bt-studio-features span {
-      color: var(--bt-muted);
-      font-size: .75rem;
-      line-height: 1.6;
-    }
-
-    /* ENGINEERING NOTICE */
+    /* =====================================================
+       RESEARCH TRANSPARENCY
+       ===================================================== */
 
     .bt-notice {
       padding: 35px;
       border-left: 3px solid var(--bt-green);
       border-radius: 0 12px 12px 0;
-      background: rgba(52, 211, 153, .04);
+      background: rgba(52,211,153,.04);
     }
 
     .bt-notice h2 {
@@ -1198,7 +1341,7 @@
       max-width: 950px;
       margin: 0 auto 22px;
       font-family: var(--bt-display);
-      font-size: clamp(1.25rem, 3.5vw, 2.3rem);
+      font-size: clamp(1.25rem,3.5vw,2.3rem);
       font-weight: 400;
       line-height: 1.7;
       color: var(--bt-mint);
@@ -1210,34 +1353,42 @@
       line-height: 1.9;
     }
 
-    /* ==================================================
-       RESPONSIVE DESIGN
-    ================================================== */
+    /* =====================================================
+       RESPONSIVE TABLET
+       ===================================================== */
 
     @media (max-width: 1050px) {
 
       .bt-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2,minmax(0,1fr));
       }
 
       .bt-gallery-controls {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(3,minmax(0,1fr));
       }
 
       .bt-anatomy-panel {
         padding: 17px;
       }
 
+      #studio .bt3d-layout {
+        grid-template-columns: minmax(0,1fr) 225px;
+      }
+
     }
+
+    /* =====================================================
+       RESPONSIVE MOBILE
+       ===================================================== */
 
     @media (max-width: 768px) {
 
-      .neon-header .logo-pair {
+      .biotree-page .neon-header .logo-pair {
         width: 85px;
         height: 65px;
       }
 
-      .neon-header .halo-color-logo {
+      .biotree-page .neon-header .halo-color-logo {
         width: 85px;
         height: 85px;
       }
@@ -1266,7 +1417,8 @@
 
       .bt-anatomy-layout,
       .bt-climate-layout,
-      .bt-feature {
+      .bt-feature,
+      .bt-application-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1279,22 +1431,28 @@
         order: 0;
       }
 
-      .bt-application-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .bt-studio-features {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .bt-studio {
-        padding: 45px 20px;
-      }
-
       .bt-card,
       .bt-climate-card,
       .bt-notice {
         padding: 23px;
+      }
+
+      #studio .bt3d-layout {
+        grid-template-columns: 1fr;
+      }
+
+      #studio .bt3d-stage {
+        height: clamp(400px,60vh,650px);
+      }
+
+      #studio .bt3d-sidebar {
+        max-height: none;
+        border-left: none;
+        border-top: 1px solid var(--bt-line);
+      }
+
+      #studio .bt3d-buttons {
+        grid-template-columns: repeat(2,minmax(0,1fr));
       }
 
     }
@@ -1306,7 +1464,7 @@
       }
 
       .bt-gallery-controls {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2,minmax(0,1fr));
       }
 
       .bt-viewport-label {
@@ -1342,7 +1500,26 @@
         padding: 19px;
       }
 
+      #studio .bt3d-cover {
+        padding: 12px;
+      }
+
+      #studio .bt3d-cover-copy {
+        padding: 19px;
+      }
+
+      #studio .bt3d-cover h3 {
+        font-size: 1.05rem;
+      }
+
+      #studio .bt3d-header,
+      #studio .bt3d-footer {
+        padding: 17px;
+      }
+
     }
+
+    /* ACCESSIBILITY */
 
     @media (prefers-reduced-motion: reduce) {
 
@@ -1359,6 +1536,22 @@
 
   </style>
 
+  <!-- =====================================================
+       THREE.JS — PINNED PUBLIC STUDIO DEPENDENCIES
+
+       Modules are imported by biotree-studio.js
+       only when the visitor launches the 3D model.
+       ===================================================== -->
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+
 </head>
 
 <body class="biotree-page">
@@ -1367,9 +1560,9 @@
     Skip to content
   </a>
 
-  <!-- ==================================================
+  <!-- =====================================================
        ORIGINAL HALOCYBERLIFE HEADER
-  ================================================== -->
+       ===================================================== -->
 
   <header class="neon-header">
 
@@ -1383,7 +1576,9 @@
 
           <img src="/images/logo_v4_2.webp"
                alt="HaloCyberLife logo"
-               class="neon-logo main-logo halo-color-logo">
+               class="neon-logo main-logo halo-color-logo"
+               width="120"
+               height="120">
 
         </div>
 
@@ -1441,15 +1636,16 @@
 
   </header>
 
-  <!-- ==================================================
-       MAIN EXHIBITION
-  ================================================== -->
+  <!-- =====================================================
+       MAIN BIOTREE EXHIBITION
+       ===================================================== -->
 
   <main id="main-content" class="bt-main">
 
     <!-- CINEMATIC HERO -->
 
-    <section class="bt-hero">
+    <section class="bt-hero"
+             aria-labelledby="bt-main-title">
 
       <img class="bt-hero-image"
            id="bt-hero-image"
@@ -1464,38 +1660,43 @@
           HaloCyberLife™ · Original Innovation
         </p>
 
-        <h1>BioTree™</h1>
+        <h1 id="bt-main-title">BioTree™</h1>
 
         <h2>Architecture Inspired by Life.</h2>
 
         <p class="bt-hero-tagline">
-          One Tree. Multiple Systems. One Integrated Organism.
+          One Tree. Multiple Systems.
+          One Integrated Organism.
         </p>
 
         <p class="bt-hero-description">
 
-          What if public infrastructure could be designed
-          with the interconnected logic of a living organism?
+          What if public infrastructure could be
+          designed with the interconnected logic
+          of a living organism?
 
-          BioTree explores a new architectural language
-          where renewable energy, thermal storage,
-          atmospheric water recovery, environmental
-          intelligence and human-centered services
-          come together within one structure.
+          BioTree explores a new architectural
+          language where renewable energy,
+          thermal storage, atmospheric water
+          recovery, environmental intelligence
+          and human-centered services come
+          together within one structure.
 
         </p>
 
         <div class="bt-actions">
 
-          <a href="#anatomy" class="bt-button">
+          <a href="#studio" class="bt-button">
+            Explore BioTree Studio
+          </a>
+
+          <a href="#anatomy"
+             class="bt-button bt-button-gold">
             Discover the Anatomy
           </a>
 
-          <a href="#studio" class="bt-button bt-button-gold">
-            BioTree Studio
-          </a>
-
-          <a href="#gallery" class="bt-button bt-button-gold">
+          <a href="#gallery"
+             class="bt-button bt-button-gold">
             Architectural Gallery
           </a>
 
@@ -1516,15 +1717,17 @@
 
     <!-- EXHIBITION NAVIGATION -->
 
-    <nav class="bt-index" aria-label="BioTree sections">
+    <nav class="bt-index"
+         aria-label="BioTree sections">
 
+      <a href="#studio">3D Studio</a>
       <a href="#gallery">Architecture</a>
       <a href="#anatomy">Anatomy</a>
       <a href="#systems">Engineering</a>
       <a href="#climate">Climate Resilience</a>
       <a href="#experience">Public Experience</a>
       <a href="#applications">Applications</a>
-      <a href="#studio">3D Studio</a>
+      <a href="#research">Research</a>
 
     </nav>
 
@@ -1543,9 +1746,298 @@
 
     </nav>
 
-    <!-- ==================================================
+    <!-- =====================================================
+         BIOTREE STUDIO V1.0
+
+         THE SINGLE EMBEDDED 3D EXHIBITION
+
+         Model:
+         /assets/biotree/biotree-public.glb
+
+         Rendering engine:
+         /biotree-studio.js
+
+         Private Blender master must never be uploaded.
+         ===================================================== -->
+
+    <section id="studio" class="bt-section">
+
+      <div class="bt-container">
+
+        <div class="bt-heading">
+
+          <p class="bt-kicker">
+            01 / Interactive Digital Exhibition
+          </p>
+
+          <h2>BioTree Studio™</h2>
+
+          <p>
+            Explore the architecture. Discover its anatomy.
+            Experience the relationship between nature,
+            engineering and environmental intelligence.
+          </p>
+
+        </div>
+
+        <div class="bt3d-shell" id="bt3d-shell">
+
+          <div class="bt3d-header">
+
+            <h3>
+              HALOCYBERLIFE™ / BIOTREE STUDIO
+            </h3>
+
+            <span class="bt-small">
+              PUBLIC EXHIBITION · V1.0
+            </span>
+
+          </div>
+
+          <div class="bt3d-layout">
+
+            <!-- 3D VIEWPORT -->
+
+            <div class="bt3d-stage" id="bt3d-stage">
+
+              <div id="bt3d-canvas"
+                   class="bt3d-canvas"
+                   aria-label="Interactive BioTree 3D model">
+              </div>
+
+              <!-- MODEL LOADING COVER -->
+
+              <div id="bt3d-cover"
+                   class="bt3d-cover">
+
+                <div class="bt3d-cover-copy">
+
+                  <p class="bt-kicker">
+                    Architecture Inspired by Life
+                  </p>
+
+                  <h3>Enter the BioTree Experience</h3>
+
+                  <p id="bt3d-load-message"
+                     role="status">
+
+                    The public 3D model is being prepared.
+                    Interactive exploration will become
+                    available when the model is released.
+
+                  </p>
+
+                  <!--
+                    PUBLIC MODEL RELEASE SWITCH
+
+                    KEEP FALSE UNTIL:
+
+                    1. Public model is sanitized.
+                    2. GLB is uploaded.
+                    3. Viewer has been tested.
+                    4. Public release is approved.
+
+                    Change to true after validation.
+                  -->
+
+                  <button
+                    id="bt3d-launch"
+                    type="button"
+                    class="bt-button"
+                    data-model-ready="false"
+                    hidden>
+
+                    Launch Interactive 3D
+
+                  </button>
+
+                  <noscript>
+
+                    <p>
+                      JavaScript is required for
+                      interactive 3D exploration.
+                    </p>
+
+                  </noscript>
+
+                </div>
+
+              </div>
+
+              <button
+                id="bt3d-fullscreen"
+                class="bt3d-button bt3d-fullscreen"
+                type="button"
+                disabled>
+
+                Fullscreen
+
+              </button>
+
+            </div>
+
+            <!-- STUDIO CONTROL CENTER -->
+
+            <aside class="bt3d-sidebar"
+                   aria-label="BioTree Studio controls">
+
+              <p class="bt-kicker">
+                Control Center
+              </p>
+
+              <h4>Environment</h4>
+
+              <div class="bt3d-buttons">
+
+                <button type="button"
+                        class="bt3d-button"
+                        data-bt-light="day"
+                        aria-pressed="true"
+                        disabled>
+
+                  Daylight
+
+                </button>
+
+                <button type="button"
+                        class="bt3d-button"
+                        data-bt-light="blue"
+                        aria-pressed="false"
+                        disabled>
+
+                  Blue Hour
+
+                </button>
+
+                <button type="button"
+                        class="bt3d-button"
+                        data-bt-light="night"
+                        aria-pressed="false"
+                        disabled>
+
+                  Night
+
+                </button>
+
+              </div>
+
+              <h4>System Discovery</h4>
+
+              <div class="bt3d-buttons"
+                   id="bt3d-systems">
+
+                <button class="bt3d-button"
+                        type="button"
+                        disabled>
+
+                  Complete BioTree
+
+                </button>
+
+              </div>
+
+              <h4>Camera</h4>
+
+              <div class="bt3d-buttons">
+
+                <button id="bt3d-reset"
+                        class="bt3d-button"
+                        type="button"
+                        disabled>
+
+                  Reset Camera
+
+                </button>
+
+                <button id="bt3d-rotate"
+                        class="bt3d-button"
+                        type="button"
+                        aria-pressed="false"
+                        disabled>
+
+                  Auto Rotate
+
+                </button>
+
+              </div>
+
+              <p class="bt-small">
+                Drag to rotate. Scroll or pinch to zoom.
+                Right-drag or use two fingers to pan.
+              </p>
+
+            </aside>
+
+          </div>
+
+          <!-- SELECTED SYSTEM INFORMATION -->
+
+          <div class="bt3d-footer">
+
+            <p class="bt-kicker">
+              System Information
+            </p>
+
+            <h3 id="bt3d-title">
+              Integrated Architecture
+            </h3>
+
+            <p id="bt3d-description"
+               aria-live="polite">
+
+              Explore the relationship between the
+              proposed architectural and environmental
+              systems of BioTree.
+
+            </p>
+
+            <p class="bt-small"
+               id="bt3d-status"
+               role="status">
+
+              Public 3D model pending release.
+
+            </p>
+
+          </div>
+
+        </div>
+
+        <p class="bt-small">
+
+          BioTree Studio presents a simplified conceptual
+          model. Visualization does not demonstrate physical
+          performance or construction readiness.
+          The exhibition does not control physical equipment
+          or collect biometric credentials.
+
+        </p>
+
+        <div class="bt-actions">
+
+          <a href="#anatomy"
+             class="bt-button bt-button-gold">
+
+            Explore the Biological Anatomy
+
+          </a>
+
+          <a href="#gallery"
+             class="bt-button bt-button-gold">
+
+            View Architectural Perspectives
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =====================================================
          ARCHITECTURAL GALLERY
-    ================================================== -->
+         ===================================================== -->
 
     <section id="gallery" class="bt-section">
 
@@ -1553,16 +2045,19 @@
 
         <div class="bt-heading">
 
-          <p class="bt-kicker">01 / Architectural Exhibition</p>
+          <p class="bt-kicker">
+            02 / Architectural Exhibition
+          </p>
 
           <h2>Nature Meets Engineering</h2>
 
           <p>
-            Explore the evolving visual identity of BioTree,
-            from its photovoltaic canopy to its illuminated
-            public spaces. Concept imagery communicates the
-            architectural vision rather than a finalized
-            engineering configuration.
+            Explore the evolving visual identity
+            of BioTree, from its photovoltaic
+            canopy to its illuminated public spaces.
+            Concept imagery communicates the
+            architectural vision rather than
+            a finalized engineering configuration.
           </p>
 
         </div>
@@ -1571,23 +2066,31 @@
 
           <div class="bt-gallery-header">
 
-            <h3>HaloCyberLife Architectural Explorer</h3>
+            <h3>
+              HaloCyberLife Architectural Explorer
+            </h3>
 
-            <span>BioTree™ / Concept Gallery</span>
+            <span>
+              BioTree™ / Concept Gallery
+            </span>
 
           </div>
 
-          <div id="bt-viewport" class="bt-viewport">
+          <div id="bt-viewport"
+               class="bt-viewport">
 
             <img id="bt-preview"
                  alt="BioTree architectural visualization"
                  hidden>
 
-            <div id="bt-placeholder" class="bt-placeholder">
+            <div id="bt-placeholder"
+                 class="bt-placeholder">
 
               <div class="bt-placeholder-symbol"
                    aria-hidden="true">
+
                 BT
+
               </div>
 
               <h3 id="bt-placeholder-title">
@@ -1616,16 +2119,21 @@
             </button>
 
             <noscript>
+
               <p class="bt-small">
-                Enable JavaScript to explore the image gallery.
+                Enable JavaScript to explore
+                the image gallery.
               </p>
+
             </noscript>
 
           </div>
 
           <div class="bt-gallery-info">
 
-            <p class="bt-kicker">Architectural Perspective</p>
+            <p class="bt-kicker">
+              Architectural Perspective
+            </p>
 
             <h3 id="bt-gallery-title">
               Complete Exterior
@@ -1657,9 +2165,9 @@
 
     </section>
 
-    <!-- ==================================================
-         BIOTREE — ANATOMY INSPIRED BY LIFE
-    ================================================== -->
+    <!-- =====================================================
+         BIOLOGICAL ANATOMY
+         ===================================================== -->
 
     <section id="anatomy" class="bt-section">
 
@@ -1667,17 +2175,23 @@
 
         <div class="bt-heading">
 
-          <p class="bt-kicker">02 / Biological Architecture</p>
+          <p class="bt-kicker">
+            03 / Biological Architecture
+          </p>
 
           <h2>The Anatomy of BioTree™</h2>
 
           <p>
+
             Nature organizes complex functions through
             interconnected but specialized systems.
+
             BioTree investigates how that principle
             could inform environmental architecture.
+
             Select an anatomical system to discover
             its proposed purpose.
+
           </p>
 
         </div>
@@ -1687,9 +2201,11 @@
           <div class="bt-anatomy-visual">
 
             <!--
-              SIMPLIFIED PUBLIC ANATOMY DIAGRAM
-              Not a technical drawing.
-              No confidential dimensions or routing data.
+              SIMPLIFIED PUBLIC ANATOMY ILLUSTRATION
+
+              Not to scale.
+              Not an engineering or construction drawing.
+              Private dimensions and routing excluded.
             -->
 
             <svg class="bt-diagram"
@@ -1703,11 +2219,12 @@
               </title>
 
               <desc id="bt-diagram-desc">
-                A conceptual tree-shaped structure with
-                photovoltaic leaves, a central thermal
-                heart, independent air and water systems,
-                a structural framework and underground
-                utility infrastructure.
+                Conceptual tree-shaped architecture
+                featuring photovoltaic leaves,
+                central thermal storage,
+                independent air and water systems,
+                structural support and
+                underground utilities.
               </desc>
 
               <defs>
@@ -1736,6 +2253,7 @@
                 <path d="M30 260 H470"/>
                 <path d="M30 340 H470"/>
                 <path d="M30 420 H470"/>
+
                 <path d="M250 25 V460"
                       stroke-dasharray="4 6"/>
 
@@ -1743,7 +2261,8 @@
 
               <!-- ROOTS -->
 
-              <g class="bt-organ" data-organ="roots">
+              <g class="bt-organ"
+                 data-organ="roots">
 
                 <rect x="95" y="365"
                       width="310" height="88"
@@ -1778,20 +2297,15 @@
                  stroke-linecap="round">
 
                 <path d="M160 350 Q238 250 225 145 Q190 105 80 75"/>
-
                 <path d="M190 350 Q245 245 235 145 Q210 90 155 55"/>
-
                 <path d="M220 350 Q249 245 246 145 V45"/>
-
                 <path d="M280 350 Q251 245 254 145 V45"/>
-
                 <path d="M310 350 Q255 245 265 145 Q290 90 345 55"/>
-
                 <path d="M340 350 Q262 250 275 145 Q310 105 420 75"/>
 
               </g>
 
-              <!-- LEAVES -->
+              <!-- PHOTOVOLTAIC LEAVES -->
 
               <g class="bt-organ"
                  data-organ="leaves"
@@ -1818,7 +2332,8 @@
                          rx="48" ry="18"
                          transform="rotate(18 422 75)"/>
 
-                <g stroke="#759db5" stroke-width="1">
+                <g stroke="#759db5"
+                   stroke-width="1">
 
                   <path d="M39 86 L117 64"/>
                   <path d="M110 59 L200 41"/>
@@ -1832,7 +2347,8 @@
 
               <!-- IMMUNE SYSTEM -->
 
-              <g class="bt-organ" data-organ="immune">
+              <g class="bt-organ"
+                 data-organ="immune">
 
                 <path d="M229 190 H271 L316 345 H184 Z"
                       fill="#d5cdb3"
@@ -1846,9 +2362,10 @@
 
               </g>
 
-              <!-- HEART -->
+              <!-- THERMAL HEART -->
 
-              <g class="bt-organ" data-organ="heart">
+              <g class="bt-organ"
+                 data-organ="heart">
 
                 <path d="M235 235 H265 L301 337 H199 Z"
                       fill="url(#bt-heart-gradient)"
@@ -1864,14 +2381,17 @@
                       text-anchor="middle"
                       font-size="10"
                       fill="#3c291b">
+
                   THERMAL
+
                 </text>
 
               </g>
 
               <!-- LUNGS -->
 
-              <g class="bt-organ" data-organ="lungs">
+              <g class="bt-organ"
+                 data-organ="lungs">
 
                 <rect x="231" y="90"
                       width="38" height="43"
@@ -1925,7 +2445,8 @@
 
               <!-- KIDNEYS -->
 
-              <g class="bt-organ" data-organ="kidneys">
+              <g class="bt-organ"
+                 data-organ="kidneys">
 
                 <rect x="319" y="383"
                       width="68" height="47"
@@ -1946,7 +2467,8 @@
 
               <!-- NERVOUS SYSTEM -->
 
-              <g class="bt-organ" data-organ="nervous">
+              <g class="bt-organ"
+                 data-organ="nervous">
 
                 <rect x="215" y="384"
                       width="75" height="47"
@@ -1972,9 +2494,10 @@
 
               </g>
 
-              <!-- SKIN -->
+              <!-- ARCHITECTURAL SKIN -->
 
-              <g class="bt-organ" data-organ="skin">
+              <g class="bt-organ"
+                 data-organ="skin">
 
                 <path d="M151 346 Q224 238 211 154"
                       fill="none"
@@ -2010,26 +2533,33 @@
                     fill="#aab3c8"
                     font-size="9"
                     letter-spacing="1.5">
+
                 BIOTREE / FUNCTIONAL ANATOMY
+
               </text>
 
             </svg>
 
             <p class="bt-diagram-caption">
+
               Simplified conceptual illustration.
               Not to scale. Not a construction drawing.
+
             </p>
 
           </div>
 
+          <!-- ANATOMY CONTROL PANEL -->
+
           <div class="bt-anatomy-panel">
 
-            <p class="bt-kicker">Select a System</p>
+            <p class="bt-kicker">
+              Select a System
+            </p>
 
             <div id="bt-organ-controls"
                  class="bt-organ-controls"
                  aria-label="Explore BioTree anatomy">
-
             </div>
 
             <div class="bt-organ-description"
@@ -2047,10 +2577,12 @@
               </h3>
 
               <p id="bt-organ-description">
+
                 BioTree uses the analogy of living
                 systems to explain the relationships
                 between its proposed architectural
                 and environmental functions.
+
               </p>
 
             </div>
@@ -2066,24 +2598,35 @@
 
               </button>
 
+              <a href="#studio"
+                 class="bt-button bt-button-gold">
+
+                Return to 3D Studio
+
+              </a>
+
             </div>
 
             <noscript>
+
               <p class="bt-small">
-                The complete anatomy is described in the
-                reference section below.
+                The complete anatomy is described
+                in the reference section below.
               </p>
+
             </noscript>
 
           </div>
 
         </div>
 
-        <!--
-          STATIC ANATOMY REFERENCE
-          Accessible without JavaScript.
-          Also provides descriptive HTML content.
-        -->
+        <!-- =================================================
+             STATIC ANATOMY REFERENCE
+
+             Available without JavaScript.
+             Also used as the source for interactive
+             descriptions, avoiding duplicated data.
+             ================================================= -->
 
         <details class="bt-anatomy-reference">
 
@@ -2096,7 +2639,9 @@
             <dt data-key="leaves"
                 data-label="Leaves"
                 data-color="#6ee7b7">
+
               Leaves — Photovoltaic Canopy
+
             </dt>
 
             <dd>
@@ -2110,7 +2655,9 @@
             <dt data-key="heart"
                 data-label="Heart"
                 data-color="#fb923c">
+
               Heart — Thermal Energy Storage
+
             </dt>
 
             <dd>
@@ -2118,14 +2665,17 @@
               storage concept investigates the retention
               of energy as heat. It is distinct from
               electrical battery storage and requires
-              appropriate containment and thermal
-              protection.
+              appropriate containment and thermal protection.
+              Conversion of stored heat into electricity
+              would require suitable conversion equipment.
             </dd>
 
             <dt data-key="lungs"
                 data-label="Lungs"
                 data-color="#7dd3fc">
+
               Lungs — Inhalation and Exhalation
+
             </dt>
 
             <dd>
@@ -2140,7 +2690,9 @@
             <dt data-key="veins"
                 data-label="Veins"
                 data-color="#38bdf8">
+
               Veins — Circulation and Distribution
+
             </dt>
 
             <dd>
@@ -2154,7 +2706,9 @@
             <dt data-key="kidneys"
                 data-label="Kidneys"
                 data-color="#22d3ee">
+
               Kidneys — Recovery and Treatment
+
             </dt>
 
             <dd>
@@ -2169,7 +2723,9 @@
             <dt data-key="spine"
                 data-label="Spine"
                 data-color="#d6ad78">
+
               Spine — Structural Framework
+
             </dt>
 
             <dd>
@@ -2184,7 +2740,9 @@
             <dt data-key="nervous"
                 data-label="Nervous System"
                 data-color="#c4b5fd">
+
               Nervous System — Environmental Intelligence
+
             </dt>
 
             <dd>
@@ -2197,7 +2755,9 @@
             <dt data-key="immune"
                 data-label="Immune System"
                 data-color="#facc15">
+
               Immune System — Dual Thermal Protection
+
             </dt>
 
             <dd>
@@ -2212,7 +2772,9 @@
             <dt data-key="roots"
                 data-label="Roots"
                 data-color="#a8a29e">
+
               Roots — Underground Infrastructure
+
             </dt>
 
             <dd>
@@ -2226,7 +2788,9 @@
             <dt data-key="skin"
                 data-label="Skin"
                 data-color="#e4b780">
+
               Skin — Architectural Identity
+
             </dt>
 
             <dd>
@@ -2245,9 +2809,9 @@
 
     </section>
 
-    <!-- ==================================================
+    <!-- =====================================================
          INTEGRATED ENGINEERING
-    ================================================== -->
+         ===================================================== -->
 
     <section id="systems" class="bt-section">
 
@@ -2255,7 +2819,9 @@
 
         <div class="bt-heading">
 
-          <p class="bt-kicker">03 / Integrated Engineering</p>
+          <p class="bt-kicker">
+            04 / Integrated Engineering
+          </p>
 
           <h2>More Than an Architectural Landmark</h2>
 
@@ -2376,9 +2942,9 @@
 
     </section>
 
-    <!-- ==================================================
+    <!-- =====================================================
          EXTREME CLIMATE RESEARCH
-    ================================================== -->
+         ===================================================== -->
 
     <section id="climate"
              class="bt-section bt-climate-section">
@@ -2388,10 +2954,13 @@
         <div class="bt-heading">
 
           <p class="bt-kicker bt-gold">
-            04 / Climate-Responsive Architecture
+            05 / Climate-Responsive Architecture
           </p>
 
-          <h2>Two Thermal Challenges. Independent Protection.</h2>
+          <h2>
+            Two Thermal Challenges.
+            Independent Protection.
+          </h2>
 
           <p>
             BioTree is being developed around an
@@ -2417,20 +2986,15 @@
               The central thermal storage concept
               requires independent containment and
               isolation from the surrounding air,
-              water, structural and public-service
-              systems.
+              water, structural and public-service systems.
             </p>
 
             <ul>
 
               <li>Passive thermal isolation.</li>
-
               <li>Independent temperature monitoring.</li>
-
               <li>Controlled thermal energy transfer.</li>
-
               <li>Thermal expansion considerations.</li>
-
               <li>Protective responses to equipment failure.</li>
 
             </ul>
@@ -2455,13 +3019,9 @@
             <ul>
 
               <li>Solar heat-gain management.</li>
-
               <li>Protected water and respiratory pathways.</li>
-
               <li>Electronic equipment temperature limits.</li>
-
               <li>Safe public contact temperatures.</li>
-
               <li>Climate-specific operating strategies.</li>
 
             </ul>
@@ -2495,9 +3055,9 @@
 
     </section>
 
-    <!-- ==================================================
-         PUBLIC EXPERIENCE
-    ================================================== -->
+    <!-- =====================================================
+         HUMAN-CENTERED PUBLIC EXPERIENCE
+         ===================================================== -->
 
     <section id="experience" class="bt-section">
 
@@ -2506,7 +3066,7 @@
         <div class="bt-heading">
 
           <p class="bt-kicker">
-            05 / Human-Centered Infrastructure
+            06 / Human-Centered Infrastructure
           </p>
 
           <h2>A Place to Rest, Connect and Recharge</h2>
@@ -2519,6 +3079,8 @@
           </p>
 
         </div>
+
+        <!-- PUBLIC COMFORT -->
 
         <article class="bt-feature">
 
@@ -2539,7 +3101,9 @@
 
           <div>
 
-            <p class="bt-kicker">Environmental Comfort</p>
+            <p class="bt-kicker">
+              Environmental Comfort
+            </p>
 
             <h3>Comfort Through Architecture</h3>
 
@@ -2561,6 +3125,8 @@
 
         </article>
 
+        <!-- INTELLIGENT ACCESS -->
+
         <article class="bt-feature bt-feature-reverse">
 
           <div class="bt-media">
@@ -2580,7 +3146,9 @@
 
           <div>
 
-            <p class="bt-kicker">Intelligent Public Access</p>
+            <p class="bt-kicker">
+              Intelligent Public Access
+            </p>
 
             <h3>Recharge With Confidence</h3>
 
@@ -2605,9 +3173,16 @@
               essential development considerations.
             </p>
 
+            <p class="bt-small">
+              No biometric information is requested or
+              collected by the BioTree exhibition.
+            </p>
+
           </div>
 
         </article>
+
+        <!-- WATER STATION -->
 
         <article class="bt-feature">
 
@@ -2628,7 +3203,9 @@
 
           <div>
 
-            <p class="bt-kicker">Water Accessibility</p>
+            <p class="bt-kicker">
+              Water Accessibility
+            </p>
 
             <h3>Water as a Community Service</h3>
 
@@ -2650,6 +3227,8 @@
 
         </article>
 
+        <!-- NIGHT EXPERIENCE -->
+
         <article class="bt-feature bt-feature-reverse">
 
           <div class="bt-media">
@@ -2669,15 +3248,16 @@
 
           <div>
 
-            <p class="bt-kicker">Beyond Daylight</p>
+            <p class="bt-kicker">
+              Beyond Daylight
+            </p>
 
             <h3>A Different Experience After Sunset</h3>
 
             <p>
               Warm architectural illumination, botanical
               accents and integrated lighting explore
-              BioTree as a recognizable nighttime
-              landmark.
+              BioTree as a recognizable nighttime landmark.
             </p>
 
             <p>
@@ -2694,9 +3274,9 @@
 
     </section>
 
-    <!-- ==================================================
+    <!-- =====================================================
          COMMUNITY APPLICATIONS
-    ================================================== -->
+         ===================================================== -->
 
     <section id="applications" class="bt-section">
 
@@ -2705,7 +3285,7 @@
         <div class="bt-heading">
 
           <p class="bt-kicker">
-            06 / Adaptable Infrastructure
+            07 / Adaptable Infrastructure
           </p>
 
           <h2>One Architecture. Many Environments.</h2>
@@ -2720,6 +3300,8 @@
         </div>
 
         <div class="bt-application-grid">
+
+          <!-- URBAN PLAZAS -->
 
           <article class="bt-application">
 
@@ -2752,6 +3334,8 @@
 
           </article>
 
+          <!-- COMMUNITY PARKS -->
+
           <article class="bt-application">
 
             <div class="bt-media">
@@ -2783,6 +3367,8 @@
 
           </article>
 
+          <!-- UNIVERSITY CAMPUSES -->
+
           <article class="bt-application">
 
             <div class="bt-media">
@@ -2813,6 +3399,8 @@
             </div>
 
           </article>
+
+          <!-- CONNECTED INFRASTRUCTURE -->
 
           <article class="bt-application">
 
@@ -2852,161 +3440,9 @@
 
     </section>
 
-    <!-- ==================================================
-         BIOTREE STUDIO
-         Public GLB integration reserved for future release.
-    ================================================== -->
-
-    <section id="studio" class="bt-section">
-
-      <div class="bt-container">
-
-        <div class="bt-studio">
-
-          <div class="bt-studio-emblem" aria-hidden="true">
-
-            <svg viewBox="0 0 64 64"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="1.8">
-
-              <path d="M32 5 L56 19 V45 L32 59
-                       L8 45 V19 Z"/>
-
-              <path d="M8 19 L32 33 L56 19"/>
-              <path d="M32 33 V59"/>
-              <path d="M32 5 V20"
-                    stroke-dasharray="3 3"/>
-
-            </svg>
-
-          </div>
-
-          <p class="bt-kicker">
-            07 / Interactive Digital Exhibition
-          </p>
-
-          <h2>BioTree Studio™</h2>
-
-          <p class="bt-studio-intro">
-            Explore architecture beyond static images.
-            The BioTree Studio is being developed as an
-            interactive digital exhibition where visitors
-            will be able to investigate the structure,
-            proposed systems and architectural environments
-            through a dedicated public 3D model.
-          </p>
-
-          <div class="bt-studio-features">
-
-            <div>
-
-              <strong>360°</strong>
-
-              <span>
-                Planned architectural exploration
-              </span>
-
-            </div>
-
-            <div>
-
-              <strong>Layers</strong>
-
-              <span>
-                Planned individual system discovery
-              </span>
-
-            </div>
-
-            <div>
-
-              <strong>Day / Night</strong>
-
-              <span>
-                Planned lighting environments
-              </span>
-
-            </div>
-
-            <div>
-
-              <strong>Interact</strong>
-
-              <span>
-                Planned public-service simulations
-              </span>
-
-            </div>
-
-          </div>
-
-          <!--
-            STUDIO RELEASE SWITCH
-
-            Keep false until biotree-studio.html has been
-            published and tested.
-
-            The public GLB must be sanitized before release.
-            Never upload the private engineering master.
-          -->
-
-          <div id="bt-studio-entry"
-               data-studio-ready="false">
-
-            <a id="bt-launch-studio"
-               href="/biotree-studio.html"
-               class="bt-button"
-               hidden>
-
-              Launch BioTree Studio
-
-            </a>
-
-            <div id="bt-studio-development">
-
-              <span class="bt-status">
-                Interactive 3D Exhibition in Development
-              </span>
-
-              <p class="bt-small">
-                Public model preparation and interactive
-                system integration are underway.
-              </p>
-
-              <div class="bt-actions">
-
-                <a href="#anatomy"
-                   class="bt-button bt-button-gold">
-
-                  Explore the Interactive Anatomy
-
-                </a>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          <p class="bt-small">
-
-            Future public-service demonstrations will
-            be simulations. This exhibition does not
-            collect biometric credentials, operate
-            physical lockers or control real equipment.
-
-          </p>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- ==================================================
+    <!-- =====================================================
          RESEARCH TRANSPARENCY
-    ================================================== -->
+         ===================================================== -->
 
     <section id="research" class="bt-section">
 
@@ -3014,7 +3450,9 @@
 
         <div class="bt-notice">
 
-          <h2>Engineering, Safety &amp; Research Transparency</h2>
+          <h2>
+            Engineering, Safety &amp; Research Transparency
+          </h2>
 
           <p>
             BioTree™ is an original HaloCyberLife
@@ -3089,15 +3527,21 @@
             in this exhibition.
           </p>
 
+          <p>
+            The biological anatomy is an explanatory
+            analogy. BioTree is an engineered architectural
+            concept, not a biological organism.
+          </p>
+
         </div>
 
       </div>
 
     </section>
 
-    <!-- ==================================================
+    <!-- =====================================================
          HALOCYBERLIFE VISION
-    ================================================== -->
+         ===================================================== -->
 
     <section class="bt-closing">
 
@@ -3106,8 +3550,10 @@
       </p>
 
       <h2>
+
         Don't Just Read About Innovation.
         Experience It.
+
       </h2>
 
       <p>
@@ -3124,18 +3570,25 @@
 
       <div class="bt-actions">
 
-        <a href="#anatomy" class="bt-button">
-          Rediscover BioTree
+        <a href="#studio"
+           class="bt-button">
+
+          Return to BioTree Studio
+
         </a>
 
         <a href="/projects.html"
            class="bt-button bt-button-gold">
+
           Explore All Projects
+
         </a>
 
         <a href="/contact_us.html"
            class="bt-button bt-button-gold">
+
           Contact HaloCyberLife
+
         </a>
 
       </div>
@@ -3144,9 +3597,9 @@
 
   </main>
 
-  <!-- ==================================================
+  <!-- =====================================================
        ORIGINAL HALOCYBERLIFE FOOTER
-  ================================================== -->
+       ===================================================== -->
 
   <footer class="site-footer">
 
@@ -3172,12 +3625,17 @@
         </div>
 
         <p class="footer-text">
+
           Original articles on architecture,
-          technology, systems, and design concepts.
+          technology, systems and design concepts.
+
         </p>
 
         <p class="footer-meta">
-          © <span id="year">2026</span> HaloCyberLife.com
+
+          © <span id="year">2026</span>
+          HaloCyberLife.com
+
         </p>
 
       </div>
@@ -3191,33 +3649,46 @@
         <ul class="footer-links">
 
           <li>
-            <a href="/#insights">Featured Articles</a>
+            <a href="/#insights">
+              Featured Articles
+            </a>
           </li>
 
           <li>
-            <a href="/blog.html">All Articles</a>
+            <a href="/blog.html">
+              All Articles
+            </a>
           </li>
 
           <li>
-            <a href="/projects.html">Projects</a>
+            <a href="/projects.html">
+              Projects
+            </a>
           </li>
 
           <li>
-            <a href="/biotree.html" aria-current="page">
+            <a href="/biotree.html"
+               aria-current="page">
               BioTree
             </a>
           </li>
 
           <li>
-            <a href="/about.html">About</a>
+            <a href="/about.html">
+              About
+            </a>
           </li>
 
           <li>
-            <a href="/contact_us.html">Contact</a>
+            <a href="/contact_us.html">
+              Contact
+            </a>
           </li>
 
           <li>
-            <a href="/rpas-studio.html">RPAS Studio</a>
+            <a href="/rpas-studio.html">
+              RPAS Studio
+            </a>
           </li>
 
           <li>
@@ -3227,7 +3698,9 @@
           </li>
 
           <li>
-            <a href="/sitemap.html">Site Map</a>
+            <a href="/sitemap.html">
+              Site Map
+            </a>
           </li>
 
         </ul>
@@ -3245,7 +3718,9 @@
         <div class="footer-social">
 
           <a href="mailto:luisamaya@halocyberlife.com">
+
             luisamaya@halocyberlife.com
+
           </a>
 
         </div>
@@ -3275,15 +3750,15 @@
 
   </footer>
 
-  <!-- ==================================================
-       SHARED WEBSITE JAVASCRIPT
-  ================================================== -->
+  <!-- =====================================================
+       SHARED HALOCYBERLIFE JAVASCRIPT
+       ===================================================== -->
 
   <script src="/main_v2_0_0.js"></script>
 
-  <!-- ==================================================
-       BIOTREE V3 — INTERACTIVE EXHIBITION ENGINE
-  ================================================== -->
+  <!-- =====================================================
+       BIOTREE V3.1 — GALLERY AND ANATOMY ENGINE
+       ===================================================== -->
 
   <script>
 
@@ -3291,12 +3766,14 @@
 
       'use strict';
 
-      /* ================================================
-         PUBLIC ASSET CONFIGURATION
+      const $ = id => document.getElementById(id);
 
-         Keep actual filenames here.
-         Replace with final Blender renders when ready.
-      ================================================ */
+      /* =================================================
+         PUBLIC ARCHITECTURAL IMAGE CONFIGURATION
+
+         Existing legacy names preserved.
+         Future Blender images can replace these files.
+         ================================================= */
 
       const IMAGE_DIRECTORY = '/images/BioTree/';
 
@@ -3349,12 +3826,11 @@
 
       }
 
-      /* ================================================
+      /* =================================================
          HERO IMAGE FALLBACK
-      ================================================ */
+         ================================================= */
 
-      const heroImage =
-        document.getElementById('bt-hero-image');
+      const heroImage = $('bt-hero-image');
 
       if (heroImage) {
 
@@ -3371,36 +3847,56 @@
           heroImage.complete &&
           heroImage.naturalWidth === 0
         ) {
+
           hideBrokenHero();
+
         }
 
       }
 
-      /* ================================================
-         STATIC FEATURE IMAGE LOADER
-      ================================================ */
+      /* =================================================
+         STATIC FEATURE IMAGE LOADING
 
-      document.querySelectorAll(
-        '.bt-media img[data-asset]'
-      ).forEach((image) => {
+         Clean placeholders remain visible
+         if the image does not exist.
+         ================================================= */
 
-        const media = image.closest('.bt-media');
+      const mediaImages = [
 
-        const fallback = media
-          ? media.querySelector('.bt-media-fallback')
-          : null;
+        ...document.querySelectorAll(
+          '.bt-media img[data-asset]'
+        )
 
-        image.addEventListener('load', () => {
+      ];
 
+      function loadFeatureImage(image) {
+
+        if (image.dataset.requested === 'true') {
+          return;
+        }
+
+        image.dataset.requested = 'true';
+
+        const media =
+          image.closest('.bt-media');
+
+        const fallback =
+          media?.querySelector('.bt-media-fallback');
+
+        const loader = new Image();
+
+        loader.onload = () => {
+
+          image.src = loader.src;
           image.hidden = false;
 
           if (fallback) {
             fallback.hidden = true;
           }
 
-        });
+        };
 
-        image.addEventListener('error', () => {
+        loader.onerror = () => {
 
           image.hidden = true;
 
@@ -3408,17 +3904,76 @@
             fallback.hidden = false;
           }
 
-        });
+        };
 
-        image.src = resolveImagePath(
+        loader.src = resolveImagePath(
           image.dataset.asset
         );
 
-      });
+      }
 
-      /* ================================================
+      // Observe the visible media container,
+      // not the initially hidden image element.
+
+      if ('IntersectionObserver' in window) {
+
+        const mediaObserver = new IntersectionObserver(
+
+          (entries, observer) => {
+
+            entries.forEach(entry => {
+
+              if (!entry.isIntersecting) return;
+
+              const image =
+                entry.target.querySelector(
+                  'img[data-asset]'
+                );
+
+              if (image) {
+
+                loadFeatureImage(image);
+
+              }
+
+              observer.unobserve(entry.target);
+
+            });
+
+          },
+
+          {
+            rootMargin: '300px 0px'
+          }
+
+        );
+
+        mediaImages.forEach(image => {
+
+          const media =
+            image.closest('.bt-media');
+
+          if (media) {
+
+            mediaObserver.observe(media);
+
+          } else {
+
+            loadFeatureImage(image);
+
+          }
+
+        });
+
+      } else {
+
+        mediaImages.forEach(loadFeatureImage);
+
+      }
+
+      /* =================================================
          ARCHITECTURAL GALLERY CONFIGURATION
-      ================================================ */
+         ================================================= */
 
       const gallery = [
 
@@ -3520,59 +4075,66 @@
 
       ];
 
-      const viewport =
-        document.getElementById('bt-viewport');
+      /* =================================================
+         GALLERY DOM REFERENCES
+         ================================================= */
 
-      const preview =
-        document.getElementById('bt-preview');
+      const viewport = $('bt-viewport');
+      const preview = $('bt-preview');
+      const placeholder = $('bt-placeholder');
+      const placeholderTitle = $('bt-placeholder-title');
 
-      const placeholder =
-        document.getElementById('bt-placeholder');
-
-      const placeholderTitle =
-        document.getElementById('bt-placeholder-title');
-
-      const galleryTitle =
-        document.getElementById('bt-gallery-title');
+      const galleryTitle = $('bt-gallery-title');
 
       const galleryDescription =
-        document.getElementById('bt-gallery-description');
+        $('bt-gallery-description');
 
       const galleryControls =
-        document.getElementById('bt-gallery-controls');
+        $('bt-gallery-controls');
 
       const galleryStatus =
-        document.getElementById('bt-gallery-status');
+        $('bt-gallery-status');
 
       let requestId = 0;
+
+      /* =================================================
+         GALLERY SELECTION
+         ================================================= */
 
       function selectGallery(index) {
 
         const item = gallery[index];
 
-        if (!item) {
-          return;
-        }
+        if (!item) return;
 
         const currentRequest = ++requestId;
 
         galleryTitle.textContent = item.title;
-        galleryDescription.textContent = item.description;
+
+        galleryDescription.textContent =
+          item.description;
 
         galleryControls.querySelectorAll(
           '.bt-gallery-button'
-        ).forEach((button) => {
+        ).forEach(button => {
 
           button.setAttribute(
+
             'aria-pressed',
-            String(Number(button.dataset.index) === index)
+
+            String(
+              Number(button.dataset.index) === index
+            )
+
           );
 
         });
 
         preview.hidden = true;
         placeholder.hidden = false;
-        placeholderTitle.textContent = item.title;
+
+        placeholderTitle.textContent =
+          item.title;
 
         galleryStatus.textContent =
           'Loading architectural visualization...';
@@ -3581,9 +4143,7 @@
 
         loader.onload = () => {
 
-          if (currentRequest !== requestId) {
-            return;
-          }
+          if (currentRequest !== requestId) return;
 
           preview.src = loader.src;
 
@@ -3602,9 +4162,7 @@
 
         loader.onerror = () => {
 
-          if (currentRequest !== requestId) {
-            return;
-          }
+          if (currentRequest !== requestId) return;
 
           preview.hidden = true;
           placeholder.hidden = false;
@@ -3619,7 +4177,12 @@
 
       }
 
+      /* =================================================
+         INITIALIZE GALLERY
+         ================================================= */
+
       if (
+
         viewport &&
         preview &&
         placeholder &&
@@ -3628,17 +4191,21 @@
         galleryDescription &&
         galleryControls &&
         galleryStatus
+
       ) {
 
-        gallery.forEach((item, index) => {
+        gallery.forEach((item,index) => {
 
           const button =
             document.createElement('button');
 
           button.type = 'button';
-          button.className = 'bt-gallery-button';
+
+          button.className =
+            'bt-gallery-button';
 
           button.dataset.index = String(index);
+
           button.textContent = item.label;
 
           button.setAttribute(
@@ -3647,40 +4214,51 @@
           );
 
           button.addEventListener(
+
             'click',
+
             () => selectGallery(index)
+
           );
 
           galleryControls.appendChild(button);
 
         });
 
-        // Existing solar image is the initial view.
-        // Switch to index 0 when the final hero is ready.
+        /*
+          Initial image:
+          Existing solar canopy visualization.
+
+          Change to selectGallery(0) when
+          the final Blender hero image is uploaded.
+        */
 
         selectGallery(1);
 
       }
 
-      /* ================================================
-         FULLSCREEN GALLERY
-      ================================================ */
+      /* =================================================
+         GALLERY FULLSCREEN
+         ================================================= */
 
       const fullscreenButton =
-        document.getElementById('bt-fullscreen');
+        $('bt-fullscreen');
 
-      if (fullscreenButton && viewport) {
+      if (
+
+        fullscreenButton &&
+        viewport &&
+        viewport.requestFullscreen &&
+        document.fullscreenEnabled
+
+      ) {
 
         fullscreenButton.hidden = false;
-
-        let expanded = false;
-        let oldOverflow = '';
 
         function updateFullscreen() {
 
           const active =
-            document.fullscreenElement === viewport ||
-            expanded;
+            document.fullscreenElement === viewport;
 
           fullscreenButton.textContent =
             active ? 'Exit Fullscreen' : 'Fullscreen';
@@ -3692,87 +4270,42 @@
 
         }
 
-        function openFallback() {
-
-          if (expanded) {
-            return;
-          }
-
-          oldOverflow =
-            document.body.style.overflow;
-
-          expanded = true;
-
-          viewport.classList.add('bt-expanded');
-
-          document.body.style.overflow = 'hidden';
-
-          updateFullscreen();
-
-        }
-
-        function closeFallback() {
-
-          expanded = false;
-
-          viewport.classList.remove('bt-expanded');
-
-          document.body.style.overflow = oldOverflow;
-
-          updateFullscreen();
-
-          fullscreenButton.focus();
-
-        }
-
         fullscreenButton.addEventListener(
+
           'click',
+
           async () => {
 
-            if (expanded) {
-              closeFallback();
-              return;
-            }
+            try {
 
-            if (
-              document.fullscreenElement === viewport
-            ) {
+              if (
+                document.fullscreenElement === viewport
+              ) {
 
-              if (document.exitFullscreen) {
+                await document.exitFullscreen();
 
-                try {
-                  await document.exitFullscreen();
-                } catch (error) {
-                  console.warn(error);
-                }
-
-              }
-
-              return;
-
-            }
-
-            if (viewport.requestFullscreen) {
-
-              try {
+              } else {
 
                 await viewport.requestFullscreen();
 
-              } catch (error) {
-
-                openFallback();
-
               }
 
-            } else {
+            } catch (error) {
 
-              openFallback();
+              console.warn(
+                'BioTree gallery fullscreen unavailable:',
+                error
+              );
+
+              galleryStatus.textContent =
+                'Fullscreen unavailable on this device.';
 
             }
 
             updateFullscreen();
 
           }
+
         );
 
         document.addEventListener(
@@ -3780,57 +4313,42 @@
           updateFullscreen
         );
 
-        document.addEventListener(
-          'keydown',
-          (event) => {
-
-            if (
-              event.key === 'Escape' &&
-              expanded
-            ) {
-
-              closeFallback();
-
-            }
-
-          }
-        );
-
       }
 
-      /* ================================================
-         INTERACTIVE ANATOMY
-
-         Reads existing semantic HTML descriptions.
-         No duplicate description database is required.
-      ================================================ */
+      /* =================================================
+         INTERACTIVE BIOLOGICAL ANATOMY
+         ================================================= */
 
       const organControls =
-        document.getElementById('bt-organ-controls');
+        $('bt-organ-controls');
 
       const organTitle =
-        document.getElementById('bt-organ-title');
+        $('bt-organ-title');
 
       const organCategory =
-        document.getElementById('bt-organ-category');
+        $('bt-organ-category');
 
       const organDescription =
-        document.getElementById('bt-organ-description');
+        $('bt-organ-description');
 
       const resetAnatomy =
-        document.getElementById('bt-reset-anatomy');
+        $('bt-reset-anatomy');
 
-      const organElements = Array.from(
-        document.querySelectorAll(
+      const organElements = [
+
+        ...document.querySelectorAll(
           '.bt-diagram .bt-organ'
         )
-      );
 
-      const anatomy = Array.from(
-        document.querySelectorAll(
+      ];
+
+      const anatomy = [
+
+        ...document.querySelectorAll(
           '#bt-anatomy-reference dt[data-key]'
         )
-      ).map((term) => {
+
+      ].map(term => {
 
         const definition =
           term.nextElementSibling;
@@ -3844,13 +4362,15 @@
           color: term.dataset.color,
 
           title: term.textContent
-            .replace(/\s+/g, ' ')
+            .replace(/\s+/g,' ')
             .trim(),
 
           description: definition
+
             ? definition.textContent
-                .replace(/\s+/g, ' ')
+                .replace(/\s+/g,' ')
                 .trim()
+
             : ''
 
         };
@@ -3860,35 +4380,38 @@
       function selectOrgan(id) {
 
         const organ = anatomy.find(
-          (item) => item.id === id
+          item => item.id === id
         );
 
-        if (!organ) {
-          return;
-        }
+        if (!organ) return;
 
         organCategory.textContent =
           'Biological System / ' + organ.label;
 
-        organTitle.textContent = organ.title;
+        organTitle.textContent =
+          organ.title;
 
-        organTitle.style.color = organ.color;
+        organTitle.style.color =
+          organ.color;
 
         organDescription.textContent =
           organ.description;
 
         organControls.querySelectorAll(
           '.bt-organ-button'
-        ).forEach((button) => {
+        ).forEach(button => {
 
           button.setAttribute(
+
             'aria-pressed',
+
             String(button.dataset.organ === id)
+
           );
 
         });
 
-        organElements.forEach((element) => {
+        organElements.forEach(element => {
 
           const active =
             element.dataset.organ === id;
@@ -3920,7 +4443,7 @@
         organDescription.textContent =
           'BioTree uses the analogy of living systems to explain the relationships between its proposed architectural and environmental functions. Select a system to explore its individual purpose.';
 
-        organElements.forEach((element) => {
+        organElements.forEach(element => {
 
           element.classList.remove(
             'is-highlighted',
@@ -3931,7 +4454,7 @@
 
         organControls.querySelectorAll(
           '.bt-organ-button'
-        ).forEach((button) => {
+        ).forEach(button => {
 
           button.setAttribute(
             'aria-pressed',
@@ -3942,26 +4465,33 @@
 
       }
 
+      /* INITIALIZE ANATOMY */
+
       if (
+
         organControls &&
         organTitle &&
         organCategory &&
         organDescription &&
         resetAnatomy
+
       ) {
 
-        anatomy.forEach((organ) => {
+        anatomy.forEach(organ => {
 
           const button =
             document.createElement('button');
 
           button.type = 'button';
 
-          button.className = 'bt-organ-button';
+          button.className =
+            'bt-organ-button';
 
-          button.dataset.organ = organ.id;
+          button.dataset.organ =
+            organ.id;
 
-          button.textContent = organ.label;
+          button.textContent =
+            organ.label;
 
           button.style.setProperty(
             '--organ-color',
@@ -3974,8 +4504,11 @@
           );
 
           button.addEventListener(
+
             'click',
+
             () => selectOrgan(organ.id)
+
           );
 
           organControls.appendChild(button);
@@ -3993,41 +4526,11 @@
 
       }
 
-      /* ================================================
-         BIOTREE STUDIO RELEASE CONTROL
+      /* =================================================
+         COPYRIGHT YEAR
+         ================================================= */
 
-         No requests to nonexistent 3D assets.
-         No broken public Studio launch link.
-      ================================================ */
-
-      const studioEntry =
-        document.getElementById('bt-studio-entry');
-
-      const launchStudio =
-        document.getElementById('bt-launch-studio');
-
-      const studioDevelopment =
-        document.getElementById('bt-studio-development');
-
-      if (
-        studioEntry &&
-        launchStudio &&
-        studioDevelopment
-      ) {
-
-        const ready =
-          studioEntry.dataset.studioReady === 'true';
-
-        launchStudio.hidden = !ready;
-
-        studioDevelopment.hidden = ready;
-
-      }
-
-      /* COPYRIGHT YEAR */
-
-      const year =
-        document.getElementById('year');
+      const year = $('year');
 
       if (year) {
 
@@ -4036,15 +4539,55 @@
 
       }
 
+      console.info(
+
+        'HaloCyberLife | BioTree V3.1 initialized'
+
+      );
+
     })();
 
   </script>
 
-  <!-- ==================================================
-       END — HALOCYBERLIFE™ BIOTREE™ V3
-       Original Concept: Luis Amaya
-       Architecture Inspired by Life
-  ================================================== -->
+  <!-- =====================================================
+       BIOTREE STUDIO V1.0 — EXTERNAL RENDERING ENGINE
+
+       This file must exist in the repository root.
+
+       The rendering engine controls:
+
+       - Lazy Three.js imports
+       - GLB model loading
+       - Camera framing
+       - Orbit and zoom controls
+       - System group detection
+       - Individual system isolation
+       - Daylight / Blue Hour / Night presets
+       - Fullscreen
+       - Rendering error handling
+
+       Model loading is disabled until public release
+       through the data-model-ready attribute.
+       ===================================================== -->
+
+  <script type="module"
+          src="/biotree-studio.js">
+  </script>
+
+  <!-- =====================================================
+       END — HALOCYBERLIFE™ BIOTREE™ V3.1
+
+       Original Concept & Development: Luis Amaya
+
+       Architecture Inspired by Life.
+
+       One Tree.
+       Multiple Systems.
+       One Integrated Organism.
+
+       © HaloCyberLife
+       ===================================================== -->
 
 </body>
+
 </html>
