@@ -8,29 +8,37 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- =====================================================
+  <!-- =========================================================
        HALOCYBERLIFE™
+
        BIOTREE™ — ARCHITECTURE INSPIRED BY LIFE
 
        Original Concept & Development: Luis Amaya
-       Website Version: 3.1
-       Edition: Integrated Architectural Exhibition
-       Studio Version: 1.0
+
+       Website Version: 4.0
+       Studio Engine: 1.0
+       Date: December 3, 2026
+
+       DISTRIBUTED ENERGY & ELECTRIC MOBILITY EDITION
+
+       Community Edition: 2 BioTrees per park
+       Mobility Edition: 5–10 BioTrees per parking installation
+
+       Generate Locally.
+       Charge Vehicles.
+       Support the Grid.
 
        PUBLIC RESEARCH PRESENTATION
        Private engineering specifications excluded.
 
-       MASTER HTML — CONSOLIDATED EDITION
-       ===================================================== -->
+       ========================================================= -->
 
-  <!-- =====================================================
-       SEARCH ENGINE OPTIMIZATION
-       ===================================================== -->
+  <!-- SEO -->
 
-  <title>BioTree™ — Architecture Inspired by Life | HaloCyberLife</title>
+  <title>BioTree™ — Renewable Energy, Electric Mobility & Living Architecture | HaloCyberLife</title>
 
   <meta name="description"
-        content="Explore BioTree™, an original biomimetic architecture concept integrating solar energy, thermal storage, atmospheric water recovery and public infrastructure.">
+        content="Discover BioTree™, an original biomimetic infrastructure concept exploring solar energy, thermal storage, electric vehicle charging, grid support, seasonal heat recovery and free community services.">
 
   <meta name="author" content="Luis Amaya">
 
@@ -48,33 +56,30 @@
   <meta property="og:site_name" content="HaloCyberLife">
 
   <meta property="og:title"
-        content="BioTree™ — Architecture Inspired by Life">
+        content="BioTree™ — Upgrading Infrastructure Through Architecture">
 
   <meta property="og:description"
-        content="One Tree. Multiple Systems. One Integrated Organism. Discover the HaloCyberLife vision for nature-inspired environmental architecture.">
+        content="Explore a vision for distributed renewable energy, electric mobility, climate-responsive architecture and community infrastructure.">
 
   <meta property="og:url"
         content="https://halocyberlife.com/biotree.html">
 
   <meta property="og:image"
-        content="https://halocyberlife.com/images/logo_v4_2.webp">
+        content="https://halocyberlife.com/images/BioTree/biotree-15-parking-network.png">
 
   <meta property="og:image:alt"
-        content="HaloCyberLife — Original architectural and technological research">
+        content="Conceptual BioTree solar energy and electric vehicle charging infrastructure">
 
   <!-- FAVICONS -->
 
-  <link rel="icon"
-        href="/images/favicon.ico"
-        sizes="any">
+  <link rel="icon" href="/images/favicon.ico.webp" type="image/webp">
 
   <link rel="apple-touch-icon"
         href="/images/favicons/apple-touch-icon.png">
 
   <!-- GOOGLE FONTS -->
 
-  <link rel="preconnect"
-        href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
 
   <link rel="preconnect"
         href="https://fonts.gstatic.com"
@@ -112,9 +117,9 @@
     gtag('config', 'G-0HZN617CB1');
   </script>
 
-  <!-- =====================================================
+  <!-- =========================================================
        STRUCTURED DATA
-       ===================================================== -->
+       ========================================================= -->
 
   <script type="application/ld+json">
   {
@@ -151,7 +156,7 @@
         "name": "BioTree",
         "alternateName": "BioTree — Architecture Inspired by Life",
         "url": "https://halocyberlife.com/biotree.html",
-        "description": "An original conceptual research initiative exploring biomimetic architecture, photovoltaic energy generation, thermal energy storage, atmospheric water recovery, climate-responsive design and public infrastructure.",
+        "description": "An original conceptual research initiative exploring biomimetic architecture, distributed photovoltaic generation, thermal energy storage, electric mobility, grid support, seasonal heat recovery and community services.",
         "creator": {
           "@id": "https://halocyberlife.com/#author"
         },
@@ -161,20 +166,21 @@
         "inLanguage": "en",
         "keywords": [
           "Biomimetic architecture",
-          "Solar architecture",
+          "Distributed renewable energy",
+          "Solar parking infrastructure",
+          "Electric vehicle charging",
           "Thermal energy storage",
-          "Atmospheric water recovery",
-          "Climate-responsive design",
-          "Environmental infrastructure",
-          "Public architecture"
+          "Grid support",
+          "Seasonal heat recovery",
+          "Climate-responsive architecture",
+          "Community infrastructure"
         ]
       },
       {
         "@type": "WebPage",
         "@id": "https://halocyberlife.com/biotree.html#webpage",
         "url": "https://halocyberlife.com/biotree.html",
-        "name": "BioTree — Architecture Inspired by Life",
-        "description": "Explore the anatomy and architectural vision of BioTree, an original HaloCyberLife environmental infrastructure concept.",
+        "name": "BioTree — Renewable Energy and Electric Mobility",
         "inLanguage": "en",
         "isPartOf": {
           "@id": "https://halocyberlife.com/#website"
@@ -217,9 +223,9 @@
   }
   </script>
 
-  <!-- =====================================================
-       BIOTREE V3.1 — COMPLETE DESIGN SYSTEM
-       ===================================================== -->
+  <!-- =========================================================
+       BIOTREE V4.0 — DESIGN SYSTEM
+       ========================================================= -->
 
   <style>
 
@@ -231,13 +237,13 @@
       --bt-mint: #6ee7b7;
       --bt-gold: #d6ad78;
       --bt-bronze: #aa8054;
+      --bt-blue: #7dd3fc;
       --bt-text: #e6edf5;
       --bt-muted: #aab3c8;
       --bt-secondary: #899aab;
-      --bt-blue: #7dd3fc;
       --bt-line: rgba(52,211,153,.20);
-      --bt-font: 'Inter', sans-serif;
-      --bt-display: 'Michroma', sans-serif;
+      --bt-font: 'Inter',sans-serif;
+      --bt-display: 'Michroma',sans-serif;
     }
 
     html {
@@ -260,13 +266,21 @@
       display: none !important;
     }
 
-    .bt-main button {
+    .bt-main button,
+    .bt-main input,
+    .bt-main select {
       font: inherit;
     }
 
-    .bt-main a:focus-visible,
-    .bt-main button:focus-visible,
-    .bt-main summary:focus-visible {
+    .bt-main button,
+    .bt-main a,
+    .bt-main input,
+    .bt-main select,
+    .bt-main summary {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .bt-main :focus-visible {
       outline: 2px solid var(--bt-mint);
       outline-offset: 4px;
     }
@@ -274,10 +288,6 @@
     .bt-main section[id] {
       scroll-margin-top: 100px;
     }
-
-    /* =====================================================
-       HALOCYBERLIFE HEADER COMPATIBILITY
-       ===================================================== */
 
     .biotree-page .neon-header .logo-pair {
       display: flex;
@@ -309,12 +319,10 @@
       text-shadow: 0 0 10px rgba(124,92,255,.7);
     }
 
-    /* =====================================================
-       GENERAL LAYOUT
-       ===================================================== */
+    /* GENERAL LAYOUT */
 
     .bt-container {
-      width: min(1440px, calc(100% - 48px));
+      width: min(1440px,calc(100% - 48px));
       margin-inline: auto;
     }
 
@@ -322,22 +330,8 @@
       padding: 75px 0;
     }
 
-    .bt-kicker {
-      margin: 0 0 15px;
-      color: var(--bt-mint);
-      font-size: .72rem;
-      font-weight: 600;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      line-height: 1.7;
-    }
-
-    .bt-kicker.bt-gold {
-      color: var(--bt-gold);
-    }
-
     .bt-heading {
-      max-width: 850px;
+      max-width: 900px;
       margin: 0 auto 40px;
       text-align: center;
     }
@@ -345,17 +339,36 @@
     .bt-heading h2 {
       margin: 0 0 20px;
       font-family: var(--bt-display);
-      font-size: clamp(1.35rem, 3vw, 2.35rem);
+      font-size: clamp(1.35rem,3vw,2.35rem);
       font-weight: 400;
       line-height: 1.65;
       color: var(--bt-text);
     }
 
     .bt-heading p:not(.bt-kicker) {
-      margin: 0;
       color: var(--bt-muted);
-      font-size: .98rem;
       line-height: 1.9;
+      font-size: .98rem;
+    }
+
+    .bt-kicker {
+      margin: 0 0 15px;
+      color: var(--bt-mint);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      line-height: 1.7;
+    }
+
+    .bt-gold {
+      color: var(--bt-gold);
+    }
+
+    .bt-small {
+      color: var(--bt-secondary);
+      font-size: .77rem;
+      line-height: 1.8;
     }
 
     .bt-actions {
@@ -363,30 +376,28 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 14px;
-      margin-top: 30px;
+      margin-top: 28px;
     }
 
     .bt-button {
       display: inline-flex;
-      min-height: 46px;
       align-items: center;
       justify-content: center;
-      padding: 13px 23px;
+      min-height: 46px;
+      padding: 13px 22px;
       border: 1px solid var(--bt-green);
       border-radius: 7px;
       background: rgba(52,211,153,.08);
       color: var(--bt-mint);
       font-size: .82rem;
       font-weight: 600;
-      line-height: 1.6;
       text-decoration: none;
       cursor: pointer;
-      transition: background .2s, border-color .2s;
+      line-height: 1.6;
     }
 
     .bt-button:hover {
       background: rgba(52,211,153,.17);
-      border-color: var(--bt-mint);
     }
 
     .bt-button:disabled {
@@ -400,24 +411,10 @@
       background: rgba(214,173,120,.05);
     }
 
-    .bt-button-gold:hover {
-      background: rgba(214,173,120,.12);
-      border-color: var(--bt-gold);
-    }
-
-    .bt-small {
-      color: var(--bt-secondary);
-      font-size: .77rem;
-      line-height: 1.8;
-    }
-
-    /* BREADCRUMB */
-
     .bt-breadcrumb {
       padding: 24px 0;
       color: var(--bt-secondary);
       font-size: .8rem;
-      line-height: 1.8;
     }
 
     .bt-breadcrumb a {
@@ -425,23 +422,13 @@
       text-decoration: none;
     }
 
-    .bt-breadcrumb a:hover {
-      color: var(--bt-mint);
-    }
-
-    .bt-breadcrumb span {
-      margin-inline: 7px;
-    }
-
-    /* =====================================================
-       CINEMATIC HERO
-       ===================================================== */
+    /* CINEMATIC HERO */
 
     .bt-hero {
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      min-height: 600px;
+      min-height: 650px;
       display: grid;
       place-items: center;
       padding: 100px 25px 85px;
@@ -456,9 +443,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
       z-index: -2;
-      opacity: .47;
+      opacity: .48;
     }
 
     .bt-hero::before {
@@ -466,68 +452,44 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      background:
-        linear-gradient(
-          180deg,
-          rgba(5,8,20,.30),
-          rgba(5,8,20,.68) 60%,
-          #050814
-        ),
-        radial-gradient(
-          ellipse at top,
-          rgba(52,211,153,.12),
-          transparent 65%
-        );
+      background: linear-gradient(
+        180deg,
+        rgba(5,8,20,.30),
+        rgba(5,8,20,.70) 60%,
+        #050814
+      );
     }
 
     .bt-hero-inner {
-      width: min(100%, 1050px);
+      width: min(100%,1050px);
     }
 
     .bt-hero h1 {
       margin: 0 0 22px;
       font-family: var(--bt-display);
-      font-size: clamp(3rem, 9vw, 7rem);
+      font-size: clamp(3rem,9vw,7rem);
       font-weight: 400;
       line-height: 1.2;
-      letter-spacing: -.035em;
       color: var(--bt-mint);
     }
 
-    @supports (background-clip: text) {
-      .bt-hero h1 {
-        background: linear-gradient(
-          110deg,
-          #34d399,
-          #c9f9e6,
-          #d6ad78
-        );
-        background-clip: text;
-        -webkit-background-clip: text;
-        color: transparent;
-      }
-    }
-
     .bt-hero h2 {
-      margin: 0 0 18px;
       font-family: var(--bt-display);
-      font-size: clamp(1.15rem, 3.2vw, 2.4rem);
+      font-size: clamp(1.15rem,3vw,2.4rem);
       font-weight: 400;
       line-height: 1.6;
     }
 
     .bt-hero-tagline {
-      margin: 0 0 24px;
-      font-size: clamp(.95rem, 2vw, 1.3rem);
       color: var(--bt-gold);
+      font-size: clamp(.95rem,2vw,1.3rem);
       line-height: 1.8;
     }
 
     .bt-hero-description {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
       color: #d0d9e7;
-      font-size: 1rem;
       line-height: 1.95;
     }
 
@@ -542,32 +504,22 @@
       background: rgba(5,8,20,.65);
       color: var(--bt-mint);
       font-size: .73rem;
-      line-height: 1.6;
     }
 
     .bt-status::before {
       content: "";
-      flex: 0 0 7px;
+      width: 7px;
       height: 7px;
-      background: var(--bt-green);
       border-radius: 50%;
+      background: var(--bt-green);
       box-shadow: 0 0 12px var(--bt-green);
     }
-
-    .bt-hero-credit {
-      margin: 22px 0 0;
-      color: var(--bt-secondary);
-      font-size: .7rem;
-      line-height: 1.7;
-    }
-
-    /* EXHIBITION SECTION NAVIGATION */
 
     .bt-index {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 12px 27px;
+      gap: 12px 25px;
       padding: 23px 18px;
       background: var(--bt-deep);
       border-bottom: 1px solid var(--bt-line);
@@ -584,198 +536,131 @@
       color: var(--bt-mint);
     }
 
-    /* =====================================================
-       ARCHITECTURAL GALLERY
-       ===================================================== */
+    /* GENERAL CONTENT CARDS */
 
-    .bt-gallery {
-      overflow: hidden;
-      border: 1px solid var(--bt-line);
-      border-radius: 18px;
+    .bt-grid {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 20px;
+    }
+
+    .bt-grid-two {
+      grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .bt-card {
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 13px;
       background: var(--bt-panel);
     }
 
-    .bt-gallery-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 20px 25px;
-      border-bottom: 1px solid var(--bt-line);
+    .bt-card-number {
+      display: block;
+      margin-bottom: 18px;
+      color: var(--bt-gold);
+      font-size: .7rem;
+      letter-spacing: .12em;
     }
 
-    .bt-gallery-header h3 {
-      margin: 0;
-      font-size: .95rem;
-      font-weight: 600;
+    .bt-card h3 {
+      margin: 0 0 13px;
+      font-size: 1.15rem;
+      line-height: 1.55;
     }
 
-    .bt-gallery-header span {
-      color: var(--bt-secondary);
-      font-size: .72rem;
+    .bt-card p,
+    .bt-card li {
+      color: var(--bt-muted);
+      font-size: .89rem;
+      line-height: 1.85;
     }
 
-    .bt-viewport {
+    .bt-media {
       position: relative;
-      display: grid;
-      place-items: center;
-      height: min(68vh, 760px);
-      min-height: 400px;
+      aspect-ratio: 16 / 9;
       overflow: hidden;
-      background:
-        radial-gradient(
-          ellipse at center,
-          #1a3040,
-          #080d19 75%
-        );
+      border-radius: 10px;
+      background: #0a1220;
     }
 
-    .bt-viewport img {
-      position: absolute;
-      inset: 0;
+    .bt-media img {
+      display: block;
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
     }
 
-    .bt-placeholder {
-      max-width: 450px;
-      padding: 30px;
-      text-align: center;
-    }
-
-    .bt-placeholder-symbol {
-      width: 85px;
-      height: 85px;
+    .bt-media-fallback {
+      position: absolute;
+      inset: 0;
       display: grid;
-      place-items: center;
-      margin: 0 auto 20px;
-      border: 1px solid var(--bt-line);
-      border-radius: 50%;
-      color: var(--bt-mint);
-      font-family: var(--bt-display);
-      font-size: 1.25rem;
+      place-content: center;
+      padding: 20px;
+      text-align: center;
+      color: var(--bt-secondary);
+      font-size: .8rem;
+      line-height: 1.8;
     }
 
-    .bt-placeholder h3 {
-      font-size: 1.15rem;
-      font-weight: 500;
+    .bt-feature {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      align-items: center;
+      gap: 35px;
+      margin-bottom: 25px;
+      padding: 25px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 16px;
+      background: var(--bt-panel);
+    }
+
+    .bt-feature-reverse .bt-media {
+      order: 2;
+    }
+
+    .bt-feature h3 {
+      margin: 0 0 18px;
+      font-size: clamp(1.25rem,2.5vw,1.9rem);
+      line-height: 1.55;
+    }
+
+    .bt-feature p:not(.bt-kicker) {
+      color: var(--bt-muted);
+      line-height: 1.9;
+      font-size: .94rem;
+    }
+
+    .bt-notice {
+      padding: 28px;
+      border-left: 3px solid var(--bt-green);
+      background: rgba(52,211,153,.045);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .bt-notice h2,
+    .bt-notice h3 {
+      color: var(--bt-mint);
       line-height: 1.6;
     }
 
-    .bt-placeholder p {
-      color: var(--bt-muted);
-      font-size: .85rem;
-      line-height: 1.8;
-    }
-
-    .bt-viewport-label {
-      position: absolute;
-      left: 17px;
-      top: 17px;
-      z-index: 2;
-      padding: 9px 11px;
-      border-radius: 5px;
-      background: rgba(5,8,20,.88);
-      color: var(--bt-mint);
-      font-size: .64rem;
-      letter-spacing: .08em;
-    }
-
-    .bt-fullscreen {
-      position: absolute;
-      top: 17px;
-      right: 17px;
-      z-index: 3;
-      min-height: 38px;
-      padding: 9px 13px;
-      background: rgba(5,8,20,.93);
-      color: var(--bt-mint);
-      border: 1px solid var(--bt-line);
-      border-radius: 6px;
-      font-size: .75rem !important;
-      cursor: pointer;
-    }
-
-    .bt-viewport:fullscreen {
-      width: 100%;
-      height: 100%;
-      min-height: 0;
-      background: #050814;
-    }
-
-    .bt-gallery-info {
-      padding: 25px;
-      border-top: 1px solid var(--bt-line);
-    }
-
-    .bt-gallery-info h3 {
-      margin: 0 0 10px;
-      color: var(--bt-mint);
-      font-size: 1.25rem;
-    }
-
-    .bt-gallery-info p {
-      margin: 0;
+    .bt-notice p,
+    .bt-notice li {
       color: var(--bt-muted);
       font-size: .9rem;
-      line-height: 1.8;
+      line-height: 1.9;
     }
 
-    .bt-gallery-controls {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 8px;
-      padding: 16px;
-      border-top: 1px solid var(--bt-line);
-    }
-
-    .bt-gallery-button {
-      min-height: 48px;
-      padding: 12px 9px;
-      border: 1px solid rgba(255,255,255,.09);
-      border-radius: 7px;
-      background: var(--bt-deep);
-      color: var(--bt-muted);
-      font-size: .76rem !important;
-      line-height: 1.5;
-      cursor: pointer;
-    }
-
-    .bt-gallery-button:hover,
-    .bt-gallery-button[aria-pressed="true"] {
-      color: var(--bt-mint);
-      border-color: var(--bt-green);
-      background: rgba(52,211,153,.08);
-    }
-
-    .bt-gallery-status {
-      padding: 0 22px 18px;
-      color: var(--bt-secondary);
-      font-size: .75rem;
-      line-height: 1.7;
-    }
-
-    /* =====================================================
-       BIOTREE STUDIO — EMBEDDED 3D EXHIBITION
-       ===================================================== */
-
-    #studio {
-      background:
-        radial-gradient(
-          ellipse at 50% 0%,
-          rgba(52,211,153,.055),
-          transparent 70%
-        );
-    }
+    /* =========================================================
+       EMBEDDED BIOTREE STUDIO
+       Compatible with external Studio engine V1.0.
+       ========================================================= */
 
     #studio .bt3d-shell {
       overflow: hidden;
       border: 1px solid rgba(52,211,153,.25);
       border-radius: 18px;
       background: var(--bt-panel);
-      box-shadow: 0 20px 60px rgba(0,0,0,.22);
     }
 
     #studio .bt3d-header {
@@ -797,7 +682,6 @@
     #studio .bt3d-layout {
       display: grid;
       grid-template-columns: minmax(0,1fr) 265px;
-      align-items: stretch;
     }
 
     #studio .bt3d-stage {
@@ -827,8 +711,8 @@
       display: grid;
       place-items: center;
       padding: 24px;
-      text-align: center;
       overflow: auto;
+      text-align: center;
       background:
         linear-gradient(
           rgba(5,8,20,.35),
@@ -849,10 +733,9 @@
     }
 
     #studio .bt3d-cover h3 {
-      margin: 0 0 14px;
       color: var(--bt-mint);
       font-family: var(--bt-display);
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       line-height: 1.7;
     }
 
@@ -860,10 +743,6 @@
       color: var(--bt-muted);
       font-size: .85rem;
       line-height: 1.8;
-    }
-
-    #studio .bt3d-cover .bt-kicker {
-      color: var(--bt-gold);
     }
 
     #studio .bt3d-sidebar {
@@ -878,8 +757,8 @@
       margin: 18px 0 12px;
       color: var(--bt-gold);
       font-size: .8rem;
-      letter-spacing: .08em;
       text-transform: uppercase;
+      letter-spacing: .08em;
     }
 
     #studio .bt3d-buttons {
@@ -896,15 +775,14 @@
       background: var(--bt-deep);
       color: var(--bt-muted);
       font-size: .8rem;
-      line-height: 1.5;
       text-align: left;
       cursor: pointer;
     }
 
     #studio .bt3d-button:hover,
     #studio .bt3d-button[aria-pressed="true"] {
-      color: var(--bt-mint);
       border-color: var(--bt-green);
+      color: var(--bt-mint);
       background: rgba(52,211,153,.09);
     }
 
@@ -913,27 +791,19 @@
       cursor: default;
     }
 
-    #studio .bt3d-button:disabled:hover {
-      border-color: var(--bt-line);
-      background: var(--bt-deep);
-      color: var(--bt-muted);
-    }
-
     #studio .bt3d-footer {
       padding: 22px;
-      border-top: 1px solid var(--bt-line);
       background: var(--bt-deep);
+      border-top: 1px solid var(--bt-line);
     }
 
     #studio .bt3d-footer h3 {
-      margin: 0 0 10px;
       color: var(--bt-mint);
-      font-size: 1.2rem;
+      margin: 0 0 10px;
     }
 
-    #studio .bt3d-footer p:not(.bt-kicker) {
+    #studio .bt3d-footer p {
       color: var(--bt-muted);
-      font-size: .85rem;
       line-height: 1.8;
     }
 
@@ -947,32 +817,445 @@
       position: absolute;
       top: 12px;
       right: 12px;
-      z-index: 5;
       width: auto;
+      z-index: 5;
       background: rgba(5,8,20,.92);
     }
 
-    /* =====================================================
-       BIOLOGICAL ANATOMY EXPLORER
-       ===================================================== */
+    /* =========================================================
+       DISTRIBUTED INFRASTRUCTURE & PARKING EXHIBITION
+       ========================================================= */
+
+    .bt-mobility-section {
+      background: radial-gradient(
+        ellipse at top,
+        rgba(52,211,153,.06),
+        transparent 65%
+      );
+      border-top: 1px solid var(--bt-line);
+    }
+
+    .bt-deployment-card {
+      padding: 30px;
+      background: var(--bt-panel);
+      border: 1px solid var(--bt-line);
+      border-radius: 15px;
+    }
+
+    .bt-deployment-number {
+      display: block;
+      margin: 12px 0;
+      font-family: var(--bt-display);
+      font-size: clamp(2.4rem,5vw,4rem);
+      color: var(--bt-mint);
+    }
+
+    .bt-deployment-card h3 {
+      line-height: 1.6;
+    }
+
+    .bt-deployment-card p {
+      color: var(--bt-muted);
+      line-height: 1.85;
+    }
+
+    .bt-mobility-hero {
+      margin: 30px 0;
+      overflow: hidden;
+      border: 1px solid var(--bt-line);
+      border-radius: 16px;
+      background: var(--bt-panel);
+    }
+
+    .bt-mobility-hero .bt-media {
+      border-radius: 0;
+    }
+
+    .bt-mobility-copy {
+      padding: 30px;
+    }
+
+    .bt-mobility-copy h3 {
+      margin: 0 0 15px;
+      font-family: var(--bt-display);
+      color: var(--bt-mint);
+      font-size: clamp(1rem,2.5vw,1.6rem);
+      line-height: 1.7;
+    }
+
+    .bt-mobility-copy p {
+      color: var(--bt-muted);
+      line-height: 1.9;
+    }
+
+    .bt-season-card {
+      overflow: hidden;
+      border: 1px solid var(--bt-line);
+      border-radius: 14px;
+      background: var(--bt-panel);
+    }
+
+    .bt-season-card .bt-media {
+      border-radius: 0;
+    }
+
+    .bt-season-content {
+      padding: 26px;
+    }
+
+    .bt-season-content p {
+      color: var(--bt-muted);
+      font-size: .9rem;
+      line-height: 1.9;
+    }
+
+    .bt-season-summer h3 {
+      color: var(--bt-blue);
+    }
+
+    .bt-season-winter h3 {
+      color: var(--bt-gold);
+    }
+
+    .bt-season-arrow {
+      display: block;
+      font-size: 2.4rem;
+      line-height: 1;
+      margin-bottom: 15px;
+    }
+
+    .bt-cutaway {
+      margin: 30px 0 0;
+      border: 1px solid var(--bt-line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bt-panel);
+    }
+
+    .bt-cutaway .bt-media {
+      border-radius: 0;
+    }
+
+    .bt-cutaway img {
+      object-fit: contain;
+    }
+
+    .bt-cutaway figcaption {
+      padding: 25px;
+      color: var(--bt-muted);
+      font-size: .85rem;
+      line-height: 1.9;
+    }
+
+    /* =========================================================
+       ENERGY CALCULATOR
+       ========================================================= */
+
+    .bt-energy-section {
+      border-top: 1px solid var(--bt-line);
+      border-bottom: 1px solid var(--bt-line);
+      background: var(--bt-deep);
+    }
+
+    .bt-energy-shell {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+      overflow: hidden;
+      border: 1px solid var(--bt-line);
+      border-radius: 16px;
+      background: var(--bt-panel);
+    }
+
+    .bt-energy-inputs {
+      min-width: 0;
+      padding: 30px;
+    }
+
+    .bt-energy-output {
+      min-width: 0;
+      padding: 30px;
+      border-left: 1px solid var(--bt-line);
+      background: #080f19;
+    }
+
+    .bt-field {
+      margin-bottom: 22px;
+    }
+
+    .bt-field label {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--bt-muted);
+      font-size: .84rem;
+      line-height: 1.65;
+    }
+
+    .bt-field input[type="number"],
+    .bt-field select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--bt-line);
+      border-radius: 7px;
+      color: var(--bt-text);
+      background: var(--bt-deep);
+    }
+
+    .bt-field input[type="range"] {
+      width: 100%;
+      accent-color: var(--bt-green);
+    }
+
+    .bt-field output {
+      color: var(--bt-mint);
+      font-weight: 600;
+    }
+
+    .bt-energy-total {
+      display: block;
+      margin: 16px 0;
+      font-size: clamp(1.8rem,4vw,3.2rem);
+      font-weight: 600;
+      color: var(--bt-mint);
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bt-energy-metrics {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 12px;
+      margin: 25px 0;
+    }
+
+    .bt-energy-metric {
+      padding: 17px;
+      border: 1px solid var(--bt-line);
+      border-radius: 9px;
+      background: var(--bt-panel);
+    }
+
+    .bt-energy-metric span {
+      display: block;
+      color: var(--bt-secondary);
+      font-size: .72rem;
+      line-height: 1.7;
+    }
+
+    .bt-energy-metric strong {
+      display: block;
+      margin-top: 8px;
+      color: var(--bt-text);
+      font-size: clamp(1rem,2vw,1.45rem);
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bt-energy-bar {
+      display: flex;
+      height: 12px;
+      overflow: hidden;
+      margin: 20px 0;
+      border-radius: 30px;
+      background: #25303b;
+    }
+
+    #bt-ev-bar {
+      width: 60%;
+      background: var(--bt-green);
+    }
+
+    #bt-grid-bar {
+      width: 40%;
+      background: var(--bt-gold);
+    }
+
+    .bt-energy-table-wrap {
+      overflow-x: auto;
+      margin-top: 30px;
+      border: 1px solid var(--bt-line);
+      border-radius: 10px;
+    }
+
+    .bt-energy-table {
+      width: 100%;
+      min-width: 570px;
+      border-collapse: collapse;
+      font-size: .84rem;
+    }
+
+    .bt-energy-table th,
+    .bt-energy-table td {
+      padding: 16px;
+      border-bottom: 1px solid var(--bt-line);
+      text-align: left;
+      color: var(--bt-muted);
+    }
+
+    .bt-energy-table th {
+      color: var(--bt-mint);
+      background: var(--bt-panel);
+    }
+
+    .bt-energy-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ARCHITECTURAL GALLERY */
+
+    .bt-gallery {
+      overflow: hidden;
+      border: 1px solid var(--bt-line);
+      border-radius: 18px;
+      background: var(--bt-panel);
+    }
+
+    .bt-gallery-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 25px;
+    }
+
+    .bt-gallery-header h3 {
+      margin: 0;
+      font-size: .95rem;
+    }
+
+    .bt-viewport {
+      position: relative;
+      display: grid;
+      place-items: center;
+      height: min(68vh,760px);
+      min-height: 400px;
+      overflow: hidden;
+      background: radial-gradient(
+        ellipse at center,
+        #1a3040,
+        #080d19 75%
+      );
+    }
+
+    .bt-viewport img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .bt-placeholder {
+      max-width: 450px;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .bt-placeholder p {
+      color: var(--bt-muted);
+      font-size: .85rem;
+      line-height: 1.8;
+    }
+
+    .bt-viewport-label {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      padding: 9px;
+      color: var(--bt-mint);
+      background: rgba(5,8,20,.85);
+      font-size: .65rem;
+      z-index: 2;
+    }
+
+    .bt-fullscreen {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      z-index: 3;
+      padding: 10px 13px;
+      border: 1px solid var(--bt-line);
+      border-radius: 6px;
+      background: rgba(5,8,20,.92);
+      color: var(--bt-mint);
+      cursor: pointer;
+      font-size: .75rem !important;
+    }
+
+    .bt-viewport:fullscreen {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      background: #050814;
+    }
+
+    .bt-gallery-info {
+      padding: 25px;
+      border-top: 1px solid var(--bt-line);
+    }
+
+    .bt-gallery-info h3 {
+      color: var(--bt-mint);
+      margin: 0 0 12px;
+    }
+
+    .bt-gallery-info p {
+      color: var(--bt-muted);
+      line-height: 1.8;
+    }
+
+    .bt-gallery-controls {
+      display: grid;
+      grid-template-columns: repeat(6,minmax(0,1fr));
+      gap: 8px;
+      padding: 16px;
+      border-top: 1px solid var(--bt-line);
+    }
+
+    .bt-gallery-button {
+      min-height: 48px;
+      padding: 12px 9px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 7px;
+      background: var(--bt-deep);
+      color: var(--bt-muted);
+      font-size: .76rem !important;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+    .bt-gallery-button:hover,
+    .bt-gallery-button[aria-pressed="true"] {
+      color: var(--bt-mint);
+      border-color: var(--bt-green);
+      background: rgba(52,211,153,.08);
+    }
+
+    .bt-gallery-status {
+      padding: 0 22px 18px;
+      color: var(--bt-secondary);
+      font-size: .75rem;
+    }
+
+    /* BIOLOGICAL ANATOMY */
 
     .bt-anatomy-layout {
       display: grid;
-      grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+      grid-template-columns: repeat(2,minmax(0,1fr));
       gap: 24px;
       align-items: start;
     }
 
-    .bt-anatomy-visual {
+    .bt-anatomy-visual,
+    .bt-anatomy-panel {
       overflow: hidden;
-      border-radius: 16px;
       border: 1px solid var(--bt-line);
-      background:
-        radial-gradient(
-          ellipse at center,
-          #152638,
-          #080e1b 80%
-        );
+      border-radius: 16px;
+      background: var(--bt-panel);
+    }
+
+    .bt-anatomy-panel {
+      padding: 24px;
     }
 
     .bt-diagram {
@@ -982,15 +1265,15 @@
       padding: 22px;
     }
 
-    .bt-diagram .bt-organ {
-      transition: opacity .25s, filter .25s;
+    .bt-organ {
+      transition: opacity .25s,filter .25s;
     }
 
-    .bt-diagram .bt-organ.is-dimmed {
+    .bt-organ.is-dimmed {
       opacity: .18;
     }
 
-    .bt-diagram .bt-organ.is-highlighted {
+    .bt-organ.is-highlighted {
       opacity: 1;
       filter: drop-shadow(
         0 0 6px rgba(110,231,183,.6)
@@ -998,20 +1281,12 @@
     }
 
     .bt-diagram-caption {
-      margin: 0;
       padding: 18px;
       border-top: 1px solid var(--bt-line);
       color: var(--bt-secondary);
-      font-size: .72rem;
       text-align: center;
+      font-size: .75rem;
       line-height: 1.8;
-    }
-
-    .bt-anatomy-panel {
-      padding: 24px;
-      border: 1px solid var(--bt-line);
-      border-radius: 16px;
-      background: var(--bt-panel);
     }
 
     .bt-organ-controls {
@@ -1026,7 +1301,7 @@
       gap: 10px;
       min-height: 52px;
       padding: 12px;
-      border: 1px solid rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.09);
       border-radius: 7px;
       background: var(--bt-deep);
       color: var(--bt-muted);
@@ -1039,16 +1314,15 @@
       content: "";
       width: 9px;
       height: 9px;
-      flex-shrink: 0;
       border-radius: 50%;
       background: var(--organ-color,#34d399);
+      flex-shrink: 0;
     }
 
     .bt-organ-button:hover,
     .bt-organ-button[aria-pressed="true"] {
       border-color: var(--organ-color,#34d399);
       color: var(--bt-text);
-      background: rgba(52,211,153,.05);
     }
 
     .bt-organ-description {
@@ -1060,39 +1334,33 @@
     }
 
     .bt-organ-description h3 {
-      margin: 0 0 13px;
       color: var(--bt-mint);
-      font-size: 1.2rem;
       line-height: 1.6;
     }
 
-    .bt-organ-description p:not(.bt-kicker) {
-      margin: 0;
+    .bt-organ-description p {
+      color: var(--bt-muted);
       font-size: .9rem;
       line-height: 1.9;
-      color: var(--bt-muted);
     }
 
     .bt-anatomy-reference {
       margin-top: 24px;
       border: 1px solid var(--bt-line);
-      border-radius: 10px;
       padding: 20px;
+      border-radius: 10px;
       background: var(--bt-deep);
     }
 
     .bt-anatomy-reference summary {
       color: var(--bt-mint);
-      font-size: .88rem;
       cursor: pointer;
-      line-height: 1.7;
     }
 
     .bt-anatomy-reference dt {
       margin-top: 20px;
       color: var(--bt-gold);
       font-weight: 600;
-      font-size: .9rem;
     }
 
     .bt-anatomy-reference dd {
@@ -1102,166 +1370,20 @@
       line-height: 1.8;
     }
 
-    /* =====================================================
-       ENGINEERING FEATURE CARDS
-       ===================================================== */
-
-    .bt-grid {
-      display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
-      gap: 20px;
-    }
-
-    .bt-card {
-      padding: 28px;
-      border: 1px solid rgba(255,255,255,.09);
-      border-radius: 13px;
-      background: var(--bt-panel);
-    }
-
-    .bt-card-number {
-      display: block;
-      margin-bottom: 18px;
-      color: var(--bt-gold);
-      font-size: .7rem;
-      letter-spacing: .12em;
-      line-height: 1.7;
-    }
-
-    .bt-card h3 {
-      margin: 0 0 13px;
-      font-size: 1.12rem;
-      font-weight: 600;
-      line-height: 1.5;
-    }
-
-    .bt-card p {
-      margin: 0;
-      color: var(--bt-muted);
-      font-size: .88rem;
-      line-height: 1.85;
-    }
-
-    /* =====================================================
-       CLIMATE RESPONSIVE DESIGN
-       ===================================================== */
+    /* CLIMATE RESILIENCE */
 
     .bt-climate-section {
+      background: var(--bt-deep);
       border-top: 1px solid var(--bt-line);
       border-bottom: 1px solid var(--bt-line);
-      background:
-        radial-gradient(
-          ellipse at 0% 50%,
-          rgba(214,173,120,.08),
-          transparent 55%
-        ),
-        var(--bt-deep);
-    }
-
-    .bt-climate-layout {
-      display: grid;
-      grid-template-columns: repeat(2,minmax(0,1fr));
-      gap: 22px;
     }
 
     .bt-climate-card {
-      padding: 35px;
-      border: 1px solid rgba(214,173,120,.25);
-      border-radius: 14px;
-      background: #101725;
+      border-color: rgba(214,173,120,.25);
     }
 
     .bt-climate-card h3 {
-      margin: 0 0 18px;
       color: var(--bt-gold);
-      font-size: 1.3rem;
-      line-height: 1.5;
-    }
-
-    .bt-climate-card p,
-    .bt-climate-card li {
-      color: var(--bt-muted);
-      font-size: .9rem;
-      line-height: 1.85;
-    }
-
-    .bt-climate-card ul {
-      padding-left: 20px;
-    }
-
-    .bt-climate-rule {
-      margin: 30px 0 0;
-      padding: 25px;
-      border-left: 3px solid var(--bt-green);
-      background: rgba(52,211,153,.045);
-      color: var(--bt-mint);
-      font-size: 1rem;
-      line-height: 1.85;
-    }
-
-    /* =====================================================
-       ARCHITECTURAL FEATURE IMAGES
-       ===================================================== */
-
-    .bt-feature {
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      align-items: center;
-      gap: 35px;
-      margin-bottom: 30px;
-      padding: 25px;
-      border: 1px solid rgba(255,255,255,.09);
-      border-radius: 16px;
-      background: var(--bt-panel);
-    }
-
-    .bt-feature-reverse .bt-media {
-      order: 2;
-    }
-
-    .bt-feature h3 {
-      margin: 0 0 18px;
-      font-size: clamp(1.3rem,2.5vw,1.9rem);
-      line-height: 1.55;
-    }
-
-    .bt-feature p:not(.bt-kicker) {
-      color: var(--bt-muted);
-      font-size: .94rem;
-      line-height: 1.9;
-    }
-
-    .bt-media {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      border-radius: 10px;
-      background: #0a1220;
-    }
-
-    .bt-media img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .bt-media-fallback {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-content: center;
-      padding: 20px;
-      text-align: center;
-      color: var(--bt-secondary);
-      font-size: .8rem;
-      line-height: 1.8;
-      background:
-        radial-gradient(
-          ellipse at center,
-          rgba(52,211,153,.07),
-          transparent
-        );
     }
 
     /* COMMUNITY APPLICATIONS */
@@ -1274,58 +1396,23 @@
 
     .bt-application {
       overflow: hidden;
-      border: 1px solid rgba(255,255,255,.09);
+      border: 1px solid var(--bt-line);
       border-radius: 14px;
       background: var(--bt-panel);
     }
 
     .bt-application .bt-media {
       border-radius: 0;
-      aspect-ratio: 16 / 9;
     }
 
     .bt-application-content {
       padding: 26px;
     }
 
-    .bt-application h3 {
-      margin: 0 0 12px;
-      font-size: 1.15rem;
-    }
-
-    .bt-application p {
-      margin: 0;
+    .bt-application-content p {
       color: var(--bt-muted);
       font-size: .9rem;
       line-height: 1.85;
-    }
-
-    /* =====================================================
-       RESEARCH TRANSPARENCY
-       ===================================================== */
-
-    .bt-notice {
-      padding: 35px;
-      border-left: 3px solid var(--bt-green);
-      border-radius: 0 12px 12px 0;
-      background: rgba(52,211,153,.04);
-    }
-
-    .bt-notice h2 {
-      margin: 0 0 17px;
-      color: var(--bt-mint);
-      font-size: 1.3rem;
-    }
-
-    .bt-notice p,
-    .bt-notice li {
-      color: var(--bt-muted);
-      font-size: .88rem;
-      line-height: 1.9;
-    }
-
-    .bt-notice ul {
-      padding-left: 22px;
     }
 
     /* CLOSING */
@@ -1347,15 +1434,12 @@
       color: var(--bt-mint);
     }
 
-    .bt-closing p:not(.bt-kicker) {
+    .bt-closing p {
       color: var(--bt-muted);
-      font-size: .95rem;
       line-height: 1.9;
     }
 
-    /* =====================================================
-       RESPONSIVE TABLET
-       ===================================================== */
+    /* RESPONSIVE TABLET */
 
     @media (max-width: 1050px) {
 
@@ -1367,19 +1451,13 @@
         grid-template-columns: repeat(3,minmax(0,1fr));
       }
 
-      .bt-anatomy-panel {
-        padding: 17px;
-      }
-
       #studio .bt3d-layout {
         grid-template-columns: minmax(0,1fr) 225px;
       }
 
     }
 
-    /* =====================================================
-       RESPONSIVE MOBILE
-       ===================================================== */
+    /* RESPONSIVE MOBILE */
 
     @media (max-width: 768px) {
 
@@ -1403,22 +1481,18 @@
 
       .bt-hero {
         min-height: 550px;
-        padding: 65px 18px 50px;
+        padding: 65px 18px;
       }
 
       .bt-hero-description {
         font-size: .92rem;
       }
 
-      .bt-viewport {
-        height: 55vh;
-        min-height: 320px;
-      }
-
-      .bt-anatomy-layout,
-      .bt-climate-layout,
+      .bt-grid-two,
       .bt-feature,
-      .bt-application-grid {
+      .bt-anatomy-layout,
+      .bt-application-grid,
+      .bt-energy-shell {
         grid-template-columns: 1fr;
       }
 
@@ -1431,10 +1505,19 @@
         order: 0;
       }
 
-      .bt-card,
-      .bt-climate-card,
-      .bt-notice {
-        padding: 23px;
+      .bt-energy-output {
+        border-left: none;
+        border-top: 1px solid var(--bt-line);
+      }
+
+      .bt-energy-inputs,
+      .bt-energy-output {
+        padding: 22px;
+      }
+
+      .bt-viewport {
+        height: 55vh;
+        min-height: 320px;
       }
 
       #studio .bt3d-layout {
@@ -1467,15 +1550,8 @@
         grid-template-columns: repeat(2,minmax(0,1fr));
       }
 
-      .bt-viewport-label {
-        left: 9px;
-        top: 9px;
-        font-size: .56rem;
-      }
-
-      .bt-fullscreen {
-        top: 9px;
-        right: 9px;
+      .bt-actions {
+        flex-direction: column;
       }
 
       .bt-organ-button {
@@ -1483,21 +1559,16 @@
         font-size: .72rem !important;
       }
 
-      .bt-organ-description {
-        padding: 18px;
-      }
-
-      .bt-actions {
-        flex-direction: column;
+      .bt-card,
+      .bt-deployment-card,
+      .bt-notice,
+      .bt-mobility-copy,
+      .bt-season-content {
+        padding: 20px;
       }
 
       .bt-diagram {
         padding: 12px;
-      }
-
-      .bt-gallery-header,
-      .bt-gallery-info {
-        padding: 19px;
       }
 
       #studio .bt3d-cover {
@@ -1512,14 +1583,7 @@
         font-size: 1.05rem;
       }
 
-      #studio .bt3d-header,
-      #studio .bt3d-footer {
-        padding: 17px;
-      }
-
     }
-
-    /* ACCESSIBILITY */
 
     @media (prefers-reduced-motion: reduce) {
 
@@ -1536,12 +1600,7 @@
 
   </style>
 
-  <!-- =====================================================
-       THREE.JS — PINNED PUBLIC STUDIO DEPENDENCIES
-
-       Modules are imported by biotree-studio.js
-       only when the visitor launches the 3D model.
-       ===================================================== -->
+  <!-- THREE.JS — PINNED STUDIO DEPENDENCIES -->
 
   <script type="importmap">
   {
@@ -1560,9 +1619,9 @@
     Skip to content
   </a>
 
-  <!-- =====================================================
-       ORIGINAL HALOCYBERLIFE HEADER
-       ===================================================== -->
+  <!-- =========================================================
+       HALOCYBERLIFE SHARED HEADER
+       ========================================================= -->
 
   <header class="neon-header">
 
@@ -1601,34 +1660,22 @@
            aria-label="Primary navigation">
 
         <a href="/#insights"
-           class="neon-link color-blue">
-          Insights
-        </a>
+           class="neon-link color-blue">Insights</a>
 
         <a href="/blog.html"
-           class="neon-link color-cyan">
-          Articles
-        </a>
+           class="neon-link color-cyan">Articles</a>
 
         <a href="/projects.html"
-           class="neon-link color-projects is-active">
-          Projects
-        </a>
+           class="neon-link color-projects is-active">Projects</a>
 
         <a href="/about.html"
-           class="neon-link color-magenta">
-          About
-        </a>
+           class="neon-link color-magenta">About</a>
 
         <a href="/contact_us.html"
-           class="neon-link color-gold">
-          Contact
-        </a>
+           class="neon-link color-gold">Contact</a>
 
         <a href="/rpas-studio.html"
-           class="neon-link color-rpas">
-          RPAS Studio
-        </a>
+           class="neon-link color-rpas">RPAS Studio</a>
 
       </nav>
 
@@ -1636,13 +1683,11 @@
 
   </header>
 
-  <!-- =====================================================
-       MAIN BIOTREE EXHIBITION
-       ===================================================== -->
-
   <main id="main-content" class="bt-main">
 
-    <!-- CINEMATIC HERO -->
+    <!-- =======================================================
+         HERO — THE NEW BIOTREE MISSION
+         ======================================================= -->
 
     <section class="bt-hero"
              aria-labelledby="bt-main-title">
@@ -1651,8 +1696,8 @@
            id="bt-hero-image"
            src="/images/BioTree/Futuristic%20BioTree%20Night%20Plaza.png"
            alt=""
-           fetchpriority="high"
-           aria-hidden="true">
+           aria-hidden="true"
+           fetchpriority="high">
 
       <div class="bt-hero-inner">
 
@@ -1671,16 +1716,22 @@
 
         <p class="bt-hero-description">
 
-          What if public infrastructure could be
-          designed with the interconnected logic
-          of a living organism?
+          BioTree explores a new generation of public
+          infrastructure inspired by the interconnected
+          intelligence of living systems.
 
-          BioTree explores a new architectural
-          language where renewable energy,
-          thermal storage, atmospheric water
-          recovery, environmental intelligence
-          and human-centered services come
-          together within one structure.
+          Renewable electricity, thermal energy storage,
+          environmental intelligence, electric vehicle
+          charging and community services become part
+          of a unified architectural vision.
+
+        </p>
+
+        <p class="bt-hero-tagline">
+
+          Generate Locally.
+          Charge Vehicles.
+          Support the Grid.
 
         </p>
 
@@ -1690,14 +1741,14 @@
             Explore BioTree Studio
           </a>
 
-          <a href="#anatomy"
+          <a href="#mobility"
              class="bt-button bt-button-gold">
-            Discover the Anatomy
+            Discover the Mobility Edition
           </a>
 
-          <a href="#gallery"
+          <a href="#energy"
              class="bt-button bt-button-gold">
-            Architectural Gallery
+            Calculate Energy Potential
           </a>
 
         </div>
@@ -1706,9 +1757,9 @@
           Active Design &amp; Engineering Research
         </span>
 
-        <p class="bt-hero-credit">
+        <p class="bt-small">
           Original concept and development by Luis Amaya.
-          Background imagery represents an architectural concept.
+          Architectural concept imagery.
         </p>
 
       </div>
@@ -1721,44 +1772,38 @@
          aria-label="BioTree sections">
 
       <a href="#studio">3D Studio</a>
+      <a href="#mobility">Electric Mobility</a>
+      <a href="#energy">Energy Potential</a>
       <a href="#gallery">Architecture</a>
       <a href="#anatomy">Anatomy</a>
       <a href="#systems">Engineering</a>
       <a href="#climate">Climate Resilience</a>
-      <a href="#experience">Public Experience</a>
+      <a href="#experience">Community Services</a>
       <a href="#applications">Applications</a>
       <a href="#research">Research</a>
 
     </nav>
 
-    <!-- BREADCRUMB -->
-
     <nav class="bt-container bt-breadcrumb"
          aria-label="Breadcrumb">
 
-      <a href="/">Home</a>
-      <span aria-hidden="true">/</span>
-
-      <a href="/projects.html">Projects</a>
-      <span aria-hidden="true">/</span>
-
+      <a href="/">Home</a> /
+      <a href="/projects.html">Projects</a> /
       <span aria-current="page">BioTree</span>
 
     </nav>
 
-    <!-- =====================================================
-         BIOTREE STUDIO V1.0
+    <!-- =======================================================
+         01 — BIOTREE STUDIO
 
-         THE SINGLE EMBEDDED 3D EXHIBITION
-
-         Model:
+         Public model:
          /assets/biotree/biotree-public.glb
 
-         Rendering engine:
+         External engine:
          /biotree-studio.js
 
-         Private Blender master must never be uploaded.
-         ===================================================== -->
+         Keep public release disabled until validation.
+         ======================================================= -->
 
     <section id="studio" class="bt-section">
 
@@ -1773,7 +1818,8 @@
           <h2>BioTree Studio™</h2>
 
           <p>
-            Explore the architecture. Discover its anatomy.
+            Explore the architecture.
+            Discover its anatomy.
             Experience the relationship between nature,
             engineering and environmental intelligence.
           </p>
@@ -1784,9 +1830,7 @@
 
           <div class="bt3d-header">
 
-            <h3>
-              HALOCYBERLIFE™ / BIOTREE STUDIO
-            </h3>
+            <h3>HALOCYBERLIFE™ / BIOTREE STUDIO</h3>
 
             <span class="bt-small">
               PUBLIC EXHIBITION · V1.0
@@ -1796,8 +1840,6 @@
 
           <div class="bt3d-layout">
 
-            <!-- 3D VIEWPORT -->
-
             <div class="bt3d-stage" id="bt3d-stage">
 
               <div id="bt3d-canvas"
@@ -1805,10 +1847,7 @@
                    aria-label="Interactive BioTree 3D model">
               </div>
 
-              <!-- MODEL LOADING COVER -->
-
-              <div id="bt3d-cover"
-                   class="bt3d-cover">
+              <div id="bt3d-cover" class="bt3d-cover">
 
                 <div class="bt3d-cover-copy">
 
@@ -1818,57 +1857,40 @@
 
                   <h3>Enter the BioTree Experience</h3>
 
-                  <p id="bt3d-load-message"
-                     role="status">
-
+                  <p id="bt3d-load-message" role="status">
                     The public 3D model is being prepared.
                     Interactive exploration will become
                     available when the model is released.
-
                   </p>
 
-                  <!--
-                    PUBLIC MODEL RELEASE SWITCH
+                  <!-- PUBLIC MODEL RELEASE SWITCH -->
 
-                    KEEP FALSE UNTIL:
-
-                    1. Public model is sanitized.
-                    2. GLB is uploaded.
-                    3. Viewer has been tested.
-                    4. Public release is approved.
-
-                    Change to true after validation.
-                  -->
-
-                  <button
-                    id="bt3d-launch"
-                    type="button"
-                    class="bt-button"
-                    data-model-ready="false"
-                    hidden>
+                  <button id="bt3d-launch"
+                          type="button"
+                          class="bt-button"
+                          data-model-ready="false"
+                          hidden>
 
                     Launch Interactive 3D
 
                   </button>
 
                   <noscript>
-
                     <p>
                       JavaScript is required for
                       interactive 3D exploration.
                     </p>
-
                   </noscript>
 
                 </div>
 
               </div>
 
-              <button
-                id="bt3d-fullscreen"
-                class="bt3d-button bt3d-fullscreen"
-                type="button"
-                disabled>
+              <button id="bt3d-fullscreen"
+                      class="bt3d-button bt3d-fullscreen"
+                      type="button"
+                      aria-pressed="false"
+                      disabled>
 
                 Fullscreen
 
@@ -1876,14 +1898,10 @@
 
             </div>
 
-            <!-- STUDIO CONTROL CENTER -->
-
             <aside class="bt3d-sidebar"
                    aria-label="BioTree Studio controls">
 
-              <p class="bt-kicker">
-                Control Center
-              </p>
+              <p class="bt-kicker">Control Center</p>
 
               <h4>Environment</h4>
 
@@ -1893,46 +1911,29 @@
                         class="bt3d-button"
                         data-bt-light="day"
                         aria-pressed="true"
-                        disabled>
-
-                  Daylight
-
-                </button>
+                        disabled>Daylight</button>
 
                 <button type="button"
                         class="bt3d-button"
                         data-bt-light="blue"
                         aria-pressed="false"
-                        disabled>
-
-                  Blue Hour
-
-                </button>
+                        disabled>Blue Hour</button>
 
                 <button type="button"
                         class="bt3d-button"
                         data-bt-light="night"
                         aria-pressed="false"
-                        disabled>
-
-                  Night
-
-                </button>
+                        disabled>Night</button>
 
               </div>
 
               <h4>System Discovery</h4>
 
-              <div class="bt3d-buttons"
-                   id="bt3d-systems">
+              <div class="bt3d-buttons" id="bt3d-systems">
 
-                <button class="bt3d-button"
-                        type="button"
-                        disabled>
-
-                  Complete BioTree
-
-                </button>
+                <button type="button"
+                        class="bt3d-button"
+                        disabled>Complete BioTree</button>
 
               </div>
 
@@ -1941,23 +1942,15 @@
               <div class="bt3d-buttons">
 
                 <button id="bt3d-reset"
-                        class="bt3d-button"
                         type="button"
-                        disabled>
-
-                  Reset Camera
-
-                </button>
+                        class="bt3d-button"
+                        disabled>Reset Camera</button>
 
                 <button id="bt3d-rotate"
-                        class="bt3d-button"
                         type="button"
+                        class="bt3d-button"
                         aria-pressed="false"
-                        disabled>
-
-                  Auto Rotate
-
-                </button>
+                        disabled>Auto Rotate</button>
 
               </div>
 
@@ -1970,20 +1963,15 @@
 
           </div>
 
-          <!-- SELECTED SYSTEM INFORMATION -->
-
           <div class="bt3d-footer">
 
-            <p class="bt-kicker">
-              System Information
-            </p>
+            <p class="bt-kicker">System Information</p>
 
             <h3 id="bt3d-title">
               Integrated Architecture
             </h3>
 
-            <p id="bt3d-description"
-               aria-live="polite">
+            <p id="bt3d-description" aria-live="polite">
 
               Explore the relationship between the
               proposed architectural and environmental
@@ -1991,8 +1979,8 @@
 
             </p>
 
-            <p class="bt-small"
-               id="bt3d-status"
+            <p id="bt3d-status"
+               class="bt-small"
                role="status">
 
               Public 3D model pending release.
@@ -2004,30 +1992,502 @@
         </div>
 
         <p class="bt-small">
-
-          BioTree Studio presents a simplified conceptual
-          model. Visualization does not demonstrate physical
-          performance or construction readiness.
-          The exhibition does not control physical equipment
-          or collect biometric credentials.
-
+          The Studio presents a conceptual architectural
+          model. It does not operate physical equipment,
+          demonstrate verified performance or collect
+          biometric credentials.
         </p>
 
-        <div class="bt-actions">
+      </div>
 
-          <a href="#anatomy"
-             class="bt-button bt-button-gold">
+    </section>
 
-            Explore the Biological Anatomy
+    <!-- =======================================================
+         02 — BIOTREE COMMUNITY & MOBILITY EDITIONS
+         NEW INFRASTRUCTURE EXHIBITION
+         ======================================================= -->
 
-          </a>
+    <section id="mobility"
+             class="bt-section bt-mobility-section">
 
-          <a href="#gallery"
-             class="bt-button bt-button-gold">
+      <div class="bt-container">
 
-            View Architectural Perspectives
+        <div class="bt-heading">
 
-          </a>
+          <p class="bt-kicker bt-gold">
+            02 / The Infrastructure Upgrade
+          </p>
+
+          <h2>
+            Don't Replace Infrastructure.
+            Upgrade It.
+          </h2>
+
+          <p>
+            BioTree investigates how existing parks,
+            parking facilities and developed public spaces
+            could become distributed renewable energy
+            resources while retaining their original purpose.
+          </p>
+
+        </div>
+
+        <!-- TWO PRIMARY DEPLOYMENT MODELS -->
+
+        <div class="bt-grid bt-grid-two">
+
+          <article class="bt-deployment-card">
+
+            <p class="bt-kicker">
+              Community Edition
+            </p>
+
+            <strong class="bt-deployment-number">2</strong>
+
+            <h3>BioTrees per Public Park</h3>
+
+            <p>
+              A proposed standard community deployment
+              combines renewable electricity generation,
+              architectural shade, environmental comfort
+              and accessible public services.
+            </p>
+
+            <p>
+              Existing recreational areas and natural
+              vegetation remain important design
+              considerations.
+            </p>
+
+            <p class="bt-small">
+              Preliminary solar capacity: 8 kW per site,
+              assuming 4 kW per BioTree.
+            </p>
+
+          </article>
+
+          <article class="bt-deployment-card">
+
+            <p class="bt-kicker bt-gold">
+              Mobility Edition
+            </p>
+
+            <strong class="bt-deployment-number">
+              5–10
+            </strong>
+
+            <h3>BioTrees per Parking Installation</h3>
+
+            <p>
+              Rows of BioTree installations investigate
+              renewable electricity generation, EV
+              charging, seasonal thermal management
+              and convenient vehicle services within
+              existing parking environments.
+            </p>
+
+            <p>
+              Installations could occupy selected
+              landscaped islands, perimeter areas and
+              parking-space head zones, subject to
+              site-specific engineering.
+            </p>
+
+            <p class="bt-small">
+              Preliminary solar capacity: 20–40 kW per
+              site at the assumed 4 kW per BioTree.
+            </p>
+
+          </article>
+
+        </div>
+
+        <!-- IMAGE 15 — CONNECTED PARKING NETWORK -->
+
+        <article class="bt-mobility-hero">
+
+          <div class="bt-media">
+
+            <img data-asset="biotree-15-parking-network.png"
+                 alt="Conceptual connected row of BioTree solar installations serving electric vehicles in an existing parking lot"
+                 loading="lazy"
+                 decoding="async"
+                 hidden>
+
+            <div class="bt-media-fallback">
+              BioTree Mobility Network Visualization
+            </div>
+
+          </div>
+
+          <div class="bt-mobility-copy">
+
+            <p class="bt-kicker">
+              Distributed Energy Infrastructure
+            </p>
+
+            <h3>
+              A Parking Space Can Become an Energy Resource.
+            </h3>
+
+            <p>
+              Instead of creating entirely new energy
+              facilities on additional land, BioTree
+              investigates the productive use of existing
+              developed environments.
+            </p>
+
+            <p>
+              A coordinated installation of five to ten
+              architectural solar trees could contribute
+              electricity to vehicle charging systems
+              and, where permitted, export available
+              surplus electricity to the grid.
+            </p>
+
+            <p>
+              Selected parking spaces may benefit from
+              architectural shade, integrated lighting,
+              accessible charging equipment and
+              convenient community vehicle services.
+            </p>
+
+            <p class="bt-small">
+              AI-assisted architectural concept imagery.
+              Layout, parking retention, accessibility,
+              structural capacity and electrical design
+              require site-specific assessment.
+            </p>
+
+          </div>
+
+        </article>
+
+        <!-- SEASONAL AIRFLOW -->
+
+        <div class="bt-heading">
+
+          <p class="bt-kicker">
+            Climate-Responsive Respiratory Architecture
+          </p>
+
+          <h2>
+            One Respiratory System.
+            Two Seasonal Strategies.
+          </h2>
+
+          <p>
+            BioTree investigates controlled internal
+            ventilation and the recovery of useful heat
+            through independently protected airflow
+            pathways.
+          </p>
+
+        </div>
+
+        <div class="bt-grid bt-grid-two">
+
+          <!-- IMAGE 13 — SUMMER -->
+
+          <article class="bt-season-card bt-season-summer">
+
+            <div class="bt-media">
+
+              <img data-asset="biotree-13-parking-summer.png"
+                   alt="Conceptual BioTree summer configuration showing upward heat ventilation and shaded electric vehicle parking"
+                   loading="lazy"
+                   decoding="async"
+                   hidden>
+
+              <div class="bt-media-fallback">
+                Summer Airflow Configuration
+              </div>
+
+            </div>
+
+            <div class="bt-season-content">
+
+              <span class="bt-season-arrow"
+                    aria-hidden="true"
+                    style="color:#7dd3fc">↑</span>
+
+              <p class="bt-kicker">Summer Mode</p>
+
+              <h3>Release Heat Upward</h3>
+
+              <p>
+                During warm conditions, controlled
+                ventilation would investigate directing
+                unwanted internal heat upward and away
+                from occupied areas.
+              </p>
+
+              <p>
+                Photovoltaic shade and independent
+                environmental cooling strategies could
+                contribute to more comfortable charging
+                and parking environments.
+              </p>
+
+              <p class="bt-small">
+                Upward airflow is a proposed operating
+                strategy, subject to thermal and airflow
+                validation.
+              </p>
+
+            </div>
+
+          </article>
+
+          <!-- IMAGE 14 — WINTER -->
+
+          <article class="bt-season-card bt-season-winter">
+
+            <div class="bt-media">
+
+              <img data-asset="biotree-14-parking-winter.png"
+                   alt="Conceptual winter BioTree parking installation with downward tempered warm airflow over electric vehicle charging areas"
+                   loading="lazy"
+                   decoding="async"
+                   hidden>
+
+              <div class="bt-media-fallback">
+                Winter Heat Recovery Configuration
+              </div>
+
+            </div>
+
+            <div class="bt-season-content">
+
+              <span class="bt-season-arrow"
+                    aria-hidden="true"
+                    style="color:#d6ad78">↓</span>
+
+              <p class="bt-kicker bt-gold">
+                Winter Mode
+              </p>
+
+              <h3>Recover and Redirect Useful Heat</h3>
+
+              <p>
+                In cold conditions, the proposed
+                respiratory architecture investigates
+                redirecting appropriately tempered
+                recovered heat downward toward selected
+                vehicle and pedestrian areas.
+              </p>
+
+              <p>
+                The design objective is to improve
+                comfort during charging and assist
+                with localized frost and ice mitigation
+                where sufficient thermal energy is
+                available.
+              </p>
+
+              <p class="bt-small">
+                Continuous defrosting is not guaranteed.
+                Heat availability, wind, snowfall,
+                surface temperatures, drainage and
+                refreezing risks require validation.
+              </p>
+
+            </div>
+
+          </article>
+
+        </div>
+
+        <!-- IMAGE 16 — FREE AIR AND VEHICLE SERVICES -->
+
+        <article class="bt-feature"
+                 style="margin-top:30px">
+
+          <div class="bt-media">
+
+            <img data-asset="biotree-16-vehicle-services.png"
+                 alt="Conceptual BioTree vehicle service station with EV charging equipment, ventilation and accessible tire inflation hose"
+                 loading="lazy"
+                 decoding="async"
+                 hidden>
+
+            <div class="bt-media-fallback">
+              BioTree Vehicle Service Interface
+            </div>
+
+          </div>
+
+          <div>
+
+            <p class="bt-kicker">
+              Community Mobility Services
+            </p>
+
+            <h3>
+              Charge Your Vehicle.
+              Check Your Tires.
+            </h3>
+
+            <p>
+              The BioTree Mobility Edition proposes
+              free self-service tire inflation as an
+              accessible community amenity.
+            </p>
+
+            <p>
+              A curbside service terminal with a
+              retractable air hose would allow drivers
+              to check and adjust tire pressure without
+              visiting a separate service station.
+            </p>
+
+            <p>
+              The tire inflation supply would use a
+              dedicated clean-air system with appropriate
+              filtration, temperature management and
+              regulated pressure.
+            </p>
+
+            <p>
+              This service is independent of the
+              high-temperature thermal ventilation
+              system. Hot thermal exhaust is not
+              intended for direct tire inflation.
+            </p>
+
+            <p class="bt-small">
+              Drivers would follow vehicle-manufacturer
+              tire-pressure recommendations. Charging
+              prices are not specified by this concept.
+              Free service refers to proposed tire
+              inflation.
+            </p>
+
+          </div>
+
+        </article>
+
+        <!-- IMAGE 17 — UNDERGROUND INFRASTRUCTURE -->
+
+        <div class="bt-heading"
+             style="margin-top:65px">
+
+          <p class="bt-kicker">
+            The Roots of Distributed Infrastructure
+          </p>
+
+          <h2>
+            What Lies Beneath the Architecture?
+          </h2>
+
+          <p>
+            The BioTree network investigates coordinated
+            energy distribution and dedicated infrastructure
+            pathways connecting multiple architectural
+            installations.
+          </p>
+
+        </div>
+
+        <figure class="bt-cutaway">
+
+          <div class="bt-media">
+
+            <img data-asset="biotree-17-parking-underground.png"
+                 alt="Illustrative cutaway of a proposed BioTree parking network showing water utilities, electrical storage, thermal infrastructure and coordinated monitoring"
+                 loading="lazy"
+                 decoding="async"
+                 hidden>
+
+            <div class="bt-media-fallback">
+              Underground Infrastructure Concept
+            </div>
+
+          </div>
+
+          <figcaption>
+
+            <strong>Conceptual parking infrastructure
+            visualization.</strong>
+
+            This illustration explores potential
+            relationships between water utilities,
+            electrical energy storage, thermal
+            infrastructure and monitoring.
+
+            It is not an approved engineering layout.
+            The original BioTree configuration retains
+            its central above-ground sand-based thermal
+            heart.
+
+            Any additional underground thermal or
+            electrical storage arrangement requires
+            independent engineering assessment.
+
+            Storage mass does not establish electrical
+            capacity, and stored heat is not directly
+            equivalent to stored electricity.
+
+          </figcaption>
+
+        </figure>
+
+        <div class="bt-grid"
+             style="margin-top:24px">
+
+          <article class="bt-card">
+
+            <span class="bt-card-number">
+              01 / ENERGY DISTRIBUTION
+            </span>
+
+            <h3>Connected Infrastructure</h3>
+
+            <p>
+              Protected electrical distribution and
+              coordinated energy management investigate
+              connections between renewable generation,
+              charging equipment and the local grid.
+            </p>
+
+          </article>
+
+          <article class="bt-card">
+
+            <span class="bt-card-number">
+              02 / MODULAR STORAGE
+            </span>
+
+            <h3>Independent Energy Storage</h3>
+
+            <p>
+              Distributed storage modules investigate
+              energy balancing between production
+              and demand. Thermal and electrical storage
+              remain distinct systems with different
+              conversion, containment and safety
+              requirements.
+            </p>
+
+          </article>
+
+          <article class="bt-card">
+
+            <span class="bt-card-number">
+              03 / EXISTING LAND
+            </span>
+
+            <h3>Upgrade Existing Spaces</h3>
+
+            <p>
+              The proposed architecture prioritizes
+              existing parking facilities and developed
+              public areas rather than unnecessary
+              expansion into recreational or undeveloped
+              land.
+            </p>
+
+          </article>
 
         </div>
 
@@ -2035,9 +2495,574 @@
 
     </section>
 
-    <!-- =====================================================
-         ARCHITECTURAL GALLERY
-         ===================================================== -->
+    <!-- =======================================================
+         03 — INTERACTIVE ENERGY POTENTIAL CALCULATOR
+
+         Illustrative assumptions only.
+         No official park or parking inventory asserted.
+         No household equivalence.
+         Thermal energy excluded from electrical generation.
+         ======================================================= -->
+
+    <section id="energy"
+             class="bt-section bt-energy-section">
+
+      <div class="bt-container">
+
+        <div class="bt-heading">
+
+          <p class="bt-kicker">
+            03 / Distributed Renewable Energy
+          </p>
+
+          <h2>
+            From One Tree to a Regional Energy Network
+          </h2>
+
+          <p>
+            Explore the potential scale of coordinated
+            BioTree installations serving electric
+            mobility and the electrical grid.
+          </p>
+
+        </div>
+
+        <div class="bt-energy-shell">
+
+          <div class="bt-energy-inputs">
+
+            <p class="bt-kicker">
+              Deployment Parameters
+            </p>
+
+            <div class="bt-field">
+
+              <label for="bt-region">
+                Illustrative deployment scenario
+              </label>
+
+              <select id="bt-region">
+
+                <option value="county">
+                  County-scale scenario
+                </option>
+
+                <option value="state">
+                  Statewide-scale scenario
+                </option>
+
+                <option value="pilot">
+                  Pilot-scale scenario
+                </option>
+
+                <option value="custom">
+                  Custom scenario
+                </option>
+
+              </select>
+
+            </div>
+
+            <div class="bt-grid bt-grid-two">
+
+              <div class="bt-field">
+
+                <label for="bt-parks">
+                  Participating public parks
+                </label>
+
+                <input type="number"
+                       id="bt-parks"
+                       min="0"
+                       max="1000000"
+                       step="1"
+                       value="1000">
+
+                <p class="bt-small">
+                  Fixed at 2 BioTrees per park.
+                </p>
+
+              </div>
+
+              <div class="bt-field">
+
+                <label for="bt-parking-lots">
+                  Participating parking lots
+                </label>
+
+                <input type="number"
+                       id="bt-parking-lots"
+                       min="0"
+                       max="1000000"
+                       step="1"
+                       value="1000">
+
+              </div>
+
+            </div>
+
+            <div class="bt-field">
+
+              <label for="bt-parking-trees">
+
+                BioTrees per parking lot:
+                <output id="bt-parking-trees-value">10</output>
+
+              </label>
+
+              <input type="range"
+                     id="bt-parking-trees"
+                     min="5"
+                     max="10"
+                     step="1"
+                     value="10">
+
+            </div>
+
+            <div class="bt-field">
+
+              <label for="bt-solar-capacity">
+
+                Photovoltaic capacity per tree:
+                <output id="bt-solar-capacity-value">
+                  4 kW
+                </output>
+
+              </label>
+
+              <input type="range"
+                     id="bt-solar-capacity"
+                     min="1"
+                     max="15"
+                     step="0.5"
+                     value="4">
+
+              <p class="bt-small">
+                Higher-capacity configurations are
+                hypothetical and require adequate
+                photovoltaic area and engineering
+                validation.
+              </p>
+
+            </div>
+
+            <div class="bt-field">
+
+              <label for="bt-sun-hours">
+
+                Equivalent peak sunlight:
+                <output id="bt-sun-hours-value">
+                  5.5 h/day
+                </output>
+
+              </label>
+
+              <input type="range"
+                     id="bt-sun-hours"
+                     min="2"
+                     max="8"
+                     step="0.1"
+                     value="5.5">
+
+            </div>
+
+            <div class="bt-field">
+
+              <label for="bt-performance">
+
+                PV performance factor:
+                <output id="bt-performance-value">80%</output>
+
+              </label>
+
+              <input type="range"
+                     id="bt-performance"
+                     min="50"
+                     max="95"
+                     step="5"
+                     value="80">
+
+            </div>
+
+            <div class="bt-field">
+
+              <label for="bt-internal-demand">
+
+                Internal electricity allowance:
+                <output id="bt-internal-demand-value">
+                  20%
+                </output>
+
+              </label>
+
+              <input type="range"
+                     id="bt-internal-demand"
+                     min="0"
+                     max="100"
+                     step="5"
+                     value="20">
+
+              <p class="bt-small">
+                Illustrative allowance for ventilation,
+                pumps, controls, lighting, water recovery
+                and other internal electrical demands.
+                Actual demand must be measured.
+              </p>
+
+            </div>
+
+            <div class="bt-field">
+
+              <label for="bt-ev-allocation">
+
+                Available electricity allocated to EVs:
+                <output id="bt-ev-allocation-value">60%</output>
+
+              </label>
+
+              <input type="range"
+                     id="bt-ev-allocation"
+                     min="0"
+                     max="100"
+                     step="5"
+                     value="60">
+
+            </div>
+
+            <button type="button"
+                    id="bt-energy-reset"
+                    class="bt-button bt-button-gold">
+
+              Reset Calculator
+
+            </button>
+
+          </div>
+
+          <!-- CALCULATOR RESULTS -->
+
+          <div class="bt-energy-output"
+               aria-labelledby="bt-energy-result-heading">
+
+            <p class="bt-kicker">
+              Projected Energy Potential
+            </p>
+
+            <h3 id="bt-energy-result-heading">
+              Annual Gross Solar Electricity
+            </h3>
+
+            <strong id="bt-annual-energy"
+                    class="bt-energy-total">
+
+              77.088 GWh
+
+            </strong>
+
+            <p id="bt-energy-scenario-status"
+               class="bt-small"
+               role="status">
+
+              Illustrative scenario, not an official
+              inventory of eligible sites.
+
+            </p>
+
+            <div class="bt-energy-metrics">
+
+              <div class="bt-energy-metric">
+
+                <span>Community installations</span>
+
+                <strong id="bt-park-count">2,000</strong>
+
+              </div>
+
+              <div class="bt-energy-metric">
+
+                <span>Mobility installations</span>
+
+                <strong id="bt-parking-count">10,000</strong>
+
+              </div>
+
+              <div class="bt-energy-metric">
+
+                <span>Total BioTrees</span>
+
+                <strong id="bt-total-count">12,000</strong>
+
+              </div>
+
+              <div class="bt-energy-metric">
+
+                <span>Installed solar capacity</span>
+
+                <strong id="bt-total-capacity">48 MW</strong>
+
+              </div>
+
+              <div class="bt-energy-metric">
+
+                <span>Park annual generation</span>
+
+                <strong id="bt-park-energy">
+                  12.848 GWh
+                </strong>
+
+              </div>
+
+              <div class="bt-energy-metric">
+
+                <span>Parking annual generation</span>
+
+                <strong id="bt-parking-energy">
+                  64.24 GWh
+                </strong>
+
+              </div>
+
+              <div class="bt-energy-metric">
+
+                <span>Average daily gross generation</span>
+
+                <strong id="bt-daily-energy">
+                  211.2 MWh
+                </strong>
+
+              </div>
+
+              <div class="bt-energy-metric">
+
+                <span>Available after internal allowance</span>
+
+                <strong id="bt-net-energy">
+                  61.670 GWh
+                </strong>
+
+              </div>
+
+            </div>
+
+            <p class="bt-kicker">
+              Electric Mobility &amp; Grid Allocation
+            </p>
+
+            <div class="bt-energy-bar"
+                 aria-hidden="true">
+
+              <div id="bt-ev-bar"></div>
+              <div id="bt-grid-bar"></div>
+
+            </div>
+
+            <div class="bt-energy-metrics">
+
+              <div class="bt-energy-metric">
+
+                <span>EV charging allocation</span>
+
+                <strong id="bt-ev-energy"
+                        style="color:#34d399">
+
+                  37.002 GWh
+
+                </strong>
+
+              </div>
+
+              <div class="bt-energy-metric">
+
+                <span>Potential grid allocation</span>
+
+                <strong id="bt-grid-energy"
+                        style="color:#d6ad78">
+
+                  24.668 GWh
+
+                </strong>
+
+              </div>
+
+              <div class="bt-energy-metric">
+
+                <span>Equivalent EV miles per year</span>
+
+                <strong id="bt-ev-miles">
+                  111.01 million
+                </strong>
+
+              </div>
+
+              <div class="bt-energy-metric">
+
+                <span>Estimated EV battery energy</span>
+
+                <strong id="bt-ev-delivered">
+                  33.302 GWh
+                </strong>
+
+              </div>
+
+            </div>
+
+            <p class="bt-small">
+
+              EV mileage assumes 0.30 kWh per mile
+              and 90% charging efficiency.
+
+              Grid allocation is potential electricity
+              available for export, not a guaranteed
+              delivered quantity.
+
+              Storage losses, export restrictions,
+              additional equipment demands and timing
+              of production are not fully modeled.
+
+            </p>
+
+            <p class="bt-small">
+
+              Peak charging power and vehicle charging
+              time depend on charger capacity, storage,
+              available grid connection and vehicle
+              requirements.
+
+            </p>
+
+          </div>
+
+        </div>
+
+        <noscript>
+
+          <p class="bt-small">
+
+            JavaScript is required for adjustable energy
+            scenarios. The following reference table
+            remains available.
+
+          </p>
+
+        </noscript>
+
+        <!-- STATIC ENERGY SCENARIOS -->
+
+        <div class="bt-energy-table-wrap">
+
+          <table class="bt-energy-table">
+
+            <caption class="bt-small"
+                     style="padding:12px">
+
+              Preliminary gross solar generation
+              scenarios at 4 kW per BioTree,
+              5.5 peak sun hours and 80% performance.
+
+            </caption>
+
+            <thead>
+
+              <tr>
+                <th scope="col">Deployment</th>
+                <th scope="col">BioTrees</th>
+                <th scope="col">Capacity</th>
+                <th scope="col">Annual electricity</th>
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td>One public park</td>
+                <td>2</td>
+                <td>8 kW</td>
+                <td>12.848 MWh</td>
+              </tr>
+
+              <tr>
+                <td>One parking installation</td>
+                <td>5</td>
+                <td>20 kW</td>
+                <td>32.12 MWh</td>
+              </tr>
+
+              <tr>
+                <td>One expanded parking installation</td>
+                <td>10</td>
+                <td>40 kW</td>
+                <td>64.24 MWh</td>
+              </tr>
+
+              <tr>
+                <td>100 expanded parking installations</td>
+                <td>1,000</td>
+                <td>4 MW</td>
+                <td>6.424 GWh</td>
+              </tr>
+
+              <tr>
+                <td>1,000 expanded parking installations</td>
+                <td>10,000</td>
+                <td>40 MW</td>
+                <td>64.24 GWh</td>
+              </tr>
+
+              <tr>
+                <td>10,000 expanded parking installations</td>
+                <td>100,000</td>
+                <td>400 MW</td>
+                <td>642.4 GWh</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <div class="bt-notice"
+             style="margin-top:28px">
+
+          <h3>
+            Los Angeles County and California
+          </h3>
+
+          <p>
+            BioTree research investigates how
+            coordinated deployments across public parks
+            and existing parking facilities could
+            contribute to regional renewable electricity
+            generation.
+          </p>
+
+          <p>
+            The calculator allows county-scale and
+            statewide-scale scenarios without claiming
+            that illustrative site counts represent
+            verified inventories of eligible parks
+            or parking facilities.
+          </p>
+
+          <p>
+            Actual regional projections require
+            confirmed site inventories, usable area,
+            solar resource data, shading analysis,
+            measured energy demand, landowner approval
+            and electrical interconnection assessment.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =======================================================
+         04 — ARCHITECTURAL GALLERY
+         17 PLANNED PERSPECTIVES
+         ======================================================= -->
 
     <section id="gallery" class="bt-section">
 
@@ -2046,18 +3071,15 @@
         <div class="bt-heading">
 
           <p class="bt-kicker">
-            02 / Architectural Exhibition
+            04 / Architectural Exhibition
           </p>
 
           <h2>Nature Meets Engineering</h2>
 
           <p>
-            Explore the evolving visual identity
-            of BioTree, from its photovoltaic
-            canopy to its illuminated public spaces.
-            Concept imagery communicates the
-            architectural vision rather than
-            a finalized engineering configuration.
+            Explore BioTree's evolving architectural
+            identity and proposed community and
+            electric mobility applications.
           </p>
 
         </div>
@@ -2066,18 +3088,15 @@
 
           <div class="bt-gallery-header">
 
-            <h3>
-              HaloCyberLife Architectural Explorer
-            </h3>
+            <h3>HaloCyberLife Architectural Explorer</h3>
 
-            <span>
+            <span class="bt-small">
               BioTree™ / Concept Gallery
             </span>
 
           </div>
 
-          <div id="bt-viewport"
-               class="bt-viewport">
+          <div id="bt-viewport" class="bt-viewport">
 
             <img id="bt-preview"
                  alt="BioTree architectural visualization"
@@ -2085,13 +3104,6 @@
 
             <div id="bt-placeholder"
                  class="bt-placeholder">
-
-              <div class="bt-placeholder-symbol"
-                   aria-hidden="true">
-
-                BT
-
-              </div>
 
               <h3 id="bt-placeholder-title">
                 BioTree Architectural Exhibition
@@ -2108,8 +3120,8 @@
               HALOCYBERLIFE™ / BIOTREE
             </div>
 
-            <button type="button"
-                    id="bt-fullscreen"
+            <button id="bt-fullscreen"
+                    type="button"
                     class="bt-fullscreen"
                     aria-pressed="false"
                     hidden>
@@ -2117,15 +3129,6 @@
               Fullscreen
 
             </button>
-
-            <noscript>
-
-              <p class="bt-small">
-                Enable JavaScript to explore
-                the image gallery.
-              </p>
-
-            </noscript>
 
           </div>
 
@@ -2140,8 +3143,7 @@
             </h3>
 
             <p id="bt-gallery-description">
-              Organic architectural geometry integrating
-              renewable energy and proposed public services.
+              Integrated environmental architecture.
             </p>
 
           </div>
@@ -2165,9 +3167,9 @@
 
     </section>
 
-    <!-- =====================================================
-         BIOLOGICAL ANATOMY
-         ===================================================== -->
+    <!-- =======================================================
+         05 — BIOLOGICAL ANATOMY
+         ======================================================= -->
 
     <section id="anatomy" class="bt-section">
 
@@ -2176,22 +3178,15 @@
         <div class="bt-heading">
 
           <p class="bt-kicker">
-            03 / Biological Architecture
+            05 / Biological Architecture
           </p>
 
           <h2>The Anatomy of BioTree™</h2>
 
           <p>
-
-            Nature organizes complex functions through
-            interconnected but specialized systems.
-
-            BioTree investigates how that principle
-            could inform environmental architecture.
-
-            Select an anatomical system to discover
-            its proposed purpose.
-
+            Specialized systems work within a unified
+            architectural concept while maintaining
+            appropriate functional independence.
           </p>
 
         </div>
@@ -2200,13 +3195,7 @@
 
           <div class="bt-anatomy-visual">
 
-            <!--
-              SIMPLIFIED PUBLIC ANATOMY ILLUSTRATION
-
-              Not to scale.
-              Not an engineering or construction drawing.
-              Private dimensions and routing excluded.
-            -->
+            <!-- CONCEPTUAL DIAGRAM — NOT TO SCALE -->
 
             <svg class="bt-diagram"
                  viewBox="0 0 500 480"
@@ -2215,34 +3204,34 @@
                  aria-labelledby="bt-diagram-title bt-diagram-desc">
 
               <title id="bt-diagram-title">
-                Simplified BioTree biological anatomy
+                BioTree functional anatomy
               </title>
 
               <desc id="bt-diagram-desc">
-                Conceptual tree-shaped architecture
-                featuring photovoltaic leaves,
-                central thermal storage,
-                independent air and water systems,
-                structural support and
-                underground utilities.
+                A conceptual illustration showing solar
+                leaves, the above-ground thermal heart,
+                thermal protection, airflow, water
+                pathways and underground utilities.
               </desc>
 
               <defs>
 
                 <linearGradient id="bt-bronze-gradient">
+
                   <stop offset="0" stop-color="#78543a"/>
                   <stop offset=".5" stop-color="#d6ad78"/>
                   <stop offset="1" stop-color="#78543a"/>
+
                 </linearGradient>
 
                 <radialGradient id="bt-heart-gradient">
+
                   <stop offset="0" stop-color="#efb46d"/>
                   <stop offset="1" stop-color="#a8652d"/>
+
                 </radialGradient>
 
               </defs>
-
-              <!-- BACKGROUND GRID -->
 
               <g stroke="#263746"
                  stroke-width=".6"
@@ -2254,36 +3243,26 @@
                 <path d="M30 340 H470"/>
                 <path d="M30 420 H470"/>
 
-                <path d="M250 25 V460"
-                      stroke-dasharray="4 6"/>
-
               </g>
 
               <!-- ROOTS -->
 
-              <g class="bt-organ"
-                 data-organ="roots">
+              <g class="bt-organ" data-organ="roots">
 
                 <rect x="95" y="365"
                       width="310" height="88"
-                      rx="7"
-                      fill="#233744"
+                      rx="7" fill="#233744"
                       stroke="#8395a3"/>
 
                 <rect x="112" y="384"
                       width="73" height="47"
-                      rx="4"
-                      fill="#405461"
+                      rx="4" fill="#405461"
                       stroke="#a4b4bf"/>
 
                 <path d="M148 384 V371 H242 V350"
                       fill="none"
                       stroke="#9baebc"
                       stroke-width="5"/>
-
-                <path d="M92 452 H408"
-                      stroke="#889aa8"
-                      stroke-width="6"/>
 
               </g>
 
@@ -2305,7 +3284,7 @@
 
               </g>
 
-              <!-- PHOTOVOLTAIC LEAVES -->
+              <!-- LEAVES -->
 
               <g class="bt-organ"
                  data-organ="leaves"
@@ -2318,37 +3297,23 @@
                          transform="rotate(-18 78 75)"/>
 
                 <ellipse cx="155" cy="50"
-                         rx="49" ry="18"
-                         transform="rotate(-12 155 50)"/>
+                         rx="49" ry="18"/>
 
                 <ellipse cx="250" cy="40"
                          rx="50" ry="18"/>
 
                 <ellipse cx="345" cy="50"
-                         rx="49" ry="18"
-                         transform="rotate(12 345 50)"/>
+                         rx="49" ry="18"/>
 
                 <ellipse cx="422" cy="75"
                          rx="48" ry="18"
                          transform="rotate(18 422 75)"/>
 
-                <g stroke="#759db5"
-                   stroke-width="1">
-
-                  <path d="M39 86 L117 64"/>
-                  <path d="M110 59 L200 41"/>
-                  <path d="M201 40 H299"/>
-                  <path d="M300 41 L390 59"/>
-                  <path d="M383 64 L461 86"/>
-
-                </g>
-
               </g>
 
               <!-- IMMUNE SYSTEM -->
 
-              <g class="bt-organ"
-                 data-organ="immune">
+              <g class="bt-organ" data-organ="immune">
 
                 <path d="M229 190 H271 L316 345 H184 Z"
                       fill="#d5cdb3"
@@ -2362,20 +3327,14 @@
 
               </g>
 
-              <!-- THERMAL HEART -->
+              <!-- ABOVE-GROUND THERMAL HEART -->
 
-              <g class="bt-organ"
-                 data-organ="heart">
+              <g class="bt-organ" data-organ="heart">
 
                 <path d="M235 235 H265 L301 337 H199 Z"
                       fill="url(#bt-heart-gradient)"
                       stroke="#e2b779"
                       stroke-width="2"/>
-
-                <path d="M219 305 H281"
-                      stroke="#f5cc94"
-                      stroke-width="1.5"
-                      stroke-dasharray="3 4"/>
 
                 <text x="250" y="323"
                       text-anchor="middle"
@@ -2388,10 +3347,9 @@
 
               </g>
 
-              <!-- LUNGS -->
+              <!-- INDEPENDENT RESPIRATORY PATHWAYS -->
 
-              <g class="bt-organ"
-                 data-organ="lungs">
+              <g class="bt-organ" data-organ="lungs">
 
                 <rect x="231" y="90"
                       width="38" height="43"
@@ -2400,31 +3358,24 @@
                       stroke="#c4d5df"
                       stroke-width="2"/>
 
-                <!-- INHALATION -->
-
-                <path d="M250 130 Q278 158 284 210
-                         Q320 285 360 365 V383"
+                <path d="M250 130 Q278 158 284 210 Q320 285 360 365 V383"
                       fill="none"
                       stroke="#7dd3fc"
                       stroke-width="7"/>
 
-                <!-- EXHALATION -->
-
-                <path d="M154 382 V351 Q221 260 220 150
-                         Q190 110 153 79"
+                <path d="M154 382 V351 Q221 260 220 150 Q190 110 153 79"
                       fill="none"
                       stroke="#34d399"
                       stroke-width="7"/>
 
-                <path d="M310 352 Q279 260 280 150
-                         Q310 110 347 79"
+                <path d="M310 352 Q279 260 280 150 Q310 110 347 79"
                       fill="none"
                       stroke="#34d399"
                       stroke-width="7"/>
 
               </g>
 
-              <!-- WATER VEINS -->
+              <!-- WATER AND MIST VEINS -->
 
               <g class="bt-organ"
                  data-organ="veins"
@@ -2432,21 +3383,15 @@
                  stroke-width="4"
                  fill="none">
 
-                <path d="M342 405 V359
-                         Q289 255 293 148
-                         L375 95"/>
+                <path d="M342 405 V359 Q289 255 293 148 L375 95"/>
 
-                <path d="M342 405 H211
-                         V364
-                         Q201 258 207 157
-                         L122 95"/>
+                <path d="M342 405 H211 V364 Q201 258 207 157 L122 95"/>
 
               </g>
 
               <!-- KIDNEYS -->
 
-              <g class="bt-organ"
-                 data-organ="kidneys">
+              <g class="bt-organ" data-organ="kidneys">
 
                 <rect x="319" y="383"
                       width="68" height="47"
@@ -2455,20 +3400,15 @@
                       stroke="#7dd3fc"
                       stroke-width="2"/>
 
-                <path d="M330 405 H376"
+                <path d="M330 405 H376 M344 390 V421 M361 390 V421"
                       stroke="#a5f3fc"
                       stroke-width="2"/>
-
-                <path d="M344 390 V421 M361 390 V421"
-                      stroke="#a5f3fc"
-                      stroke-width="1"/>
 
               </g>
 
               <!-- NERVOUS SYSTEM -->
 
-              <g class="bt-organ"
-                 data-organ="nervous">
+              <g class="bt-organ" data-organ="nervous">
 
                 <rect x="215" y="384"
                       width="75" height="47"
@@ -2476,8 +3416,7 @@
                       fill="#403c62"
                       stroke="#c4b5fd"/>
 
-                <path d="M251 384 V355 L276 270
-                         V169 L250 120"
+                <path d="M251 384 V355 L276 270 V169 L250 120"
                       fill="none"
                       stroke="#c4b5fd"
                       stroke-width="2"
@@ -2489,15 +3428,11 @@
                 <circle cx="276" cy="169"
                         r="5" fill="#c4b5fd"/>
 
-                <circle cx="250" cy="120"
-                        r="5" fill="#c4b5fd"/>
-
               </g>
 
               <!-- ARCHITECTURAL SKIN -->
 
-              <g class="bt-organ"
-                 data-organ="skin">
+              <g class="bt-organ" data-organ="skin">
 
                 <path d="M151 346 Q224 238 211 154"
                       fill="none"
@@ -2523,39 +3458,24 @@
 
               </g>
 
-              <!-- GROUND LEVEL -->
-
               <path d="M30 360 H470"
                     stroke="#789b83"
                     stroke-width="3"/>
-
-              <text x="35" y="20"
-                    fill="#aab3c8"
-                    font-size="9"
-                    letter-spacing="1.5">
-
-                BIOTREE / FUNCTIONAL ANATOMY
-
-              </text>
 
             </svg>
 
             <p class="bt-diagram-caption">
 
-              Simplified conceptual illustration.
-              Not to scale. Not a construction drawing.
+              Simplified conceptual anatomy.
+              Not to scale or a construction drawing.
 
             </p>
 
           </div>
 
-          <!-- ANATOMY CONTROL PANEL -->
-
           <div class="bt-anatomy-panel">
 
-            <p class="bt-kicker">
-              Select a System
-            </p>
+            <p class="bt-kicker">Select a System</p>
 
             <div id="bt-organ-controls"
                  class="bt-organ-controls"
@@ -2578,10 +3498,8 @@
 
               <p id="bt-organ-description">
 
-                BioTree uses the analogy of living
-                systems to explain the relationships
-                between its proposed architectural
-                and environmental functions.
+                Explore the biological relationships
+                behind BioTree's proposed architecture.
 
               </p>
 
@@ -2589,8 +3507,8 @@
 
             <div class="bt-actions">
 
-              <button type="button"
-                      id="bt-reset-anatomy"
+              <button id="bt-reset-anatomy"
+                      type="button"
                       class="bt-button"
                       hidden>
 
@@ -2607,26 +3525,9 @@
 
             </div>
 
-            <noscript>
-
-              <p class="bt-small">
-                The complete anatomy is described
-                in the reference section below.
-              </p>
-
-            </noscript>
-
           </div>
 
         </div>
-
-        <!-- =================================================
-             STATIC ANATOMY REFERENCE
-
-             Available without JavaScript.
-             Also used as the source for interactive
-             descriptions, avoiding duplicated data.
-             ================================================= -->
 
         <details class="bt-anatomy-reference">
 
@@ -2646,10 +3547,10 @@
 
             <dd>
               Nature-inspired photovoltaic surfaces
-              explore renewable electricity generation
-              while providing architectural shade.
-              Actual generation depends on location,
-              orientation, climate and equipment.
+              investigate renewable electricity for
+              public services, electric mobility
+              and grid contribution while providing
+              architectural shade.
             </dd>
 
             <dt data-key="heart"
@@ -2663,28 +3564,32 @@
             <dd>
               A central above-ground sand-based thermal
               storage concept investigates the retention
-              of energy as heat. It is distinct from
-              electrical battery storage and requires
-              appropriate containment and thermal protection.
-              Conversion of stored heat into electricity
-              would require suitable conversion equipment.
+              and controlled recovery of heat. This
+              thermal battery is distinct from electrical
+              battery storage. Heat-to-electricity
+              conversion would require appropriate
+              conversion equipment.
             </dd>
 
             <dt data-key="lungs"
                 data-label="Lungs"
                 data-color="#7dd3fc">
 
-              Lungs — Inhalation and Exhalation
+              Lungs — Respiratory Architecture
 
             </dt>
 
             <dd>
-              Independent respiratory pathways investigate
-              atmospheric intake for condensation and
-              controlled canopy outflow for noninjurious
-              bird deterrence. Airflow performance,
-              energy use, noise and wildlife impacts
-              require evaluation.
+              Independent atmospheric intake and
+              controlled outflow pathways investigate
+              water condensation, internal ventilation,
+              canopy bird deterrence and seasonal heat
+              management. Summer operation explores upward
+              heat rejection, while winter operation
+              explores controlled recovery and downward
+              delivery of appropriately tempered heat.
+              Tire inflation requires a separate clean,
+              regulated compressed-air supply.
             </dd>
 
             <dt data-key="veins"
@@ -2696,11 +3601,11 @@
             </dt>
 
             <dd>
-              Independent pathways investigate the
-              distribution of water, controlled mist
-              and thermal energy through appropriately
-              isolated systems. Water and electrical
-              infrastructure must remain protected.
+              Independent circulation pathways
+              investigate water distribution,
+              controlled mist delivery and appropriate
+              thermal energy transfer through isolated
+              systems.
             </dd>
 
             <dt data-key="kidneys"
@@ -2712,12 +3617,11 @@
             </dt>
 
             <dd>
-              Atmospheric condensation, filtration and
-              water treatment investigate opportunities
-              for water recovery. Condensation depends
-              on humidity, dew point, temperature and
-              available energy. Drinking water requires
-              appropriate treatment and testing.
+              Atmospheric condensation, filtration
+              and water treatment investigate the
+              recovery of atmospheric moisture.
+              Drinking-water services require appropriate
+              treatment, testing and approval.
             </dd>
 
             <dt data-key="spine"
@@ -2729,12 +3633,11 @@
             </dt>
 
             <dd>
-              An independent structural framework
-              supports the canopy and integrated
-              architectural systems. Structural loading,
-              foundation design, wind resistance and
-              thermal expansion require engineering
-              assessment.
+              Independent structural architecture
+              supports the proposed canopy and
+              integrated equipment. Foundation design,
+              environmental loading and thermal
+              expansion require professional assessment.
             </dd>
 
             <dt data-key="nervous"
@@ -2746,10 +3649,11 @@
             </dt>
 
             <dd>
-              Sensors, monitoring and protective controls
-              investigate coordination between renewable
-              energy, water recovery, airflow, temperature
-              management and public services.
+              Monitoring and protective controls
+              investigate coordinated renewable generation,
+              energy storage, EV charging, grid export,
+              respiratory systems and environmental
+              services.
             </dd>
 
             <dt data-key="immune"
@@ -2761,12 +3665,12 @@
             </dt>
 
             <dd>
-              Independent thermal barriers and protective
-              controls are intended to address internally
-              stored heat and extreme external summer
-              temperatures. Safety objectives include
-              conditions involving active cooling or
-              ventilation failure.
+              Independent passive thermal barriers and
+              active protective controls investigate
+              protection against internal stored heat
+              and extreme external environmental
+              temperatures, including appropriate
+              responses to cooling and ventilation failure.
             </dd>
 
             <dt data-key="roots"
@@ -2779,10 +3683,10 @@
 
             <dd>
               Foundations, mechanical utilities and
-              selected service connections may be
-              integrated below ground while maintaining
-              the central thermal storage concept
-              above ground.
+              protected service connections investigate
+              coordination between multiple BioTree
+              installations. The original central
+              thermal heart remains above ground.
             </dd>
 
             <dt data-key="skin"
@@ -2795,10 +3699,9 @@
 
             <dd>
               Organic bronze-toned forms, timber-inspired
-              finishes, photovoltaic leaf surfaces and
-              integrated illumination explore a cohesive
-              architectural identity that connects
-              technology with public experience.
+              finishes, photovoltaic leaf surfaces
+              and integrated illumination explore
+              a unified architectural identity.
             </dd>
 
           </dl>
@@ -2809,9 +3712,9 @@
 
     </section>
 
-    <!-- =====================================================
-         INTEGRATED ENGINEERING
-         ===================================================== -->
+    <!-- =======================================================
+         06 — INTEGRATED ENGINEERING
+         ======================================================= -->
 
     <section id="systems" class="bt-section">
 
@@ -2820,16 +3723,15 @@
         <div class="bt-heading">
 
           <p class="bt-kicker">
-            04 / Integrated Engineering
+            06 / Integrated Engineering
           </p>
 
           <h2>More Than an Architectural Landmark</h2>
 
           <p>
-            BioTree investigates how specialized systems
-            could coexist within a shared architectural
-            framework without compromising their
-            independent functions.
+            BioTree investigates independent systems
+            working within a shared infrastructure
+            framework.
           </p>
 
         </div>
@@ -2839,15 +3741,16 @@
           <article class="bt-card">
 
             <span class="bt-card-number">
-              01 / RENEWABLE ENERGY
+              01 / ELECTRICITY
             </span>
 
             <h3>Photovoltaic Generation</h3>
 
             <p>
-              A botanical solar canopy investigates
-              renewable energy collection and
-              architectural shading.
+              Botanical solar surfaces investigate
+              renewable electricity generation for
+              local demand, electric vehicles and
+              potential grid contribution.
             </p>
 
           </article>
@@ -2855,16 +3758,15 @@
           <article class="bt-card">
 
             <span class="bt-card-number">
-              02 / THERMAL ENERGY
+              02 / THERMAL STORAGE
             </span>
 
             <h3>The Central Thermal Heart</h3>
 
             <p>
-              Above-ground sand-based storage investigates
-              the retention and controlled recovery of
-              thermal energy independently from
-              electrical battery systems.
+              Above-ground sand-based storage
+              investigates the controlled retention
+              and recovery of thermal energy.
             </p>
 
           </article>
@@ -2878,9 +3780,9 @@
             <h3>Atmospheric Water Recovery</h3>
 
             <p>
-              Dedicated intake and condensation systems
-              investigate the recovery of atmospheric
-              moisture under suitable environmental
+              Independent atmospheric intake and
+              condensation systems investigate water
+              recovery under suitable environmental
               and energy conditions.
             </p>
 
@@ -2889,16 +3791,16 @@
           <article class="bt-card">
 
             <span class="bt-card-number">
-              04 / CANOPY OUTFLOW
+              04 / RESPIRATORY OUTFLOW
             </span>
 
-            <h3>Controlled Respiratory Outflow</h3>
+            <h3>Controlled Air Circulation</h3>
 
             <p>
-              Independent airflow channels investigate
-              noninjurious bird deterrence around the
-              photovoltaic canopy, subject to wildlife,
-              noise and performance assessment.
+              Dedicated airflow systems investigate
+              internal ventilation, controlled
+              canopy outflow and noninjurious
+              bird deterrence.
             </p>
 
           </article>
@@ -2906,16 +3808,50 @@
           <article class="bt-card">
 
             <span class="bt-card-number">
-              05 / WATER CIRCULATION
+              05 / SEASONAL HEAT
+            </span>
+
+            <h3>Thermal Recovery</h3>
+
+            <p>
+              Useful recovered heat could be directed
+              toward selected winter service areas
+              through appropriately controlled and
+              protected thermal pathways.
+            </p>
+
+          </article>
+
+          <article class="bt-card">
+
+            <span class="bt-card-number">
+              06 / COMMUNITY AIR
+            </span>
+
+            <h3>Free Tire Inflation</h3>
+
+            <p>
+              A dedicated compressed-air service
+              investigates convenient tire maintenance
+              without relying on direct high-temperature
+              respiratory exhaust.
+            </p>
+
+          </article>
+
+          <article class="bt-card">
+
+            <span class="bt-card-number">
+              07 / WATER CIRCULATION
             </span>
 
             <h3>Protected Water Infrastructure</h3>
 
             <p>
-              Independent water treatment, drinking-water
-              distribution and controlled mist systems
-              explore environmental and community services
-              with appropriate hygiene protections.
+              Independent water treatment,
+              distribution and controlled mist
+              systems explore public and
+              environmental services.
             </p>
 
           </article>
@@ -2923,15 +3859,33 @@
           <article class="bt-card">
 
             <span class="bt-card-number">
-              06 / SYSTEM INTELLIGENCE
+              08 / ELECTRIC MOBILITY
             </span>
 
-            <h3>Independent Monitoring</h3>
+            <h3>EV Charging Infrastructure</h3>
 
             <p>
-              Environmental sensors and protective control
-              systems investigate coordinated operations,
-              fault detection and safe protective shutdown.
+              Coordinated charging systems investigate
+              the productive use of locally generated
+              renewable electricity within existing
+              parking environments.
+            </p>
+
+          </article>
+
+          <article class="bt-card">
+
+            <span class="bt-card-number">
+              09 / GRID CONTRIBUTION
+            </span>
+
+            <h3>Distributed Energy Management</h3>
+
+            <p>
+              Coordinated energy controls investigate
+              the allocation of electricity between
+              internal requirements, vehicle charging,
+              storage and permitted grid export.
             </p>
 
           </article>
@@ -2942,9 +3896,9 @@
 
     </section>
 
-    <!-- =====================================================
-         EXTREME CLIMATE RESEARCH
-         ===================================================== -->
+    <!-- =======================================================
+         07 — EXTREME CLIMATE RESILIENCE
+         ======================================================= -->
 
     <section id="climate"
              class="bt-section bt-climate-section">
@@ -2954,7 +3908,7 @@
         <div class="bt-heading">
 
           <p class="bt-kicker bt-gold">
-            05 / Climate-Responsive Architecture
+            07 / Climate-Responsive Architecture
           </p>
 
           <h2>
@@ -2963,65 +3917,61 @@
           </h2>
 
           <p>
-            BioTree is being developed around an
-            extreme-climate resilience objective.
-            The architecture must address heat originating
-            inside the structure as well as heat imposed
-            by the surrounding environment.
+            BioTree investigates resilience against
+            internally stored heat and external
+            environmental extremes.
           </p>
 
         </div>
 
-        <div class="bt-climate-layout">
+        <div class="bt-grid bt-grid-two">
 
-          <article class="bt-climate-card">
-
-            <p class="bt-kicker bt-gold">
-              Internal Thermal Energy
-            </p>
+          <article class="bt-card bt-climate-card">
 
             <h3>Protect the Thermal Heart</h3>
 
             <p>
-              The central thermal storage concept
-              requires independent containment and
-              isolation from the surrounding air,
-              water, structural and public-service systems.
+              Internally stored thermal energy requires
+              independent containment, monitoring and
+              protection of nearby systems.
             </p>
 
             <ul>
 
               <li>Passive thermal isolation.</li>
+
               <li>Independent temperature monitoring.</li>
-              <li>Controlled thermal energy transfer.</li>
+
+              <li>Controlled heat recovery.</li>
+
               <li>Thermal expansion considerations.</li>
-              <li>Protective responses to equipment failure.</li>
+
+              <li>Protective failure responses.</li>
 
             </ul>
 
           </article>
 
-          <article class="bt-climate-card">
-
-            <p class="bt-kicker bt-gold">
-              External Environmental Heat
-            </p>
+          <article class="bt-card bt-climate-card">
 
             <h3>Protect the Surrounding Systems</h3>
 
             <p>
-              Extreme summer conditions and direct solar
-              exposure introduce additional thermal
-              challenges that must be evaluated separately
-              from the stored internal heat.
+              External heat, cold, precipitation,
+              wind and environmental exposure
+              require independent design assessment.
             </p>
 
             <ul>
 
               <li>Solar heat-gain management.</li>
-              <li>Protected water and respiratory pathways.</li>
-              <li>Electronic equipment temperature limits.</li>
-              <li>Safe public contact temperatures.</li>
+
+              <li>Safe public-contact temperatures.</li>
+
+              <li>Weather-protected electrical equipment.</li>
+
+              <li>Drainage and freeze protection.</li>
+
               <li>Climate-specific operating strategies.</li>
 
             </ul>
@@ -3030,34 +3980,37 @@
 
         </div>
 
-        <p class="bt-climate-rule">
+        <div class="bt-notice"
+             style="margin-top:28px">
 
-          <strong>Core design principle:</strong>
+          <h3>
+            Core Design Principle
+          </h3>
 
-          Thermal safety should not depend exclusively on
-          another system remaining operational. Passive
-          protection and independent protective controls
-          are fundamental research objectives.
+          <p>
+            Thermal safety should not depend exclusively
+            on another system remaining operational.
+            Passive thermal protection and independent
+            protective controls are essential research
+            objectives.
+          </p>
 
-        </p>
+          <p>
+            Recovered winter heat must remain within
+            safe delivery limits. Frost mitigation
+            depends on available thermal power and
+            local environmental conditions.
+          </p>
 
-        <p class="bt-small">
-
-          Extreme-climate operation is a design objective,
-          not a demonstrated performance guarantee.
-          Environmental operating limits, material selection,
-          thermal performance and failure conditions require
-          detailed engineering validation.
-
-        </p>
+        </div>
 
       </div>
 
     </section>
 
-    <!-- =====================================================
-         HUMAN-CENTERED PUBLIC EXPERIENCE
-         ===================================================== -->
+    <!-- =======================================================
+         08 — HUMAN-CENTERED COMMUNITY EXPERIENCE
+         ======================================================= -->
 
     <section id="experience" class="bt-section">
 
@@ -3066,32 +4019,28 @@
         <div class="bt-heading">
 
           <p class="bt-kicker">
-            06 / Human-Centered Infrastructure
+            08 / Human-Centered Infrastructure
           </p>
 
           <h2>A Place to Rest, Connect and Recharge</h2>
 
           <p>
-            Technology should contribute to public spaces
-            without overwhelming the people who use them.
-            BioTree explores infrastructure as an inviting
-            architectural experience.
+            Technology should contribute to everyday
+            public life without overwhelming the
+            people who use it.
           </p>
 
         </div>
-
-        <!-- PUBLIC COMFORT -->
 
         <article class="bt-feature">
 
           <div class="bt-media">
 
-            <img
-              data-asset="biotree-05-public-comfort.webp"
-              alt="Conceptual BioTree public seating and environmental comfort"
-              loading="lazy"
-              decoding="async"
-              hidden>
+            <img data-asset="biotree-05-public-comfort.webp"
+                 alt="Proposed BioTree seating and public comfort environment"
+                 loading="lazy"
+                 decoding="async"
+                 hidden>
 
             <div class="bt-media-fallback">
               Public Comfort Visualization
@@ -3102,41 +4051,36 @@
           <div>
 
             <p class="bt-kicker">
-              Environmental Comfort
+              Community Comfort
             </p>
 
             <h3>Comfort Through Architecture</h3>
 
             <p>
-              Integrated seating, architectural shade
-              and controlled environmental cooling
-              investigate more welcoming outdoor
-              gathering spaces.
+              Integrated seating, shade and controlled
+              environmental cooling investigate more
+              welcoming outdoor gathering spaces.
             </p>
 
             <p>
-              Mist cooling is dependent on local
-              humidity, temperature, wind conditions,
-              water quality and appropriate operating
-              controls.
+              Mist cooling depends on humidity,
+              temperature, wind, water quality and
+              appropriate operating controls.
             </p>
 
           </div>
 
         </article>
 
-        <!-- INTELLIGENT ACCESS -->
-
         <article class="bt-feature bt-feature-reverse">
 
           <div class="bt-media">
 
-            <img
-              data-asset="biotree-06-charging.webp"
-              alt="Conceptual integrated personal-device charging lockers"
-              loading="lazy"
-              decoding="async"
-              hidden>
+            <img data-asset="biotree-06-charging.webp"
+                 alt="Proposed BioTree personal-device charging compartments"
+                 loading="lazy"
+                 decoding="async"
+                 hidden>
 
             <div class="bt-media-fallback">
               Intelligent Charging Locker Concept
@@ -3150,50 +4094,45 @@
               Intelligent Public Access
             </p>
 
-            <h3>Recharge With Confidence</h3>
+            <h3>Personal-Device Charging</h3>
 
             <p>
-              Integrated charging compartments investigate
-              convenient personal-device charging and
-              temporary secure storage in shared public
-              environments.
+              Integrated charging compartments
+              investigate convenient personal-device
+              charging and temporary storage.
             </p>
 
             <p>
-              Proposed access methods explore optional
+              Proposed access methods explore voluntary
               biometric verification, printed recovery
-              tickets and accessible alternatives.
-              Participation and biometric enrollment
-              would be voluntary.
+              tickets and accessible non-biometric
+              alternatives.
             </p>
 
             <p>
-              Privacy, electrical safety, emergency access,
-              recovery procedures and accessibility are
-              essential development considerations.
+              Privacy, electrical safety, accessibility
+              and emergency recovery remain essential
+              development considerations.
             </p>
 
             <p class="bt-small">
-              No biometric information is requested or
-              collected by the BioTree exhibition.
+              No biometric information is collected
+              by this digital exhibition.
             </p>
 
           </div>
 
         </article>
 
-        <!-- WATER STATION -->
-
         <article class="bt-feature">
 
           <div class="bt-media">
 
-            <img
-              data-asset="biotree-07-water-station.webp"
-              alt="Conceptual BioTree independent public water station"
-              loading="lazy"
-              decoding="async"
-              hidden>
+            <img data-asset="biotree-07-water-station.webp"
+                 alt="Conceptual independent BioTree public water station"
+                 loading="lazy"
+                 decoding="async"
+                 hidden>
 
             <div class="bt-media-fallback">
               Independent Public Water Station
@@ -3210,35 +4149,30 @@
             <h3>Water as a Community Service</h3>
 
             <p>
-              BioTree explores independent drinking-water
-              and bottle-refill facilities alongside
+              Independent drinking-water and bottle
+              refill facilities are explored alongside
               atmospheric water recovery research.
             </p>
 
             <p>
-              Recovered atmospheric moisture is not
-              automatically potable. Appropriate treatment,
-              water-quality monitoring and applicable
-              regulatory approval are prerequisites
-              for public drinking-water services.
+              Recovered atmospheric water requires
+              appropriate treatment and testing
+              before use as drinking water.
             </p>
 
           </div>
 
         </article>
 
-        <!-- NIGHT EXPERIENCE -->
-
         <article class="bt-feature bt-feature-reverse">
 
           <div class="bt-media">
 
-            <img
-              data-asset="biotree-08-night.webp"
-              alt="Illustrative BioTree architectural lighting at night"
-              loading="lazy"
-              decoding="async"
-              hidden>
+            <img data-asset="biotree-08-night.webp"
+                 alt="BioTree conceptual architectural lighting at night"
+                 loading="lazy"
+                 decoding="async"
+                 hidden>
 
             <div class="bt-media-fallback">
               BioTree After Sunset
@@ -3252,18 +4186,20 @@
               Beyond Daylight
             </p>
 
-            <h3>A Different Experience After Sunset</h3>
+            <h3>Architecture After Sunset</h3>
 
             <p>
-              Warm architectural illumination, botanical
-              accents and integrated lighting explore
-              BioTree as a recognizable nighttime landmark.
+              Warm architectural illumination,
+              botanical accents and integrated
+              lighting explore a recognizable
+              nighttime identity.
             </p>
 
             <p>
-              Lighting and nighttime services depend
-              on the final electrical supply, energy
-              management and environmental design.
+              Nighttime charging and other services
+              depend on appropriate electrical
+              storage, grid supply and energy
+              management.
             </p>
 
           </div>
@@ -3274,9 +4210,9 @@
 
     </section>
 
-    <!-- =====================================================
-         COMMUNITY APPLICATIONS
-         ===================================================== -->
+    <!-- =======================================================
+         09 — COMMUNITY APPLICATIONS
+         ======================================================= -->
 
     <section id="applications" class="bt-section">
 
@@ -3285,34 +4221,31 @@
         <div class="bt-heading">
 
           <p class="bt-kicker">
-            07 / Adaptable Infrastructure
+            09 / Adaptable Infrastructure
           </p>
 
           <h2>One Architecture. Many Environments.</h2>
 
           <p>
-            BioTree investigates adaptable configurations
-            that could respond to different climates,
-            community needs, budgets and infrastructure
-            requirements.
+            BioTree investigates compatible deployment
+            opportunities across parks, civic spaces,
+            educational facilities and existing
+            parking infrastructure.
           </p>
 
         </div>
 
         <div class="bt-application-grid">
 
-          <!-- URBAN PLAZAS -->
-
           <article class="bt-application">
 
             <div class="bt-media">
 
-              <img
-                data-asset="biotree-09-urban-plaza.webp"
-                alt="Conceptual BioTree urban plaza installation"
-                loading="lazy"
-                decoding="async"
-                hidden>
+              <img data-asset="biotree-09-urban-plaza.webp"
+                   alt="Proposed BioTree urban plaza installation"
+                   loading="lazy"
+                   decoding="async"
+                   hidden>
 
               <div class="bt-media-fallback">
                 Urban Plaza Concept
@@ -3325,8 +4258,8 @@
               <h3>Urban Plazas</h3>
 
               <p>
-                Architectural shade, renewable energy
-                and accessible public amenities within
+                Renewable generation, architectural
+                shade and public amenities within
                 pedestrian environments.
               </p>
 
@@ -3334,18 +4267,15 @@
 
           </article>
 
-          <!-- COMMUNITY PARKS -->
-
           <article class="bt-application">
 
             <div class="bt-media">
 
-              <img
-                data-asset="biotree-10-community-park.webp"
-                alt="Conceptual BioTree installation in a community park"
-                loading="lazy"
-                decoding="async"
-                hidden>
+              <img data-asset="biotree-10-community-park.webp"
+                   alt="Proposed community park BioTree installation"
+                   loading="lazy"
+                   decoding="async"
+                   hidden>
 
               <div class="bt-media-fallback">
                 Community Park Concept
@@ -3358,27 +4288,24 @@
               <h3>Community Parks</h3>
 
               <p>
-                Welcoming gathering spaces combining
-                landscape architecture, environmental
-                research and everyday community services.
+                A proposed two-tree deployment
+                combining public comfort and
+                renewable electricity generation.
               </p>
 
             </div>
 
           </article>
 
-          <!-- UNIVERSITY CAMPUSES -->
-
           <article class="bt-application">
 
             <div class="bt-media">
 
-              <img
-                data-asset="biotree-11-campus.webp"
-                alt="Conceptual BioTree educational campus installation"
-                loading="lazy"
-                decoding="async"
-                hidden>
+              <img data-asset="biotree-11-campus.webp"
+                   alt="Proposed educational campus BioTree installation"
+                   loading="lazy"
+                   decoding="async"
+                   hidden>
 
               <div class="bt-media-fallback">
                 Educational Campus Concept
@@ -3391,27 +4318,24 @@
               <h3>Educational Campuses</h3>
 
               <p>
-                Outdoor study environments, charging
-                facilities and opportunities for
-                environmental education.
+                Outdoor learning, renewable energy
+                education and convenient public
+                charging services.
               </p>
 
             </div>
 
           </article>
 
-          <!-- CONNECTED INFRASTRUCTURE -->
-
           <article class="bt-application">
 
             <div class="bt-media">
 
-              <img
-                data-asset="biotree-12-network.webp"
-                alt="Conceptual network of BioTree installations"
-                loading="lazy"
-                decoding="async"
-                hidden>
+              <img data-asset="biotree-12-network.webp"
+                   alt="Proposed distributed BioTree network"
+                   loading="lazy"
+                   decoding="async"
+                   hidden>
 
               <div class="bt-media-fallback">
                 Connected BioTree Network
@@ -3421,13 +4345,12 @@
 
             <div class="bt-application-content">
 
-              <h3>Connected BioTree Networks</h3>
+              <h3>Regional BioTree Networks</h3>
 
               <p>
-                Research into coordinated renewable
-                energy management and distributed
-                environmental infrastructure across
-                multiple installations.
+                Coordinated energy infrastructure
+                connecting community parks and
+                mobility installations.
               </p>
 
             </div>
@@ -3440,9 +4363,9 @@
 
     </section>
 
-    <!-- =====================================================
+    <!-- =======================================================
          RESEARCH TRANSPARENCY
-         ===================================================== -->
+         ======================================================= -->
 
     <section id="research" class="bt-section">
 
@@ -3461,76 +4384,97 @@
           </p>
 
           <p>
-            Architectural visualizations and digital
-            engineering models communicate proposed
-            system relationships and design objectives.
-            They do not establish physical performance,
-            regulatory compliance or construction readiness.
+            Architectural visualizations, digital
+            engineering models and energy calculators
+            communicate proposed system relationships
+            and design objectives.
           </p>
 
           <p>
-            Areas requiring continued assessment include:
+            They do not establish physical performance,
+            regulatory compliance, construction readiness
+            or commercial availability.
           </p>
 
           <ul>
 
             <li>
-              Structural capacity, foundation design,
-              environmental loading and public accessibility.
+              Photovoltaic capacity and actual annual
+              renewable electricity generation require
+              site-specific validation.
             </li>
 
             <li>
-              Internal thermal containment and independent
-              protection against external environmental heat.
+              Thermal storage and electrical storage
+              are distinct and must not be counted as
+              interchangeable energy supplies.
             </li>
 
             <li>
-              Electrical safety, energy generation,
-              storage and protective shutdown systems.
+              Seasonal heat recovery requires an
+              independently verified thermal budget.
             </li>
 
             <li>
-              Airflow performance, pressure management,
-              noise and wildlife impacts.
+              Tire inflation requires dedicated
+              regulated pressure, appropriate air
+              quality and safe operating temperatures.
             </li>
 
             <li>
-              Atmospheric water recovery, treatment,
-              water quality and hygiene.
+              Winter frost mitigation is a research
+              objective, not a guarantee of continuously
+              ice-free parking surfaces.
             </li>
 
             <li>
-              Public contact safety, maintenance access,
-              equipment reliability and fault conditions.
+              EV charging requires appropriate
+              electrical infrastructure, protection,
+              charging equipment and accessibility.
             </li>
 
             <li>
-              Privacy, accessibility and secure recovery
-              procedures for proposed public services.
+              Grid export depends on available
+              electricity, interconnection agreements
+              and applicable utility requirements.
+            </li>
+
+            <li>
+              Modular storage requires appropriate
+              containment, ventilation, fire protection,
+              monitoring and service access.
+            </li>
+
+            <li>
+              Water recovery and drinking-water
+              services require treatment, testing
+              and regulatory approval.
+            </li>
+
+            <li>
+              Regional deployment scenarios require
+              verified inventories, landowner approval
+              and individual site suitability assessment.
             </li>
 
           </ul>
 
           <p>
-            BioTree is presented as a conceptual research
-            initiative, not a certified, commercially
-            available or operational installation.
-            Performance and feasibility remain subject
-            to qualified engineering assessment and
-            applicable regulatory requirements.
-          </p>
-
-          <p>
             Public representations intentionally simplify
             selected internal systems. Detailed private
-            engineering information is not included
-            in this exhibition.
+            engineering information is excluded.
           </p>
 
           <p>
-            The biological anatomy is an explanatory
-            analogy. BioTree is an engineered architectural
-            concept, not a biological organism.
+            AI-assisted architectural imagery represents
+            conceptual applications and may differ
+            from the developing engineering model.
+          </p>
+
+          <p>
+            BioTree is not currently presented as
+            a certified, commercially available
+            or operational installation.
           </p>
 
         </div>
@@ -3539,9 +4483,9 @@
 
     </section>
 
-    <!-- =====================================================
-         HALOCYBERLIFE VISION
-         ===================================================== -->
+    <!-- =======================================================
+         THE HALOCYBERLIFE MISSION
+         ======================================================= -->
 
     <section class="bt-closing">
 
@@ -3550,19 +4494,23 @@
       </p>
 
       <h2>
-
-        Don't Just Read About Innovation.
-        Experience It.
-
+        The Future Doesn't Always Need New Infrastructure.
+        Sometimes It Needs an Upgrade.
       </h2>
 
       <p>
 
-        Inspired by nature.<br>
-        Developed through engineering.<br>
-        Designed for humanity.
+        Generate Locally.<br>
+        Charge Vehicles.<br>
+        Support the Grid.<br>
+        Serve the Community.
 
       </p>
+
+      <h2>
+        Don't Just Read About Innovation.
+        Experience It.
+      </h2>
 
       <p>
         Explore. Interact. Discover. Imagine.
@@ -3570,10 +4518,14 @@
 
       <div class="bt-actions">
 
-        <a href="#studio"
-           class="bt-button">
-
+        <a href="#studio" class="bt-button">
           Return to BioTree Studio
+        </a>
+
+        <a href="#energy"
+           class="bt-button bt-button-gold">
+
+          Explore Energy Potential
 
         </a>
 
@@ -3597,26 +4549,23 @@
 
   </main>
 
-  <!-- =====================================================
-       ORIGINAL HALOCYBERLIFE FOOTER
-       ===================================================== -->
+  <!-- =========================================================
+       HALOCYBERLIFE SHARED FOOTER
+       ========================================================= -->
 
   <footer class="site-footer">
 
     <div class="container footer-inner">
 
-      <!-- BRAND -->
-
       <div class="footer-column">
 
         <div class="footer-brand">
 
-          <img
-            src="/images/negative_white_halocyberlife_logo.webp"
-            alt="HaloCyberLife logo"
-            class="footer-logo"
-            loading="lazy"
-            decoding="async">
+          <img src="/images/negative_white_halocyberlife_logo.webp"
+               alt="HaloCyberLife logo"
+               class="footer-logo"
+               loading="lazy"
+               decoding="async">
 
           <span class="footer-brand-text">
             HaloCyberLife
@@ -3640,8 +4589,6 @@
 
       </div>
 
-      <!-- FOOTER NAVIGATION -->
-
       <div class="footer-column">
 
         <h3 class="footer-heading">Navigate</h3>
@@ -3649,65 +4596,45 @@
         <ul class="footer-links">
 
           <li>
-            <a href="/#insights">
-              Featured Articles
-            </a>
+            <a href="/#insights">Featured Articles</a>
           </li>
 
           <li>
-            <a href="/blog.html">
-              All Articles
-            </a>
+            <a href="/blog.html">All Articles</a>
           </li>
 
           <li>
-            <a href="/projects.html">
-              Projects
-            </a>
+            <a href="/projects.html">Projects</a>
           </li>
 
           <li>
             <a href="/biotree.html"
-               aria-current="page">
-              BioTree
-            </a>
+               aria-current="page">BioTree</a>
           </li>
 
           <li>
-            <a href="/about.html">
-              About
-            </a>
+            <a href="/about.html">About</a>
           </li>
 
           <li>
-            <a href="/contact_us.html">
-              Contact
-            </a>
+            <a href="/contact_us.html">Contact</a>
           </li>
 
           <li>
-            <a href="/rpas-studio.html">
-              RPAS Studio
-            </a>
+            <a href="/rpas-studio.html">RPAS Studio</a>
           </li>
 
           <li>
-            <a href="/privacy-terms.html">
-              Privacy &amp; Terms
-            </a>
+            <a href="/privacy-terms.html">Privacy &amp; Terms</a>
           </li>
 
           <li>
-            <a href="/sitemap.html">
-              Site Map
-            </a>
+            <a href="/sitemap.html">Site Map</a>
           </li>
 
         </ul>
 
       </div>
-
-      <!-- CONTACT AND SOCIAL -->
 
       <div class="footer-column">
 
@@ -3718,9 +4645,7 @@
         <div class="footer-social">
 
           <a href="mailto:luisamaya@halocyberlife.com">
-
             luisamaya@halocyberlife.com
-
           </a>
 
         </div>
@@ -3750,15 +4675,13 @@
 
   </footer>
 
-  <!-- =====================================================
-       SHARED HALOCYBERLIFE JAVASCRIPT
-       ===================================================== -->
+  <!-- SHARED HALOCYBERLIFE JAVASCRIPT -->
 
   <script src="/main_v2_0_0.js"></script>
 
-  <!-- =====================================================
-       BIOTREE V3.1 — GALLERY AND ANATOMY ENGINE
-       ===================================================== -->
+  <!-- =========================================================
+       BIOTREE V4.0 — PUBLIC EXHIBITION ENGINE
+       ========================================================= -->
 
   <script>
 
@@ -3768,52 +4691,22 @@
 
       const $ = id => document.getElementById(id);
 
-      /* =================================================
-         PUBLIC ARCHITECTURAL IMAGE CONFIGURATION
-
-         Existing legacy names preserved.
-         Future Blender images can replace these files.
-         ================================================= */
+      // ======================================================
+      // 01 — IMAGE CONFIGURATION
+      // ======================================================
 
       const IMAGE_DIRECTORY = '/images/BioTree/';
 
       const IMAGE_FILES = {
 
-        'biotree-01-hero.webp':
-          'biotree-01-hero.webp',
-
         'biotree-02-solar-canopy.webp':
           'Futuristic BioTree Solar Installation-2.webp',
-
-        'biotree-03-material-detail.webp':
-          'biotree-03-material-detail.webp',
-
-        'biotree-04-thermal-tank.webp':
-          'biotree-04-thermal-tank.webp',
-
-        'biotree-05-public-comfort.webp':
-          'biotree-05-public-comfort.webp',
-
-        'biotree-06-charging.webp':
-          'biotree-06-charging.webp',
 
         'biotree-07-water-station.webp':
           'BioTree Public Water Station.png',
 
         'biotree-08-night.webp':
-          'Futuristic BioTree Night Plaza.png',
-
-        'biotree-09-urban-plaza.webp':
-          'biotree-09-urban-plaza.webp',
-
-        'biotree-10-community-park.webp':
-          'biotree-10-community-park.webp',
-
-        'biotree-11-campus.webp':
-          'biotree-11-campus.webp',
-
-        'biotree-12-network.webp':
-          'biotree-12-network.webp'
+          'Futuristic BioTree Night Plaza.png'
 
       };
 
@@ -3821,78 +4714,62 @@
 
         const actual = IMAGE_FILES[filename] || filename;
 
-        return IMAGE_DIRECTORY +
-          encodeURIComponent(actual);
+        return IMAGE_DIRECTORY + encodeURIComponent(actual);
 
       }
 
-      /* =================================================
-         HERO IMAGE FALLBACK
-         ================================================= */
+      // ======================================================
+      // 02 — HERO IMAGE FALLBACK
+      // ======================================================
 
       const heroImage = $('bt-hero-image');
 
       if (heroImage) {
 
-        const hideBrokenHero = () => {
+        const hideHero = () => {
+
           heroImage.hidden = true;
+
         };
 
-        heroImage.addEventListener(
-          'error',
-          hideBrokenHero
-        );
+        heroImage.addEventListener('error',hideHero);
 
-        if (
-          heroImage.complete &&
-          heroImage.naturalWidth === 0
-        ) {
+        if (heroImage.complete && !heroImage.naturalWidth) {
 
-          hideBrokenHero();
+          hideHero();
 
         }
 
       }
 
-      /* =================================================
-         STATIC FEATURE IMAGE LOADING
-
-         Clean placeholders remain visible
-         if the image does not exist.
-         ================================================= */
+      // ======================================================
+      // 03 — LAZY FEATURE IMAGE LOADING
+      // ======================================================
 
       const mediaImages = [
 
-        ...document.querySelectorAll(
-          '.bt-media img[data-asset]'
-        )
+        ...document.querySelectorAll('.bt-media img[data-asset]')
 
       ];
 
       function loadFeatureImage(image) {
 
-        if (image.dataset.requested === 'true') {
-          return;
-        }
+        if (image.dataset.requested === 'true') return;
 
         image.dataset.requested = 'true';
 
-        const media =
-          image.closest('.bt-media');
-
-        const fallback =
-          media?.querySelector('.bt-media-fallback');
+        const fallback = image.closest('.bt-media')
+          ?.querySelector('.bt-media-fallback');
 
         const loader = new Image();
 
         loader.onload = () => {
 
           image.src = loader.src;
+
           image.hidden = false;
 
-          if (fallback) {
-            fallback.hidden = true;
-          }
+          if (fallback) fallback.hidden = true;
 
         };
 
@@ -3900,62 +4777,46 @@
 
           image.hidden = true;
 
-          if (fallback) {
-            fallback.hidden = false;
-          }
+          if (fallback) fallback.hidden = false;
 
         };
 
-        loader.src = resolveImagePath(
-          image.dataset.asset
-        );
+        loader.src = resolveImagePath(image.dataset.asset);
 
       }
 
-      // Observe the visible media container,
-      // not the initially hidden image element.
-
       if ('IntersectionObserver' in window) {
 
-        const mediaObserver = new IntersectionObserver(
+        const observer = new IntersectionObserver(
 
-          (entries, observer) => {
+          (entries,instance) => {
 
             entries.forEach(entry => {
 
               if (!entry.isIntersecting) return;
 
               const image =
-                entry.target.querySelector(
-                  'img[data-asset]'
-                );
+                entry.target.querySelector('img[data-asset]');
 
-              if (image) {
+              if (image) loadFeatureImage(image);
 
-                loadFeatureImage(image);
-
-              }
-
-              observer.unobserve(entry.target);
+              instance.unobserve(entry.target);
 
             });
 
           },
 
-          {
-            rootMargin: '300px 0px'
-          }
+          { rootMargin: '300px 0px' }
 
         );
 
         mediaImages.forEach(image => {
 
-          const media =
-            image.closest('.bt-media');
+          const media = image.closest('.bt-media');
 
           if (media) {
 
-            mediaObserver.observe(media);
+            observer.observe(media);
 
           } else {
 
@@ -3971,9 +4832,9 @@
 
       }
 
-      /* =================================================
-         ARCHITECTURAL GALLERY CONFIGURATION
-         ================================================= */
+      // ======================================================
+      // 04 — ARCHITECTURAL GALLERY DATA
+      // ======================================================
 
       const gallery = [
 
@@ -3982,7 +4843,7 @@
           title: 'Complete Architectural Exterior',
           image: 'biotree-01-hero.webp',
           description:
-            'The proposed botanical architectural form integrates renewable energy, environmental systems and community services.'
+            'The botanical architectural form explores renewable energy and community infrastructure.'
         },
 
         {
@@ -3990,7 +4851,7 @@
           title: 'Photovoltaic Leaf Canopy',
           image: 'biotree-02-solar-canopy.webp',
           description:
-            'Leaf-inspired photovoltaic surfaces investigate solar electricity generation and architectural shading.'
+            'Nature-inspired photovoltaic surfaces investigate renewable electricity and shade.'
         },
 
         {
@@ -3998,7 +4859,7 @@
           title: 'Architectural Material Identity',
           image: 'biotree-03-material-detail.webp',
           description:
-            'Bronze-toned organic elements, timber-inspired finishes and botanical details explore a distinctive architectural identity.'
+            'Bronze-toned organic forms, botanical details and timber-inspired finishes.'
         },
 
         {
@@ -4006,23 +4867,23 @@
           title: 'Central Thermal Energy Storage',
           image: 'biotree-04-thermal-tank.webp',
           description:
-            'Concept imagery explores above-ground sand-based thermal storage. Internal engineering details are still evolving.'
+            'Concept imagery of the above-ground sand-based thermal storage system.'
         },
 
         {
           label: 'Public Comfort',
-          title: 'Human-Centered Public Space',
+          title: 'Human-Centered Architecture',
           image: 'biotree-05-public-comfort.webp',
           description:
-            'Integrated seating, shade and controlled environmental cooling investigate improved outdoor comfort.'
+            'Integrated shade, seating and proposed environmental comfort systems.'
         },
 
         {
-          label: 'Charging',
-          title: 'Intelligent Charging Infrastructure',
+          label: 'Device Charging',
+          title: 'Intelligent Charging Compartments',
           image: 'biotree-06-charging.webp',
           description:
-            'Integrated charging compartments explore convenient personal-device charging and proposed intelligent access.'
+            'Proposed personal-device charging and accessible temporary storage.'
         },
 
         {
@@ -4030,7 +4891,7 @@
           title: 'Independent Public Water Station',
           image: 'biotree-07-water-station.webp',
           description:
-            'Proposed water-access services investigate drinking-water and bottle-refill infrastructure subject to health and safety validation.'
+            'Proposed drinking-water and bottle-refill infrastructure subject to validation.'
         },
 
         {
@@ -4038,7 +4899,7 @@
           title: 'BioTree After Sunset',
           image: 'biotree-08-night.webp',
           description:
-            'Architectural illumination investigates a welcoming nighttime landmark. This is conceptual imagery, not an operational installation.'
+            'Architectural illumination explores a distinctive nighttime public environment.'
         },
 
         {
@@ -4046,15 +4907,15 @@
           title: 'Urban Plaza Integration',
           image: 'biotree-09-urban-plaza.webp',
           description:
-            'A possible architectural application within pedestrian environments and civic gathering spaces.'
+            'Potential architectural integration within pedestrian and civic spaces.'
         },
 
         {
           label: 'Community Park',
-          title: 'Community Park Integration',
+          title: 'Community Edition',
           image: 'biotree-10-community-park.webp',
           description:
-            'Landscape-oriented applications explore shared environmental amenities and public gathering spaces.'
+            'A proposed two-tree park configuration for renewable generation and public services.'
         },
 
         {
@@ -4062,44 +4923,76 @@
           title: 'Educational Campus Integration',
           image: 'biotree-11-campus.webp',
           description:
-            'Potential outdoor learning environments combining environmental education with everyday public services.'
+            'Outdoor learning, environmental education and community amenities.'
         },
 
         {
-          label: 'Networks',
+          label: 'Regional Network',
           title: 'Connected BioTree Infrastructure',
           image: 'biotree-12-network.webp',
           description:
-            'A conceptual network of installations exploring coordinated environmental and energy infrastructure.'
+            'Distributed renewable energy infrastructure connecting multiple installations.'
+        },
+
+        {
+          label: 'Summer Parking',
+          title: 'Mobility Edition — Summer',
+          image: 'biotree-13-parking-summer.png',
+          description:
+            'Proposed upward heat rejection, shaded parking, vehicle charging and community air services.'
+        },
+
+        {
+          label: 'Winter Parking',
+          title: 'Mobility Edition — Winter',
+          image: 'biotree-14-parking-winter.png',
+          description:
+            'Controlled downward delivery of tempered recovered heat for comfort and potential localized frost mitigation.'
+        },
+
+        {
+          label: 'EV Network',
+          title: 'Connected Electric Mobility Infrastructure',
+          image: 'biotree-15-parking-network.png',
+          description:
+            'A proposed network of five to ten solar trees within an existing parking facility.'
+        },
+
+        {
+          label: 'Free Air Service',
+          title: 'Electric Mobility and Vehicle Services',
+          image: 'biotree-16-vehicle-services.png',
+          description:
+            'Proposed EV charging and free tire inflation using an independent clean, regulated air supply.'
+        },
+
+        {
+          label: 'Underground',
+          title: 'The Roots of Parking Infrastructure',
+          image: 'biotree-17-parking-underground.png',
+          description:
+            'Illustrative shared utility and storage relationships. This image is not an approved engineering layout; the original thermal heart remains above ground.'
         }
 
       ];
 
-      /* =================================================
-         GALLERY DOM REFERENCES
-         ================================================= */
-
       const viewport = $('bt-viewport');
+
       const preview = $('bt-preview');
+
       const placeholder = $('bt-placeholder');
+
       const placeholderTitle = $('bt-placeholder-title');
 
       const galleryTitle = $('bt-gallery-title');
 
-      const galleryDescription =
-        $('bt-gallery-description');
+      const galleryDescription = $('bt-gallery-description');
 
-      const galleryControls =
-        $('bt-gallery-controls');
+      const galleryControls = $('bt-gallery-controls');
 
-      const galleryStatus =
-        $('bt-gallery-status');
+      const galleryStatus = $('bt-gallery-status');
 
       let requestId = 0;
-
-      /* =================================================
-         GALLERY SELECTION
-         ================================================= */
 
       function selectGallery(index) {
 
@@ -4111,30 +5004,26 @@
 
         galleryTitle.textContent = item.title;
 
-        galleryDescription.textContent =
-          item.description;
+        galleryDescription.textContent = item.description;
 
-        galleryControls.querySelectorAll(
-          '.bt-gallery-button'
-        ).forEach(button => {
+        galleryControls.querySelectorAll('button')
+          .forEach(button => {
 
-          button.setAttribute(
+            button.setAttribute(
 
-            'aria-pressed',
+              'aria-pressed',
 
-            String(
-              Number(button.dataset.index) === index
-            )
+              String(Number(button.dataset.index) === index)
 
-          );
+            );
 
-        });
+          });
 
         preview.hidden = true;
+
         placeholder.hidden = false;
 
-        placeholderTitle.textContent =
-          item.title;
+        placeholderTitle.textContent = item.title;
 
         galleryStatus.textContent =
           'Loading architectural visualization...';
@@ -4147,16 +5036,14 @@
 
           preview.src = loader.src;
 
-          preview.alt =
-            'BioTree conceptual visualization — ' +
-            item.title;
+          preview.alt = 'BioTree concept — ' + item.title;
 
           preview.hidden = false;
+
           placeholder.hidden = true;
 
           galleryStatus.textContent =
-            item.label +
-            ' · Architectural concept imagery.';
+            item.label + ' · Conceptual architecture.';
 
         };
 
@@ -4165,11 +5052,11 @@
           if (currentRequest !== requestId) return;
 
           preview.hidden = true;
+
           placeholder.hidden = false;
 
           galleryStatus.textContent =
-            item.label +
-            ' · Visualization not yet available.';
+            item.label + ' · Visualization not yet available.';
 
         };
 
@@ -4177,41 +5064,28 @@
 
       }
 
-      /* =================================================
-         INITIALIZE GALLERY
-         ================================================= */
-
       if (
 
-        viewport &&
-        preview &&
-        placeholder &&
-        placeholderTitle &&
-        galleryTitle &&
-        galleryDescription &&
-        galleryControls &&
+        viewport && preview && placeholder &&
+        placeholderTitle && galleryTitle &&
+        galleryDescription && galleryControls &&
         galleryStatus
 
       ) {
 
         gallery.forEach((item,index) => {
 
-          const button =
-            document.createElement('button');
+          const button = document.createElement('button');
 
           button.type = 'button';
 
-          button.className =
-            'bt-gallery-button';
+          button.className = 'bt-gallery-button';
 
           button.dataset.index = String(index);
 
           button.textContent = item.label;
 
-          button.setAttribute(
-            'aria-pressed',
-            'false'
-          );
+          button.setAttribute('aria-pressed','false');
 
           button.addEventListener(
 
@@ -4225,29 +5099,21 @@
 
         });
 
-        /*
-          Initial image:
-          Existing solar canopy visualization.
-
-          Change to selectGallery(0) when
-          the final Blender hero image is uploaded.
-        */
+        // Start with the verified existing solar image.
 
         selectGallery(1);
 
       }
 
-      /* =================================================
-         GALLERY FULLSCREEN
-         ================================================= */
+      // ======================================================
+      // 05 — GALLERY FULLSCREEN
+      // ======================================================
 
-      const fullscreenButton =
-        $('bt-fullscreen');
+      const fullscreenButton = $('bt-fullscreen');
 
       if (
 
-        fullscreenButton &&
-        viewport &&
+        fullscreenButton && viewport &&
         viewport.requestFullscreen &&
         document.fullscreenEnabled
 
@@ -4264,8 +5130,11 @@
             active ? 'Exit Fullscreen' : 'Fullscreen';
 
           fullscreenButton.setAttribute(
+
             'aria-pressed',
+
             String(active)
+
           );
 
         }
@@ -4278,9 +5147,7 @@
 
             try {
 
-              if (
-                document.fullscreenElement === viewport
-              ) {
+              if (document.fullscreenElement === viewport) {
 
                 await document.exitFullscreen();
 
@@ -4292,13 +5159,14 @@
 
             } catch (error) {
 
-              console.warn(
-                'BioTree gallery fullscreen unavailable:',
-                error
-              );
+              console.warn('Gallery fullscreen unavailable:',error);
 
-              galleryStatus.textContent =
-                'Fullscreen unavailable on this device.';
+              if (galleryStatus) {
+
+                galleryStatus.textContent =
+                  'Fullscreen unavailable on this device.';
+
+              }
 
             }
 
@@ -4309,36 +5177,32 @@
         );
 
         document.addEventListener(
+
           'fullscreenchange',
+
           updateFullscreen
+
         );
 
       }
 
-      /* =================================================
-         INTERACTIVE BIOLOGICAL ANATOMY
-         ================================================= */
+      // ======================================================
+      // 06 — BIOLOGICAL ANATOMY ENGINE
+      // ======================================================
 
-      const organControls =
-        $('bt-organ-controls');
+      const organControls = $('bt-organ-controls');
 
-      const organTitle =
-        $('bt-organ-title');
+      const organCategory = $('bt-organ-category');
 
-      const organCategory =
-        $('bt-organ-category');
+      const organTitle = $('bt-organ-title');
 
-      const organDescription =
-        $('bt-organ-description');
+      const organDescription = $('bt-organ-description');
 
-      const resetAnatomy =
-        $('bt-reset-anatomy');
+      const resetAnatomy = $('bt-reset-anatomy');
 
       const organElements = [
 
-        ...document.querySelectorAll(
-          '.bt-diagram .bt-organ'
-        )
+        ...document.querySelectorAll('.bt-diagram .bt-organ')
 
       ];
 
@@ -4348,83 +5212,57 @@
           '#bt-anatomy-reference dt[data-key]'
         )
 
-      ].map(term => {
+      ].map(term => ({
 
-        const definition =
-          term.nextElementSibling;
+        id: term.dataset.key,
 
-        return {
+        label: term.dataset.label,
 
-          id: term.dataset.key,
+        color: term.dataset.color,
 
-          label: term.dataset.label,
+        title: term.textContent.replace(/\s+/g,' ').trim(),
 
-          color: term.dataset.color,
+        description:
+          term.nextElementSibling?.textContent
+            .replace(/\s+/g,' ').trim() || ''
 
-          title: term.textContent
-            .replace(/\s+/g,' ')
-            .trim(),
-
-          description: definition
-
-            ? definition.textContent
-                .replace(/\s+/g,' ')
-                .trim()
-
-            : ''
-
-        };
-
-      });
+      }));
 
       function selectOrgan(id) {
 
-        const organ = anatomy.find(
-          item => item.id === id
-        );
+        const organ = anatomy.find(item => item.id === id);
 
         if (!organ) return;
 
         organCategory.textContent =
           'Biological System / ' + organ.label;
 
-        organTitle.textContent =
-          organ.title;
+        organTitle.textContent = organ.title;
 
-        organTitle.style.color =
-          organ.color;
+        organTitle.style.color = organ.color;
 
-        organDescription.textContent =
-          organ.description;
+        organDescription.textContent = organ.description;
 
-        organControls.querySelectorAll(
-          '.bt-organ-button'
-        ).forEach(button => {
+        organControls.querySelectorAll('button')
+          .forEach(button => {
 
-          button.setAttribute(
+            button.setAttribute(
 
-            'aria-pressed',
+              'aria-pressed',
 
-            String(button.dataset.organ === id)
+              String(button.dataset.organ === id)
 
-          );
+            );
 
-        });
+          });
 
         organElements.forEach(element => {
 
-          const active =
-            element.dataset.organ === id;
+          const active = element.dataset.organ === id;
 
-          element.classList.toggle(
-            'is-highlighted',
-            active
-          );
+          element.classList.toggle('is-highlighted',active);
 
-          element.classList.toggle(
-            'is-dimmed',
-            !active
-          );
+          element.classList.toggle('is-dimmed',!active);
 
         });
 
@@ -4432,76 +5270,65 @@
 
       function showCompleteAnatomy() {
 
-        organCategory.textContent =
-          'Integrated Architecture';
+        organCategory.textContent = 'Integrated Architecture';
 
-        organTitle.textContent =
-          'One Integrated Organism';
+        organTitle.textContent = 'One Integrated Organism';
 
         organTitle.style.color = '';
 
         organDescription.textContent =
-          'BioTree uses the analogy of living systems to explain the relationships between its proposed architectural and environmental functions. Select a system to explore its individual purpose.';
+          'Explore the specialized systems behind the proposed BioTree architecture.';
 
         organElements.forEach(element => {
 
           element.classList.remove(
+
             'is-highlighted',
+
             'is-dimmed'
+
           );
 
         });
 
-        organControls.querySelectorAll(
-          '.bt-organ-button'
-        ).forEach(button => {
+        organControls.querySelectorAll('button')
+          .forEach(button => {
 
-          button.setAttribute(
-            'aria-pressed',
-            'false'
-          );
+            button.setAttribute('aria-pressed','false');
 
-        });
+          });
 
       }
 
-      /* INITIALIZE ANATOMY */
-
       if (
 
-        organControls &&
-        organTitle &&
-        organCategory &&
-        organDescription &&
+        organControls && organCategory &&
+        organTitle && organDescription &&
         resetAnatomy
 
       ) {
 
         anatomy.forEach(organ => {
 
-          const button =
-            document.createElement('button');
+          const button = document.createElement('button');
 
           button.type = 'button';
 
-          button.className =
-            'bt-organ-button';
+          button.className = 'bt-organ-button';
 
-          button.dataset.organ =
-            organ.id;
+          button.dataset.organ = organ.id;
 
-          button.textContent =
-            organ.label;
+          button.textContent = organ.label;
 
           button.style.setProperty(
+
             '--organ-color',
+
             organ.color
+
           );
 
-          button.setAttribute(
-            'aria-pressed',
-            'false'
-          );
+          button.setAttribute('aria-pressed','false');
 
           button.addEventListener(
 
@@ -4518,30 +5345,531 @@
         resetAnatomy.hidden = false;
 
         resetAnatomy.addEventListener(
+
           'click',
+
           showCompleteAnatomy
+
         );
 
         showCompleteAnatomy();
 
       }
 
-      /* =================================================
-         COPYRIGHT YEAR
-         ================================================= */
+      // ======================================================
+      // 07 — DISTRIBUTED ENERGY CALCULATOR
+      //
+      // Solar electrical generation only.
+      //
+      // Annual generation:
+      // Number of trees × PV capacity × peak sun hours
+      // × PV performance factor × 365 days.
+      //
+      // Internal electricity demand is deducted before
+      // allocation to EV charging and potential grid export.
+      // ======================================================
+
+      const fields = {
+
+        region: $('bt-region'),
+
+        parks: $('bt-parks'),
+
+        lots: $('bt-parking-lots'),
+
+        parkingTrees: $('bt-parking-trees'),
+
+        capacity: $('bt-solar-capacity'),
+
+        sun: $('bt-sun-hours'),
+
+        performance: $('bt-performance'),
+
+        internal: $('bt-internal-demand'),
+
+        ev: $('bt-ev-allocation'),
+
+        reset: $('bt-energy-reset')
+
+      };
+
+      const PARK_TREES_PER_SITE = 2;
+
+      const EV_KWH_PER_MILE = 0.30;
+
+      const EV_CHARGING_EFFICIENCY = 0.90;
+
+      const DAYS_PER_YEAR = 365;
+
+      function formatNumber(value,digits = 2) {
+
+        return value.toLocaleString(
+
+          'en-US',
+
+          { maximumFractionDigits: digits }
+
+        );
+
+      }
+
+      function formatEnergy(kwh) {
+
+        if (kwh >= 1000000000) {
+
+          return formatNumber(kwh / 1000000000,3) + ' TWh';
+
+        }
+
+        if (kwh >= 1000000) {
+
+          return formatNumber(kwh / 1000000,3) + ' GWh';
+
+        }
+
+        if (kwh >= 1000) {
+
+          return formatNumber(kwh / 1000,3) + ' MWh';
+
+        }
+
+        return formatNumber(kwh,2) + ' kWh';
+
+      }
+
+      function formatCapacity(kw) {
+
+        if (kw >= 1000000) {
+
+          return formatNumber(kw / 1000000,3) + ' GW';
+
+        }
+
+        if (kw >= 1000) {
+
+          return formatNumber(kw / 1000,3) + ' MW';
+
+        }
+
+        return formatNumber(kw,2) + ' kW';
+
+      }
+
+      function formatMiles(miles) {
+
+        if (miles >= 1000000000) {
+
+          return formatNumber(miles / 1000000000,3) +
+            ' billion';
+
+        }
+
+        if (miles >= 1000000) {
+
+          return formatNumber(miles / 1000000,2) +
+            ' million';
+
+        }
+
+        return formatNumber(miles,0);
+
+      }
+
+      function setText(id,value) {
+
+        const element = $(id);
+
+        if (element) element.textContent = value;
+
+      }
+
+      function boundedValue(field,min,max,fallback) {
+
+        const value = Number(field.value);
+
+        if (!Number.isFinite(value)) return fallback;
+
+        return Math.min(max,Math.max(min,value));
+
+      }
+
+      function calculateEnergy() {
+
+        const parks = Math.floor(
+
+          boundedValue(fields.parks,0,1000000,0)
+
+        );
+
+        const lots = Math.floor(
+
+          boundedValue(fields.lots,0,1000000,0)
+
+        );
+
+        const parkingTrees = Math.round(
+
+          boundedValue(fields.parkingTrees,5,10,10)
+
+        );
+
+        const capacity =
+
+          boundedValue(fields.capacity,1,15,4);
+
+        const sun =
+
+          boundedValue(fields.sun,2,8,5.5);
+
+        const performance =
+
+          boundedValue(fields.performance,50,95,80) / 100;
+
+        const internal =
+
+          boundedValue(fields.internal,0,100,20) / 100;
+
+        const evAllocation =
+
+          boundedValue(fields.ev,0,100,60) / 100;
+
+        // INSTALLATION COUNTS
+
+        const parkCount = parks * PARK_TREES_PER_SITE;
+
+        const parkingCount = lots * parkingTrees;
+
+        const totalTrees = parkCount + parkingCount;
+
+        // SOLAR ELECTRICITY PRODUCTION
+
+        const treeAnnualKwh =
+
+          capacity *
+
+          sun *
+
+          performance *
+
+          DAYS_PER_YEAR;
+
+        const parkEnergy = parkCount * treeAnnualKwh;
+
+        const parkingEnergy = parkingCount * treeAnnualKwh;
+
+        const gross = parkEnergy + parkingEnergy;
+
+        const installedCapacity = totalTrees * capacity;
+
+        const dailyGross = gross / DAYS_PER_YEAR;
+
+        // INTERNAL DEMAND
+
+        const available = gross * (1 - internal);
+
+        // ELECTRICITY ALLOCATION — NO DOUBLE COUNTING
+
+        const evEnergy = available * evAllocation;
+
+        const gridEnergy = available - evEnergy;
+
+        // VEHICLE CHARGING EFFICIENCY
+
+        const deliveredEvEnergy =
+
+          evEnergy * EV_CHARGING_EFFICIENCY;
+
+        const evMiles =
+
+          deliveredEvEnergy / EV_KWH_PER_MILE;
+
+        // UPDATE INPUT LABELS
+
+        setText(
+
+          'bt-parking-trees-value',
+
+          parkingTrees
+
+        );
+
+        setText(
+
+          'bt-solar-capacity-value',
+
+          formatNumber(capacity) + ' kW'
+
+        );
+
+        setText(
+
+          'bt-sun-hours-value',
+
+          formatNumber(sun) + ' h/day'
+
+        );
+
+        setText(
+
+          'bt-performance-value',
+
+          Math.round(performance * 100) + '%'
+
+        );
+
+        setText(
+
+          'bt-internal-demand-value',
+
+          Math.round(internal * 100) + '%'
+
+        );
+
+        setText(
+
+          'bt-ev-allocation-value',
+
+          Math.round(evAllocation * 100) + '%'
+
+        );
+
+        // UPDATE RESULTS
+
+        setText('bt-annual-energy',formatEnergy(gross));
+
+        setText('bt-park-count',formatNumber(parkCount,0));
+
+        setText('bt-parking-count',formatNumber(parkingCount,0));
+
+        setText('bt-total-count',formatNumber(totalTrees,0));
+
+        setText(
+
+          'bt-total-capacity',
+
+          formatCapacity(installedCapacity)
+
+        );
+
+        setText('bt-park-energy',formatEnergy(parkEnergy));
+
+        setText('bt-parking-energy',formatEnergy(parkingEnergy));
+
+        setText('bt-daily-energy',formatEnergy(dailyGross));
+
+        setText('bt-net-energy',formatEnergy(available));
+
+        setText('bt-ev-energy',formatEnergy(evEnergy));
+
+        setText('bt-grid-energy',formatEnergy(gridEnergy));
+
+        setText('bt-ev-delivered',formatEnergy(deliveredEvEnergy));
+
+        setText('bt-ev-miles',formatMiles(evMiles));
+
+        // UPDATE ALLOCATION BAR
+
+        const evBar = $('bt-ev-bar');
+
+        const gridBar = $('bt-grid-bar');
+
+        if (evBar && gridBar) {
+
+          evBar.style.width =
+
+            available > 0
+
+              ? (evAllocation * 100) + '%'
+
+              : '0%';
+
+          gridBar.style.width =
+
+            available > 0
+
+              ? ((1 - evAllocation) * 100) + '%'
+
+              : '0%';
+
+        }
+
+      }
+
+      // ======================================================
+      // 08 — ILLUSTRATIVE DEPLOYMENT PRESETS
+      //
+      // These are not official geographic inventory counts.
+      // ======================================================
+
+      const scenarios = {
+
+        county: {
+
+          parks: 1000,
+
+          lots: 1000,
+
+          parkingTrees: 10
+
+        },
+
+        state: {
+
+          parks: 10000,
+
+          lots: 10000,
+
+          parkingTrees: 10
+
+        },
+
+        pilot: {
+
+          parks: 10,
+
+          lots: 10,
+
+          parkingTrees: 5
+
+        }
+
+      };
+
+      if (Object.values(fields).every(Boolean)) {
+
+        fields.region.addEventListener(
+
+          'change',
+
+          () => {
+
+            const preset = scenarios[fields.region.value];
+
+            if (preset) {
+
+              fields.parks.value = preset.parks;
+
+              fields.lots.value = preset.lots;
+
+              fields.parkingTrees.value = preset.parkingTrees;
+
+            }
+
+            calculateEnergy();
+
+          }
+
+        );
+
+        [
+
+          fields.parks,
+
+          fields.lots,
+
+          fields.parkingTrees,
+
+          fields.capacity,
+
+          fields.sun,
+
+          fields.performance,
+
+          fields.internal,
+
+          fields.ev
+
+        ].forEach(field => {
+
+          field.addEventListener(
+
+            'input',
+
+            () => {
+
+              fields.region.value = 'custom';
+
+              calculateEnergy();
+
+            }
+
+          );
+
+        });
+
+        [fields.parks,fields.lots].forEach(field => {
+
+          field.addEventListener(
+
+            'change',
+
+            () => {
+
+              field.value = Math.floor(
+
+                boundedValue(field,0,1000000,0)
+
+              );
+
+              calculateEnergy();
+
+            }
+
+          );
+
+        });
+
+        fields.reset.addEventListener(
+
+          'click',
+
+          () => {
+
+            fields.region.value = 'county';
+
+            fields.parks.value = 1000;
+
+            fields.lots.value = 1000;
+
+            fields.parkingTrees.value = 10;
+
+            fields.capacity.value = 4;
+
+            fields.sun.value = 5.5;
+
+            fields.performance.value = 80;
+
+            fields.internal.value = 20;
+
+            fields.ev.value = 60;
+
+            calculateEnergy();
+
+          }
+
+        );
+
+        calculateEnergy();
+
+      }
+
+      // ======================================================
+      // 09 — COPYRIGHT YEAR
+      // ======================================================
 
       const year = $('year');
 
       if (year) {
 
         year.textContent =
+
           String(new Date().getFullYear());
 
       }
 
       console.info(
 
-        'HaloCyberLife | BioTree V3.1 initialized'
+        'HaloCyberLife | BioTree V4.0 initialized'
 
       );
 
@@ -4549,44 +5877,36 @@
 
   </script>
 
-  <!-- =====================================================
-       BIOTREE STUDIO V1.0 — EXTERNAL RENDERING ENGINE
+  <!-- =========================================================
+       BIOTREE STUDIO V1.0
 
-       This file must exist in the repository root.
-
-       The rendering engine controls:
-
-       - Lazy Three.js imports
-       - GLB model loading
-       - Camera framing
-       - Orbit and zoom controls
-       - System group detection
-       - Individual system isolation
-       - Daylight / Blue Hour / Night presets
-       - Fullscreen
-       - Rendering error handling
-
-       Model loading is disabled until public release
-       through the data-model-ready attribute.
-       ===================================================== -->
+       Existing external rendering engine retained.
+       Three.js and public GLB load upon activation.
+       ========================================================= -->
 
   <script type="module"
           src="/biotree-studio.js">
   </script>
 
-  <!-- =====================================================
-       END — HALOCYBERLIFE™ BIOTREE™ V3.1
+  <!-- =========================================================
+       END — HALOCYBERLIFE™ BIOTREE™ V4.0
 
        Original Concept & Development: Luis Amaya
 
        Architecture Inspired by Life.
 
-       One Tree.
-       Multiple Systems.
-       One Integrated Organism.
+       Generate Locally.
+       Charge Vehicles.
+       Support the Grid.
+       Serve the Community.
 
-       © HaloCyberLife
-       ===================================================== -->
+       Explore.
+       Interact.
+       Discover.
+       Imagine.
+
+       © HaloCyberLife. All rights reserved.
+       ========================================================= -->
 
 </body>
 
