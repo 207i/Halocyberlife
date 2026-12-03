@@ -1,2252 +1,1449 @@
-/* ============================================================
-   HALOCYBERLIFE™
 
-   BIOTREE STUDIO™ — V1.0
-   PUBLIC ARCHITECTURAL VISUALIZATION ENGINE
-
-   Original Concept & Development: Luis Amaya
-   Development Branch: biotree-studio-dev
-   Edition: Integrated Architectural Exhibition
-   Date: December 3, 2026
-
-   Compatible HTML: BioTree V3.1
-   Rendering Library: Three.js r170
-
-   Architecture Inspired by Life.
-
-   One Tree.
-   Multiple Systems.
-   One Integrated Organism.
-
-   © 2026 HaloCyberLife. All rights reserved.
-
-   PUBLIC RELEASE RESTRICTIONS
-
-   - Sanitized public GLB only.
-   - No private engineering specifications.
-   - No credentials or secret API keys.
-   - No biometric information collection.
-   - No physical equipment connections.
-
-   ============================================================ */
-
-'use strict';
-
-// ============================================================
-// 01 — STUDIO CONFIGURATION
-// ============================================================
-
-const STUDIO_VERSION = '1.0';
-
-const MODEL_URL = '/assets/biotree/biotree-public.glb';
-
-const MAX_PIXEL_RATIO = 1.75;
-
-const STUDIO_NAME = 'HaloCyberLife | BioTree Studio';
-
-// ============================================================
-// 02 — PUBLIC BIOLOGICAL SYSTEMS
-//
-// These names form the connection between Blender
-// and the public architectural exhibition.
-//
-// Only groups present in the exported GLB will be
-// enabled in the Studio.
-// ============================================================
-
-const PUBLIC_SYSTEMS = [
-
-  {
-    id: 'BT_PUBLIC_EXTERIOR',
-    label: 'Architectural Exterior',
-    description:
-      'The architectural skin of BioTree combines organic forms, material identity and human-centered public infrastructure.'
-  },
-
-  {
-    id: 'BT_PUBLIC_SOLAR',
-    label: 'Solar Canopy — Leaves',
-    description:
-      'Nature-inspired photovoltaic leaves investigate renewable electricity generation and architectural shading.'
-  },
-
-  {
-    id: 'BT_PUBLIC_THERMAL_TANK',
-    label: 'Thermal Heart',
-    description:
-      'The central above-ground sand-based thermal storage concept investigates the retention and controlled recovery of thermal energy. Thermal storage is distinct from electrical battery storage.'
-  },
-
-  {
-    id: 'BT_PUBLIC_THERMAL_PROTECTION',
-    label: 'Immune System',
-    description:
-      'Independent thermal barriers and protective controls investigate resilience against internally stored heat and extreme external environmental temperatures.'
-  },
-
-  {
-    id: 'BT_PUBLIC_RESPIRATORY',
-    label: 'Respiratory System — Lungs',
-    description:
-      'Independent atmospheric inhalation and canopy exhalation pathways investigate atmospheric moisture recovery and controlled noninjurious bird deterrence.'
-  },
-
-  {
-    id: 'BT_PUBLIC_WATER',
-    label: 'Water Systems — Kidneys',
-    description:
-      'Atmospheric condensation, filtration, water treatment and protected distribution investigate environmental and public water services. Drinking water requires appropriate treatment and testing.'
-  },
-
-  {
-    id: 'BT_PUBLIC_MIST',
-    label: 'Circulation — Water & Mist',
-    description:
-      'Independent water distribution and controlled mist systems investigate outdoor environmental comfort under suitable climatic conditions.'
-  },
-
-  {
-    id: 'BT_PUBLIC_STRUCTURE',
-    label: 'Structural Framework — Spine',
-    description:
-      'The independent structural framework supports the proposed canopy, architectural enclosure and integrated environmental systems.'
-  },
-
-  {
-    id: 'BT_PUBLIC_ELECTRICAL',
-    label: 'Nervous System',
-    description:
-      'Electrical distribution, environmental monitoring and protective controls investigate coordination between the proposed architectural systems.'
-  },
-
-  {
-    id: 'BT_PUBLIC_CHARGING',
-    label: 'Intelligent Charging Lockers',
-    description:
-      'Integrated personal-device charging and temporary storage investigate accessible community services. The digital exhibition does not collect biometric credentials or operate physical lockers.'
-  },
-
-  {
-    id: 'BT_PUBLIC_UNDERGROUND',
-    label: 'Underground Infrastructure — Roots',
-    description:
-      'Foundations, mechanical utilities and selected service connections investigate the integration of below-ground infrastructure.'
-  },
-
-  {
-    id: 'BT_PUBLIC_MAINTENANCE',
-    label: 'Maintenance Infrastructure',
-    description:
-      'Dedicated service access investigates appropriate inspection, equipment maintenance and independent protective procedures.'
-  },
-
-  {
-    id: 'BT_PUBLIC_LIGHTING',
-    label: 'Architectural Illumination',
-    description:
-      'Integrated architectural illumination explores BioTree as a recognizable and welcoming nighttime landmark.'
-  },
-
-  {
-    id: 'BT_PUBLIC_SEATING',
-    label: 'Public Seating & Comfort',
-    description:
-      'Human-centered seating, shade and shared gathering spaces investigate a more welcoming relationship between infrastructure and public life.'
-  }
-
-];
-
-// ============================================================
-// 03 — BIOLOGICAL ANATOMY CONNECTION
-// ============================================================
-
-const ANATOMY_MAP = {
-
-  leaves: 'BT_PUBLIC_SOLAR',
-
-  heart: 'BT_PUBLIC_THERMAL_TANK',
-
-  lungs: 'BT_PUBLIC_RESPIRATORY',
-
-  veins: 'BT_PUBLIC_MIST',
-
-  kidneys: 'BT_PUBLIC_WATER',
-
-  spine: 'BT_PUBLIC_STRUCTURE',
-
-  nervous: 'BT_PUBLIC_ELECTRICAL',
-
-  immune: 'BT_PUBLIC_THERMAL_PROTECTION',
-
-  roots: 'BT_PUBLIC_UNDERGROUND',
-
-  skin: 'BT_PUBLIC_EXTERIOR'
-
-};
-
-// ============================================================
-// 04 — ENVIRONMENT PRESETS
-//
-// Visualization settings only.
-// Not physical lighting or energy simulations.
-// ============================================================
-
-const ENVIRONMENTS = {
-
-  day: {
-
-    background: '#b9ccd8',
-
-    ambient: 2.0,
-
-    key: 3.0,
-
-    fill: 1.0,
-
-    warm: 0.0,
-
-    exposure: 1.0
-
-  },
-
-  blue: {
-
-    background: '#18283f',
-
-    ambient: 0.75,
-
-    key: 0.8,
-
-    fill: 1.8,
-
-    warm: 1.4,
-
-    exposure: 1.0
-
-  },
-
-  night: {
-
-    background: '#050814',
-
-    ambient: 0.30,
-
-    key: 0.25,
-
-    fill: 0.65,
-
-    warm: 1.8,
-
-    exposure: 0.9
-
-  }
-
-};
-
-// ============================================================
-// 05 — HTML INTERFACE REFERENCES
-// ============================================================
-
-const $ = id => document.getElementById(id);
-
-const UI = {
-
-  shell: $('bt3d-shell'),
-
-  stage: $('bt3d-stage'),
-
-  host: $('bt3d-canvas'),
-
-  cover: $('bt3d-cover'),
-
-  launch: $('bt3d-launch'),
-
-  loadMessage: $('bt3d-load-message'),
-
-  status: $('bt3d-status'),
-
-  systems: $('bt3d-systems'),
-
-  title: $('bt3d-title'),
-
-  description: $('bt3d-description'),
-
-  reset: $('bt3d-reset'),
-
-  rotate: $('bt3d-rotate'),
-
-  fullscreen: $('bt3d-fullscreen'),
-
-  anatomy: $('bt-organ-controls'),
-
-  anatomyReset: $('bt-reset-anatomy'),
-
-  lighting: [
-
-    ...document.querySelectorAll(
-      '#studio [data-bt-light]'
-    )
-
-  ]
-
-};
-
-// ============================================================
-// 06 — STUDIO STATE
-// ============================================================
-
-let initializing = false;
-
-let initialized = false;
-
-let activeStudio = null;
-
-// ============================================================
-// 07 — UTILITY FUNCTIONS
-// ============================================================
-
-function setStatus(message) {
-
-  if (UI.status) {
-
-    UI.status.textContent = message;
-
-  }
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HaloCyberLife — BioTree V4.2 Upgrade</title>
+<style>
+body {
+  background:#050814;
+  color:#e6edf5;
+  font:16px Arial,sans-serif;
+  max-width:850px;
+  margin:60px auto;
+  padding:25px;
+  line-height:1.8;
 }
-
-function setLoadingMessage(message) {
-
-  if (UI.loadMessage) {
-
-    UI.loadMessage.textContent = message;
-
-  }
-
+h1,h2 {color:#6ee7b7}
+button,input {
+  padding:15px;
+  margin:12px 0;
+  font:inherit;
 }
-
-function setControlsEnabled(enabled) {
-
-  UI.lighting.forEach(button => {
-
-    button.disabled = !enabled;
-
-  });
-
-  if (UI.reset) {
-
-    UI.reset.disabled = !enabled;
-
-  }
-
-  if (UI.rotate) {
-
-    UI.rotate.disabled = !enabled;
-
-  }
-
-  if (UI.fullscreen) {
-
-    UI.fullscreen.disabled =
-
-      !enabled ||
-
-      !UI.stage?.requestFullscreen ||
-
-      !document.fullscreenEnabled;
-
-  }
-
-  UI.systems?.querySelectorAll('button')
-    .forEach(button => {
-
-      button.disabled = !enabled;
-
-    });
-
+button {
+  background:#12382c;
+  color:#6ee7b7;
+  border:1px solid #34d399;
+  border-radius:8px;
+  cursor:pointer;
 }
+#status {
+  white-space:pre-wrap;
+  padding:20px;
+  border:1px solid #284639;
+  border-radius:8px;
+}
+</style>
+</head>
+<body>
 
-function validateInterface() {
+<h1>HaloCyberLife™</h1>
+<h2>BioTree V4.2 Master Upgrade</h2>
 
-  const required = [
+<p>Select the original complete BioTree V3.1 HTML
+or the original pasted text file.</p>
 
-    'shell',
+<input id="source" type="file" accept=".html,.htm,.txt">
 
-    'stage',
+<button id="generate" type="button">
+Generate Complete BioTree V4.2
+</button>
 
-    'host',
+<p id="status">Waiting for original source.</p>
 
-    'cover',
+<template id="upgrade-content">
 
-    'launch',
+<!-- =====================================================
+     HALOCYBERLIFE™
+     BIOTREE V4.2 — DISTRIBUTED INFRASTRUCTURE
 
-    'loadMessage',
+     Original Concept & Development: Luis Amaya
+     December 3, 2026
 
-    'status',
+     Original architectural exhibition retained.
+     Original biological anatomy retained.
+     BioTree Studio V1.0 retained.
+     ===================================================== -->
 
-    'systems',
+<section id="bt-infrastructure" class="bt-section">
 
-    'title',
+<div class="bt-container">
 
-    'description',
+<div class="bt-heading">
+  <p class="bt-kicker bt-gold">
+    08 / Distributed Infrastructure Solutions
+  </p>
 
-    'reset',
+  <h2>From One Tree to a Connected Energy Network</h2>
 
-    'rotate',
+  <p>
+    BioTree extends its original architectural vision
+    beyond individual installations into coordinated
+    renewable electricity generation, electric mobility,
+    climate-responsive infrastructure and community services.
+  </p>
 
-    'fullscreen'
+  <p>
+    The objective is not to replace existing infrastructure.
+    It is to upgrade what existing infrastructure can provide.
+  </p>
+</div>
 
-  ];
+<div class="btx-grid">
 
-  const missing = required.filter(
+  <article class="bt-card">
+    <p class="bt-kicker">Community Edition</p>
+    <strong class="btx-number">2</strong>
+    <h3>BioTrees per Participating Park</h3>
+    <p>
+      The original BioTree integrates photovoltaic architecture,
+      a central thermal heart, independent respiratory pathways,
+      atmospheric water recovery, public seating, personal-device
+      charging and environmental intelligence.
+    </p>
+    <p>
+      Two installations investigate renewable energy generation
+      while preserving the recreational purpose of public parks.
+    </p>
+    <strong class="btx-number">12.85 MWh</strong>
+    <p>Illustrative annual gross electricity generation per park.</p>
+  </article>
 
-    key => !UI[key]
+  <article class="bt-card">
+    <p class="bt-kicker bt-gold">Mobility Edition</p>
+    <strong class="btx-number">5–10</strong>
+    <h3>BioTrees per Participating Parking Lot</h3>
+    <p>
+      Coordinated installations positioned at suitable
+      parking-space head zones and landscaped islands
+      investigate solar generation, EV charging,
+      seasonal heat recovery and free tire inflation.
+    </p>
+    <p>
+      The objective is to retain existing parking capacity
+      wherever site conditions permit.
+    </p>
+    <strong class="btx-number">32.12–64.24 MWh</strong>
+    <p>Illustrative annual gross electricity generation per lot.</p>
+  </article>
 
+</div>
+
+<div class="btx-image">
+
+  <img
+    src="/images/BioTree/Futuristic%20Solar%20Tree%20EV%20Parking%20Lot-3.webp"
+    alt="Conceptual BioTree electric vehicle parking network"
+    loading="lazy"
+    decoding="async">
+
+  <div class="btx-caption">
+    BioTree Mobility Edition — AI-assisted architectural
+    concept visualization.
+  </div>
+
+</div>
+
+<div class="bt-heading btx-spaced">
+  <p class="bt-kicker">Infrastructure Without Unnecessary Expansion</p>
+  <h2>Existing Parking Spaces. New Possibilities.</h2>
+  <p>
+    A parking facility can become more than a place
+    where vehicles remain stationary. It can become
+    a potential renewable electricity resource,
+    transportation service center and contributor
+    to the existing electrical grid.
+  </p>
+</div>
+
+<!-- SEASONAL RESPIRATORY ARCHITECTURE -->
+
+<div class="btx-grid">
+
+  <article class="bt-card">
+
+    <div class="btx-image">
+      <img
+        src="/images/BioTree/Solar%20Tree%20EV%20Charging%20Plaza-1.webp"
+        alt="Conceptual summer BioTree parking installation"
+        loading="lazy"
+        decoding="async">
+    </div>
+
+    <p class="bt-kicker">Summer Configuration</p>
+
+    <strong class="btx-number" style="color:#7dd3fc">
+      ↑ Summer
+    </strong>
+
+    <h3>Release Unwanted Heat Upward</h3>
+
+    <p>
+      Independent ventilation pathways investigate
+      cooling internal equipment and redirecting
+      unwanted heat upward, away from occupied areas.
+    </p>
+
+    <p>
+      The photovoltaic canopy provides architectural
+      shade. Independent environmental cooling systems
+      could further contribute to public comfort.
+    </p>
+
+  </article>
+
+  <article class="bt-card">
+
+    <div class="btx-image">
+      <img
+        src="/images/BioTree/Futuristic%20Solar%20Tree%20EV%20Charging%20Station-2.webp"
+        alt="Conceptual winter BioTree heat recovery installation"
+        loading="lazy"
+        decoding="async">
+    </div>
+
+    <p class="bt-kicker bt-gold">Winter Configuration</p>
+
+    <strong class="btx-number" style="color:#d6ad78">
+      ↓ Winter
+    </strong>
+
+    <h3>Recover Heat and Improve Winter Comfort</h3>
+
+    <p>
+      Appropriately tempered recovered heat could be
+      redirected downward toward selected vehicle
+      charging and pedestrian areas.
+    </p>
+
+    <p>
+      Rather than discarding useful thermal energy,
+      BioTree investigates opportunities for localized
+      frost mitigation and warmer charging environments.
+    </p>
+
+    <p class="bt-small">
+      Continuous defrosting is not established.
+      Heat availability, safe delivery temperatures,
+      wind, precipitation, drainage and refreezing
+      risks require engineering validation.
+    </p>
+
+  </article>
+
+</div>
+
+<!-- FREE COMMUNITY AIR SERVICES -->
+
+<article class="bt-feature btx-spaced">
+
+  <div class="btx-image">
+    <img
+      src="/images/BioTree/Futuristic%20Solar%20Tree%20EV%20Charging%20Station-4.webp"
+      alt="Conceptual BioTree charging and free tire inflation terminal"
+      loading="lazy"
+      decoding="async">
+  </div>
+
+  <div>
+
+    <p class="bt-kicker">Community Vehicle Services</p>
+
+    <h3>Charge. Maintain. Continue Your Journey.</h3>
+
+    <p>
+      BioTree proposes free self-service tire inflation
+      for electric and conventional vehicles.
+      Accessible curbside terminals and retractable
+      air hoses could allow drivers to check and
+      adjust tire pressure conveniently.
+    </p>
+
+    <p>
+      A dedicated clean compressed-air supply would
+      require filtration, temperature management,
+      regulated pressure and protective controls.
+      High-temperature thermal exhaust is not intended
+      for direct tire inflation.
+    </p>
+
+    <p>
+      Free air is a proposed community amenity.
+      EV charging prices are not established.
+    </p>
+
+  </div>
+
+</article>
+
+<!-- UNDERGROUND INFRASTRUCTURE -->
+
+<div class="bt-heading btx-spaced">
+
+  <p class="bt-kicker">The Roots of Infrastructure</p>
+
+  <h2>The Network Beneath the Architecture</h2>
+
+  <p>
+    Protected underground electrical and mechanical
+    connections could coordinate multiple installations
+    through a shared infrastructure network.
+  </p>
+
+</div>
+
+<figure class="btx-image">
+
+  <img
+    src="/images/BioTree/biotree-17-parking-underground.webp"
+    alt="Conceptual underground BioTree parking infrastructure"
+    loading="lazy"
+    decoding="async">
+
+  <figcaption class="btx-caption">
+    Conceptual shared infrastructure illustration.
+    The original BioTree retains its above-ground
+    sand-based thermal heart. Additional underground
+    storage arrangements require independent assessment.
+    Thermal storage and electrical battery storage
+    are distinct. Storage mass alone does not establish
+    electrical capacity.
+  </figcaption>
+
+</figure>
+
+<!-- LOCAL MICROGRID CONCEPT -->
+
+<div class="bt-heading btx-spaced">
+
+  <p class="bt-kicker">Distributed Energy Architecture</p>
+
+  <h2>Its Own Local Energy System. Connected to a Larger Grid.</h2>
+
+  <p>
+    Each participating BioTree site could integrate
+    generation, electrical storage, intelligent energy
+    management and coordinated distribution.
+  </p>
+
+</div>
+
+<div class="btx-flow">
+
+  <div class="bt-card">
+    <p class="bt-kicker">01</p>
+    <h3>Generate Locally</h3>
+    <p>Photovoltaic leaves convert sunlight into electricity.</p>
+  </div>
+
+  <div class="bt-card">
+    <p class="bt-kicker">02</p>
+    <h3>Manage and Store</h3>
+    <p>
+      Coordinate internal demand and independently
+      engineered electrical and thermal storage systems.
+    </p>
+  </div>
+
+  <div class="bt-card">
+    <p class="bt-kicker">03</p>
+    <h3>Charge and Distribute</h3>
+    <p>
+      Allocate available electricity to vehicle charging
+      and permitted utility grid exports.
+    </p>
+  </div>
+
+</div>
+
+<div class="btx-grid">
+
+  <article class="bt-card">
+    <h3>Independent Local Microgrid Potential</h3>
+    <p>
+      Sites could be designed as local electrical systems
+      integrating renewable generation, storage and
+      intelligent controls.
+    </p>
+    <p>
+      Independent operation during utility outages would
+      require suitable electrical storage, islanding controls,
+      protection and an approved microgrid configuration.
+    </p>
+  </article>
+
+  <article class="bt-card">
+    <h3>Regional Grid Contribution</h3>
+    <p>
+      Multiple sites could form a coordinated distributed
+      energy network, contributing electricity to electric
+      mobility and supporting the existing electrical grid
+      where utility interconnection permits.
+    </p>
+  </article>
+
+</div>
+
+<!-- REGIONAL ENERGY NUMBERS -->
+
+<div id="bt-regional-energy" class="bt-heading btx-spaced">
+
+  <p class="bt-kicker bt-gold">The Power of Scale</p>
+
+  <h2>What Happens When Thousands of BioTrees Work Together?</h2>
+
+  <p>
+    The following research scenarios illustrate
+    the potential scale of distributed photovoltaic
+    generation across participating parks and parking lots.
+  </p>
+
+</div>
+
+<div class="btx-grid">
+
+  <article class="bt-card">
+
+    <p class="bt-kicker bt-gold">
+      Los Angeles County — Illustrative Scenario
+    </p>
+
+    <strong class="btx-number">111 Million</strong>
+
+    <h3>Equivalent EV Miles Annually</h3>
+
+    <dl class="btx-stats">
+      <dt>Participating parks</dt><dd>1,000</dd>
+      <dt>Participating parking lots</dt><dd>1,000</dd>
+      <dt>Total BioTrees</dt><dd>12,000</dd>
+      <dt>Installed solar capacity</dt><dd>48 MW</dd>
+      <dt>Annual gross electricity</dt><dd>77.088 GWh</dd>
+      <dt>EV charging allocation</dt><dd>37.002 GWh</dd>
+      <dt>Potential grid allocation</dt><dd>24.668 GWh</dd>
+    </dl>
+
+  </article>
+
+  <article class="bt-card">
+
+    <p class="bt-kicker bt-gold">
+      California — Illustrative Statewide Scenario
+    </p>
+
+    <strong class="btx-number">1.11 Billion</strong>
+
+    <h3>Equivalent EV Miles Annually</h3>
+
+    <dl class="btx-stats">
+      <dt>Participating parks</dt><dd>10,000</dd>
+      <dt>Participating parking lots</dt><dd>10,000</dd>
+      <dt>Total BioTrees</dt><dd>120,000</dd>
+      <dt>Installed solar capacity</dt><dd>480 MW</dd>
+      <dt>Annual gross electricity</dt><dd>770.88 GWh</dd>
+      <dt>EV charging allocation</dt><dd>370.022 GWh</dd>
+      <dt>Potential grid allocation</dt><dd>246.682 GWh</dd>
+    </dl>
+
+  </article>
+
+</div>
+
+<p class="bt-small">
+  These are illustrative deployment scenarios, not verified
+  inventories of eligible parks or parking lots. Assumptions:
+  4 kW photovoltaic capacity per BioTree, two trees per park,
+  ten trees per parking lot, 5.5 daily peak sunlight hours,
+  80% photovoltaic performance, 20% internal electricity
+  allowance, 60% EV allocation, 90% charging efficiency
+  and 0.30 kWh per mile.
+</p>
+
+<div class="btx-table-wrap">
+
+<table class="btx-table">
+
+  <caption>Annual photovoltaic electricity generation</caption>
+
+  <thead>
+    <tr>
+      <th scope="col">Deployment</th>
+      <th scope="col">BioTrees</th>
+      <th scope="col">Capacity</th>
+      <th scope="col">Annual generation</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>Individual installation</td>
+      <td>1</td><td>4 kW</td><td>6,424 kWh</td>
+    </tr>
+    <tr>
+      <td>Public park</td>
+      <td>2</td><td>8 kW</td><td>12,848 kWh</td>
+    </tr>
+    <tr>
+      <td>Standard parking installation</td>
+      <td>5</td><td>20 kW</td><td>32,120 kWh</td>
+    </tr>
+    <tr>
+      <td>Expanded parking installation</td>
+      <td>10</td><td>40 kW</td><td>64,240 kWh</td>
+    </tr>
+    <tr>
+      <td>County-scale scenario</td>
+      <td>12,000</td><td>48 MW</td><td>77.088 GWh</td>
+    </tr>
+    <tr>
+      <td>California-scale scenario</td>
+      <td>120,000</td><td>480 MW</td><td>770.88 GWh</td>
+    </tr>
+  </tbody>
+
+</table>
+
+</div>
+
+<!-- ADVANCED PHOTOVOLTAIC POTENTIAL -->
+
+<div class="bt-heading btx-spaced">
+
+  <p class="bt-kicker">Future Photovoltaic Technologies</p>
+
+  <h2>A Platform for Increasing Energy Potential</h2>
+
+  <p>
+    Compatible improvements in photovoltaic technology
+    could increase generation without necessarily
+    expanding the number of installations.
+  </p>
+
+</div>
+
+<div class="btx-table-wrap">
+
+<table class="btx-table">
+
+  <caption>
+    Hypothetical California deployment of 120,000 BioTrees
+  </caption>
+
+  <thead>
+    <tr>
+      <th scope="col">Capacity per tree</th>
+      <th scope="col">Annual generation</th>
+      <th scope="col">Equivalent EV miles</th>
+      <th scope="col">Potential grid allocation</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>4 kW</td><td>770.88 GWh</td>
+      <td>1.11 billion</td><td>246.68 GWh</td>
+    </tr>
+    <tr>
+      <td>5 kW</td><td>963.60 GWh</td>
+      <td>1.39 billion</td><td>308.35 GWh</td>
+    </tr>
+    <tr>
+      <td>6 kW</td><td>1.157 TWh</td>
+      <td>1.67 billion</td><td>370.02 GWh</td>
+    </tr>
+    <tr>
+      <td>8 kW</td><td>1.542 TWh</td>
+      <td>2.22 billion</td><td>493.36 GWh</td>
+    </tr>
+    <tr>
+      <td>10 kW</td><td>1.927 TWh</td>
+      <td>2.78 billion</td><td>616.70 GWh</td>
+    </tr>
+  </tbody>
+
+</table>
+
+</div>
+
+<p class="bt-small">
+  Higher-capacity configurations are hypothetical.
+  Actual photovoltaic capacity depends on usable canopy
+  area, module efficiency, orientation, shading,
+  structural design and electrical infrastructure.
+</p>
+
+<!-- INTERACTIVE ENERGY CALCULATOR -->
+
+<div id="bt-energy-calculator" class="bt-heading btx-spaced">
+
+  <p class="bt-kicker">Interactive Energy Research</p>
+
+  <h2>Explore the Potential Yourself</h2>
+
+  <p>
+    Adjust the deployment assumptions to explore
+    potential electricity generation, electric mobility
+    and regional grid contribution.
+  </p>
+
+</div>
+
+<div class="btx-grid">
+
+  <div class="bt-card">
+
+    <div class="btx-field">
+      <label for="btx-scenario">Deployment scenario</label>
+      <select id="btx-scenario">
+        <option value="county">Los Angeles County — illustrative</option>
+        <option value="state">California — illustrative</option>
+        <option value="pilot">Pilot deployment</option>
+        <option value="custom">Custom deployment</option>
+      </select>
+    </div>
+
+    <div class="btx-field">
+      <label for="btx-parks">Participating parks — two trees each</label>
+      <input id="btx-parks" type="number"
+             min="0" max="1000000" step="1" value="1000">
+    </div>
+
+    <div class="btx-field">
+      <label for="btx-lots">Participating parking lots</label>
+      <input id="btx-lots" type="number"
+             min="0" max="1000000" step="1" value="1000">
+    </div>
+
+    <div class="btx-field">
+      <label for="btx-trees">
+        BioTrees per parking lot:
+        <output id="btx-trees-label">10</output>
+      </label>
+      <input id="btx-trees" type="range"
+             min="5" max="10" step="1" value="10">
+    </div>
+
+    <div class="btx-field">
+      <label for="btx-kw">
+        Solar capacity per tree:
+        <output id="btx-kw-label">4 kW</output>
+      </label>
+      <input id="btx-kw" type="range"
+             min="1" max="15" step="0.5" value="4">
+    </div>
+
+    <div class="btx-field">
+      <label for="btx-sun">
+        Equivalent daily peak sunlight:
+        <output id="btx-sun-label">5.5 hours</output>
+      </label>
+      <input id="btx-sun" type="range"
+             min="2" max="8" step="0.1" value="5.5">
+    </div>
+
+    <div class="btx-field">
+      <label for="btx-performance">
+        PV performance factor:
+        <output id="btx-performance-label">80%</output>
+      </label>
+      <input id="btx-performance" type="range"
+             min="50" max="95" step="5" value="80">
+    </div>
+
+    <div class="btx-field">
+      <label for="btx-demand">
+        Internal electricity allowance:
+        <output id="btx-demand-label">20%</output>
+      </label>
+      <input id="btx-demand" type="range"
+             min="0" max="100" step="5" value="20">
+    </div>
+
+    <div class="btx-field">
+      <label for="btx-ev">
+        Available electricity allocated to EVs:
+        <output id="btx-ev-label">60%</output>
+      </label>
+      <input id="btx-ev" type="range"
+             min="0" max="100" step="5" value="60">
+    </div>
+
+    <button id="btx-reset" type="button" class="bt-button">
+      Reset Calculator
+    </button>
+
+  </div>
+
+  <div class="bt-card">
+
+    <p class="bt-kicker">Annual Gross Solar Electricity</p>
+
+    <strong id="btx-annual" class="btx-number">
+      77.088 GWh
+    </strong>
+
+    <dl class="btx-stats">
+
+      <dt>Park BioTrees</dt>
+      <dd id="btx-park-count">2,000</dd>
+
+      <dt>Parking BioTrees</dt>
+      <dd id="btx-lot-count">10,000</dd>
+
+      <dt>Total installations</dt>
+      <dd id="btx-total">12,000</dd>
+
+      <dt>Solar capacity</dt>
+      <dd id="btx-capacity">48 MW</dd>
+
+      <dt>Park electricity per year</dt>
+      <dd id="btx-park-energy">12.848 GWh</dd>
+
+      <dt>Parking electricity per year</dt>
+      <dd id="btx-lot-energy">64.24 GWh</dd>
+
+      <dt>Average daily generation</dt>
+      <dd id="btx-daily">211.2 MWh</dd>
+
+      <dt>Internal electricity allowance</dt>
+      <dd id="btx-internal">15.418 GWh</dd>
+
+      <dt>Available annual electricity</dt>
+      <dd id="btx-available">61.670 GWh</dd>
+
+      <dt>EV charging allocation</dt>
+      <dd id="btx-ev-energy">37.002 GWh</dd>
+
+      <dt>Potential grid allocation</dt>
+      <dd id="btx-grid-energy">24.668 GWh</dd>
+
+    </dl>
+
+    <div class="btx-bar" aria-hidden="true">
+      <div id="btx-ev-bar"></div>
+      <div id="btx-grid-bar"></div>
+    </div>
+
+    <p class="bt-kicker">Equivalent Annual EV Miles</p>
+
+    <strong id="btx-miles" class="btx-number">
+      111.01 million
+    </strong>
+
+    <p class="bt-small">
+      Assumes 90% EV charging efficiency and
+      0.30 kWh per mile. Internal demand is an
+      adjustable allowance, not measured performance.
+    </p>
+
+    <p class="bt-small">
+      Electricity assigned to vehicle charging is
+      not simultaneously counted as grid export.
+      Actual exports depend on utility interconnection,
+      available generation, timing and equipment losses.
+      Stored thermal energy is not counted as
+      additional electrical generation.
+    </p>
+
+  </div>
+
+</div>
+
+<!-- COMPLETE SOLUTIONS -->
+
+<div class="bt-heading btx-spaced">
+
+  <p class="bt-kicker">One Integrated Organism</p>
+
+  <h2>One Architecture. Multiple Infrastructure Solutions.</h2>
+
+</div>
+
+<div class="bt-grid">
+
+  <article class="bt-card">
+    <h3>Renewable Electricity</h3>
+    <p>Distributed photovoltaic generation for mobility and the grid.</p>
+  </article>
+
+  <article class="bt-card">
+    <h3>Thermal Energy</h3>
+    <p>Independent heat storage and useful seasonal heat recovery.</p>
+  </article>
+
+  <article class="bt-card">
+    <h3>Environmental Comfort</h3>
+    <p>Architectural shade, seating and controlled cooling research.</p>
+  </article>
+
+  <article class="bt-card">
+    <h3>Water Accessibility</h3>
+    <p>Atmospheric water recovery, treatment and public water services.</p>
+  </article>
+
+  <article class="bt-card">
+    <h3>Community Mobility</h3>
+    <p>Electric vehicle charging and proposed free tire inflation.</p>
+  </article>
+
+  <article class="bt-card">
+    <h3>Intelligent Infrastructure</h3>
+    <p>Coordinated controls, local energy systems and grid contribution.</p>
+  </article>
+
+</div>
+
+<div class="bt-notice btx-spaced">
+
+  <h2>
+    The Future Doesn't Always Need New Infrastructure.
+    Sometimes It Needs an Upgrade.
+  </h2>
+
+  <p>
+    BioTree investigates how familiar public environments
+    could become more productive, comfortable and useful
+    through the integration of architecture, renewable
+    energy and environmental intelligence.
+  </p>
+
+  <p>
+    Generate Locally.<br>
+    Charge Vehicles.<br>
+    Support the Grid.<br>
+    Serve the Community.
+  </p>
+
+  <p class="bt-small">
+    All applications remain conceptual research.
+    Engineering feasibility, thermal safety, electrical
+    storage, water quality, site suitability and
+    utility interconnection require independent validation.
+  </p>
+
+</div>
+
+<div class="bt-actions">
+  <a href="#studio" class="bt-button">Experience BioTree Studio</a>
+  <a href="#anatomy" class="bt-button bt-button-gold">Discover the Anatomy</a>
+  <a href="#bt-energy-calculator" class="bt-button bt-button-gold">
+    Explore Energy Potential
+  </a>
+</div>
+
+</div>
+</section>
+
+<!-- END BIOTREE V4.2 DISTRIBUTED INFRASTRUCTURE -->
+
+</template>
+
+<script>
+
+// =====================================================
+// V4.2 ADDITIONAL CSS
+// Original V3.1 design system remains untouched.
+// =====================================================
+
+const additionalCSS = `
+/* BIOTREE V4.2 INFRASTRUCTURE EXPANSION */
+
+#bt-infrastructure {
+  border-top:1px solid var(--bt-line);
+  background:radial-gradient(
+    ellipse at top,
+    rgba(52,211,153,.06),
+    transparent 65%
   );
-
-  if (missing.length) {
-
-    console.error(
-
-      `${STUDIO_NAME}: Missing HTML elements`,
-
-      missing
-
-    );
-
-    return false;
-
-  }
-
-  return true;
-
 }
 
-// ============================================================
-// 08 — MODEL RESOURCE CLEANUP
-//
-// Prevents abandoned geometries, textures and
-// materials from accumulating after failed loads.
-// ============================================================
+.btx-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px;
+}
 
-function disposeModel(model) {
+.btx-flow {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  margin:25px 0;
+}
 
-  if (!model) return;
+.btx-number {
+  display:block;
+  margin:15px 0;
+  color:var(--bt-mint);
+  font-size:clamp(1.8rem,4vw,3.5rem);
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
 
-  const disposed = new Set();
+.btx-spaced {margin-top:60px}
 
-  model.traverse(object => {
+.btx-image {
+  margin:24px 0;
+  overflow:hidden;
+  border:1px solid var(--bt-line);
+  border-radius:14px;
+  background:var(--bt-panel);
+}
 
-    if (object.geometry) {
+.btx-image img {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:contain;
+  background:var(--bt-deep);
+}
 
-      if (!disposed.has(object.geometry)) {
+.btx-image-missing {
+  padding:30px;
+  text-align:center;
+  color:var(--bt-muted);
+}
 
-        object.geometry.dispose();
+.btx-caption {
+  padding:20px;
+  color:var(--bt-muted);
+  font-size:.83rem;
+  line-height:1.85;
+}
 
-        disposed.add(object.geometry);
+.btx-stats {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:12px;
+  margin:25px 0;
+}
 
-      }
+.btx-stats dt {
+  color:var(--bt-muted);
+  font-size:.82rem;
+  line-height:1.7;
+}
 
-    }
+.btx-stats dd {
+  margin:0;
+  text-align:right;
+  color:var(--bt-mint);
+  font-weight:600;
+  font-size:.88rem;
+  font-variant-numeric:tabular-nums;
+}
 
-    if (!object.material) return;
+.btx-table-wrap {
+  overflow-x:auto;
+  margin:25px 0;
+  border:1px solid var(--bt-line);
+  border-radius:12px;
+}
 
-    const materials = Array.isArray(object.material)
+.btx-table {
+  width:100%;
+  min-width:650px;
+  border-collapse:collapse;
+  background:var(--bt-panel);
+}
 
-      ? object.material
+.btx-table caption {
+  padding:15px;
+  color:var(--bt-muted);
+  font-size:.82rem;
+}
 
-      : [object.material];
+.btx-table th,.btx-table td {
+  padding:16px;
+  border-bottom:1px solid var(--bt-line);
+  text-align:left;
+  font-size:.84rem;
+  line-height:1.7;
+  color:var(--bt-muted);
+}
 
-    materials.forEach(material => {
+.btx-table th {color:var(--bt-mint)}
 
-      if (!material || disposed.has(material)) {
+.btx-field {margin-bottom:22px}
 
-        return;
+.btx-field label {
+  display:block;
+  margin-bottom:10px;
+  color:var(--bt-muted);
+  font-size:.85rem;
+  line-height:1.8;
+}
 
-      }
+.btx-field input,.btx-field select {
+  width:100%;
+  font:inherit;
+}
 
-      Object.values(material).forEach(value => {
+.btx-field input[type=number],.btx-field select {
+  padding:12px;
+  background:var(--bt-deep);
+  color:var(--bt-text);
+  border:1px solid var(--bt-line);
+  border-radius:7px;
+}
 
-        if (
+.btx-field input[type=range] {
+  accent-color:var(--bt-green);
+}
 
-          value?.isTexture &&
+.btx-field output {
+  color:var(--bt-mint);
+  font-weight:600;
+}
 
-          !disposed.has(value)
+.btx-bar {
+  display:flex;
+  height:13px;
+  border-radius:20px;
+  overflow:hidden;
+  margin:25px 0;
+  background:#26343d;
+}
 
-        ) {
+#btx-ev-bar {
+  background:#34d399;
+  width:60%;
+}
 
-          value.dispose();
+#btx-grid-bar {
+  background:#d6ad78;
+  width:40%;
+}
 
-          disposed.add(value);
+#bt-regional-energy,#bt-energy-calculator {
+  scroll-margin-top:100px;
+}
 
-        }
+@media(max-width:768px) {
+  .btx-grid,.btx-flow {
+    grid-template-columns:1fr;
+  }
+  .btx-spaced {margin-top:40px}
+}
 
-      });
+@media(max-width:400px) {
+  .btx-stats {
+    grid-template-columns:1fr;
+    gap:5px;
+  }
+  .btx-stats dd {
+    text-align:left;
+    margin-bottom:12px;
+  }
+}
+`;
 
-      material.dispose();
+// =====================================================
+// NEW INTERACTIVE ENERGY ENGINE
+// Separate from original Studio and anatomy scripts.
+// =====================================================
 
-      disposed.add(material);
+function expansionEngine() {
 
+  'use strict';
+
+  const root = document.getElementById('bt-infrastructure');
+
+  if (!root) return;
+
+  const $ = id => document.getElementById('btx-' + id);
+
+  const defaults = {
+    parks:1000,
+    lots:1000,
+    trees:10,
+    kw:4,
+    sun:5.5,
+    performance:80,
+    demand:20,
+    ev:60
+  };
+
+  const presets = {
+    county:[1000,1000,10],
+    state:[10000,10000,10],
+    pilot:[10,10,5]
+  };
+
+  const format = (n,d=2) =>
+    n.toLocaleString('en-US',{
+      maximumFractionDigits:d
     });
 
-    if (
+  function energy(n) {
+    if(n>=1e9) return format(n/1e9,3)+' TWh';
+    if(n>=1e6) return format(n/1e6,3)+' GWh';
+    if(n>=1e3) return format(n/1e3,3)+' MWh';
+    return format(n)+' kWh';
+  }
 
-      object.skeleton &&
+  function power(n) {
+    if(n>=1e6) return format(n/1e6,3)+' GW';
+    if(n>=1e3) return format(n/1e3,3)+' MW';
+    return format(n)+' kW';
+  }
 
-      !disposed.has(object.skeleton)
+  function miles(n) {
+    if(n>=1e9) return format(n/1e9,3)+' billion';
+    if(n>=1e6) return format(n/1e6,2)+' million';
+    return format(n,0);
+  }
 
-    ) {
+  function read(id,min,max) {
+    const n=Number($(id).value);
+    return Number.isFinite(n)
+      ? Math.min(max,Math.max(min,n))
+      : defaults[id];
+  }
 
-      object.skeleton.dispose();
+  function write(id,value) {
+    const el=$(id);
+    if(el) el.textContent=value;
+  }
 
-      disposed.add(object.skeleton);
+  function calculate() {
 
+    const parks=Math.floor(read('parks',0,1000000));
+    const lots=Math.floor(read('lots',0,1000000));
+    const trees=Math.round(read('trees',5,10));
+    const kw=read('kw',1,15);
+    const sun=read('sun',2,8);
+    const performance=read('performance',50,95)/100;
+    const demand=read('demand',0,100)/100;
+    const ev=read('ev',0,100)/100;
+
+    const parkCount=parks*2;
+    const lotCount=lots*trees;
+    const total=parkCount+lotCount;
+
+    const perTree=kw*sun*performance*365;
+
+    const parkEnergy=parkCount*perTree;
+    const lotEnergy=lotCount*perTree;
+    const gross=parkEnergy+lotEnergy;
+
+    const internal=gross*demand;
+    const available=gross-internal;
+
+    const evEnergy=available*ev;
+    const gridEnergy=available-evEnergy;
+
+    const evMiles=evEnergy*0.90/0.30;
+
+    write('trees-label',trees);
+    write('kw-label',format(kw)+' kW');
+    write('sun-label',format(sun)+' hours');
+    write('performance-label',Math.round(performance*100)+'%');
+    write('demand-label',Math.round(demand*100)+'%');
+    write('ev-label',Math.round(ev*100)+'%');
+
+    write('annual',energy(gross));
+    write('park-count',format(parkCount,0));
+    write('lot-count',format(lotCount,0));
+    write('total',format(total,0));
+    write('capacity',power(total*kw));
+    write('park-energy',energy(parkEnergy));
+    write('lot-energy',energy(lotEnergy));
+    write('daily',energy(gross/365));
+    write('internal',energy(internal));
+    write('available',energy(available));
+    write('ev-energy',energy(evEnergy));
+    write('grid-energy',energy(gridEnergy));
+    write('miles',miles(evMiles));
+
+    $('ev-bar').style.width=
+      available>0 ? ev*100+'%' : '0%';
+
+    $('grid-bar').style.width=
+      available>0 ? (1-ev)*100+'%' : '0%';
+  }
+
+  $('scenario').addEventListener('change',()=>{
+
+    const preset=presets[$('scenario').value];
+
+    if(preset) {
+      $('parks').value=preset[0];
+      $('lots').value=preset[1];
+      $('trees').value=preset[2];
     }
+
+    calculate();
+  });
+
+  Object.keys(defaults).forEach(id=>{
+
+    $(id).addEventListener('input',()=>{
+      $('scenario').value='custom';
+      calculate();
+    });
 
   });
 
+  ['parks','lots'].forEach(id=>{
+
+    $(id).addEventListener('change',()=>{
+      $(id).value=Math.floor(read(id,0,1000000));
+      calculate();
+    });
+
+  });
+
+  $('reset').addEventListener('click',()=>{
+
+    Object.entries(defaults).forEach(([id,value])=>{
+      $(id).value=value;
+    });
+
+    $('scenario').value='county';
+
+    calculate();
+  });
+
+  // Graceful handling of pending image assets.
+
+  root.querySelectorAll('.btx-image img').forEach(img=>{
+
+    const fallback=()=>{
+
+      if(img.hidden) return;
+
+      img.hidden=true;
+
+      const notice=document.createElement('div');
+
+      notice.className='btx-image-missing';
+
+      notice.textContent=
+        img.alt+' — visualization pending.';
+
+      img.after(notice);
+    };
+
+    img.addEventListener('error',fallback);
+
+    if(img.complete&&!img.naturalWidth) fallback();
+
+  });
+
+  calculate();
+
+  console.info(
+    'HaloCyberLife | BioTree V4.2 infrastructure ready.'
+  );
 }
 
-// ============================================================
-// 09 — PUBLIC MODEL RELEASE SWITCH
-//
-// The 3D engine and GLB are not downloaded
-// until the visitor launches the Studio.
-// ============================================================
+// =====================================================
+// LOCAL MASTER FILE MERGER
+// Does not connect to GitHub or overwrite the source.
+// =====================================================
 
-function prepareStudio() {
+document.getElementById('generate')
+  .addEventListener('click',async()=>{
 
-  if (!validateInterface()) return;
+  const status=document.getElementById('status');
 
-  const ready =
+  const file=document.getElementById('source').files[0];
 
-    UI.launch.dataset.modelReady === 'true';
-
-  UI.launch.hidden = !ready;
-
-  UI.launch.disabled = false;
-
-  setControlsEnabled(false);
-
-  if (!ready) {
-
-    setStatus(
-
-      'Public 3D model pending release.'
-
-    );
-
-    console.info(
-
-      `${STUDIO_NAME} V${STUDIO_VERSION}: Standby mode.`
-
-    );
-
+  if(!file) {
+    status.textContent='Please select the original HTML file.';
     return;
-
-  }
-
-  setLoadingMessage(
-
-    'Launch the interactive public model to explore BioTree.'
-
-  );
-
-  setStatus(
-
-    'Public model available for interactive exploration.'
-
-  );
-
-  UI.launch.addEventListener(
-
-    'click',
-
-    initializeStudio
-
-  );
-
-}
-
-// ============================================================
-// 10 — MAIN STUDIO INITIALIZATION
-// ============================================================
-
-async function initializeStudio() {
-
-  if (initializing || initialized) return;
-
-  initializing = true;
-
-  UI.launch.disabled = true;
-
-  setControlsEnabled(false);
-
-  const eventController = new AbortController();
-
-  const cleanupCallbacks = [];
-
-  let renderer = null;
-
-  let controls = null;
-
-  let model = null;
-
-  let scene = null;
-
-  let environmentTarget = null;
-
-  let contextLost = false;
-
-  let animationActive = false;
-
-  function listen(target, name, handler, options = {}) {
-
-    if (!target) return;
-
-    target.addEventListener(
-
-      name,
-
-      handler,
-
-      {
-
-        ...options,
-
-        signal: eventController.signal
-
-      }
-
-    );
-
-  }
-
-  function cleanup() {
-
-    eventController.abort();
-
-    cleanupCallbacks.forEach(callback => {
-
-      try {
-
-        callback();
-
-      } catch (error) {
-
-        console.warn(STUDIO_NAME, error);
-
-      }
-
-    });
-
-    if (renderer) {
-
-      renderer.setAnimationLoop(null);
-
-    }
-
-    controls?.dispose();
-
-    if (model) {
-
-      scene?.remove(model);
-
-      disposeModel(model);
-
-    }
-
-    environmentTarget?.dispose();
-
-    if (renderer) {
-
-      renderer.dispose();
-
-      renderer.domElement.remove();
-
-    }
-
-    activeStudio = null;
-
-    initialized = false;
-
-    setControlsEnabled(false);
-
   }
 
   try {
 
-    // ========================================================
-    // 11 — LOAD THREE.JS DEPENDENCIES
-    // ========================================================
-
-    setLoadingMessage(
-
-      'Preparing the BioTree rendering engine...'
-
-    );
-
-    const [
-
-      THREE,
-
-      { GLTFLoader },
-
-      { OrbitControls },
-
-      { RoomEnvironment }
-
-    ] = await Promise.all([
-
-      import('three'),
-
-      import('three/addons/loaders/GLTFLoader.js'),
-
-      import('three/addons/controls/OrbitControls.js'),
-
-      import('three/addons/environments/RoomEnvironment.js')
-
-    ]);
-
-    // ========================================================
-    // 12 — SCENE
-    // ========================================================
-
-    scene = new THREE.Scene();
-
-    scene.background = new THREE.Color(
-
-      ENVIRONMENTS.day.background
-
-    );
-
-    // ========================================================
-    // 13 — CAMERA
-    // ========================================================
-
-    const camera = new THREE.PerspectiveCamera(
-
-      42,
-
-      1,
-
-      0.01,
-
-      10000
-
-    );
-
-    camera.position.set(10, 7, 10);
-
-    // ========================================================
-    // 14 — WEBGL RENDERER
-    // ========================================================
-
-    renderer = new THREE.WebGLRenderer({
-
-      antialias: true,
-
-      alpha: false,
-
-      powerPreference: 'default'
-
-    });
-
-    renderer.setPixelRatio(
-
-      Math.min(
-
-        window.devicePixelRatio || 1,
-
-        MAX_PIXEL_RATIO
-
-      )
-
-    );
-
-    renderer.outputColorSpace =
-
-      THREE.SRGBColorSpace;
-
-    renderer.toneMapping =
-
-      THREE.ACESFilmicToneMapping;
-
-    renderer.toneMappingExposure = 1.0;
-
-    renderer.domElement.setAttribute(
-
-      'aria-label',
-
-      'Interactive three-dimensional BioTree model'
-
-    );
-
-    UI.host.appendChild(renderer.domElement);
-
-    // ========================================================
-    // 15 — MATERIAL REFLECTION ENVIRONMENT
-    //
-    // Provides general reflections for bronze,
-    // metallic finishes and photovoltaic surfaces.
-    // ========================================================
-
-    const pmremGenerator =
-
-      new THREE.PMREMGenerator(renderer);
-
-    const roomEnvironment =
-
-      new RoomEnvironment();
-
-    try {
-
-      environmentTarget =
-
-        pmremGenerator.fromScene(
-
-          roomEnvironment,
-
-          0.04
-
-        );
-
-      scene.environment =
-
-        environmentTarget.texture;
-
-      scene.environmentIntensity = 0.65;
-
-    } finally {
-
-      roomEnvironment.dispose();
-
-      pmremGenerator.dispose();
-
-    }
-
-    // ========================================================
-    // 16 — ORBIT CONTROLS
-    // ========================================================
-
-    controls = new OrbitControls(
-
-      camera,
-
-      renderer.domElement
-
-    );
-
-    controls.enableDamping = false;
-
-    controls.enableZoom = true;
-
-    controls.enablePan = true;
-
-    controls.enableRotate = true;
-
-    controls.autoRotate = false;
-
-    controls.autoRotateSpeed = 0.65;
-
-    controls.minPolarAngle = 0.02;
-
-    controls.maxPolarAngle = Math.PI - 0.02;
-
-    // ========================================================
-    // 17 — RENDER ON DEMAND
-    //
-    // No continuous animation loop unless
-    // automatic rotation is enabled.
-    // ========================================================
-
-    function render() {
-
-      if (contextLost) return;
-
-      renderer.render(scene, camera);
-
-    }
-
-    controls.addEventListener(
-
-      'change',
-
-      render
-
-    );
-
-    // ========================================================
-    // 18 — ARCHITECTURAL LIGHTING
-    // ========================================================
-
-    const ambient = new THREE.HemisphereLight(
-
-      0xdceeff,
-
-      0x48515b,
-
-      2.0
-
-    );
-
-    scene.add(ambient);
-
-    const key = new THREE.DirectionalLight(
-
-      0xfff3df,
-
-      3.0
-
-    );
-
-    key.position.set(8, 12, 7);
-
-    scene.add(key);
-
-    const fill = new THREE.DirectionalLight(
-
-      0x91b7ff,
-
-      1.0
-
-    );
-
-    fill.position.set(-8, 6, -5);
-
-    scene.add(fill);
-
-    const warm = new THREE.DirectionalLight(
-
-      0xffbf78,
-
-      0.0
-
-    );
-
-    warm.position.set(0, 2, 6);
-
-    scene.add(warm);
-
-    // ========================================================
-    // 19 — ENVIRONMENT CONTROL
-    // ========================================================
-
-    let currentEnvironment = 'day';
-
-    function setEnvironment(name) {
-
-      const preset = ENVIRONMENTS[name];
-
-      if (!preset) return;
-
-      currentEnvironment = name;
-
-      scene.background.set(
-
-        preset.background
-
+    let html=await file.text();
+
+    // Verify original master structure.
+
+    const required=[
+      /<!DOCTYPE html>/i,
+      /<head\b/i,
+      /<\/head>/i,
+      /<body\b/i,
+      /<\/body>/i,
+      /<\/html>/i,
+      /id="studio"/,
+      /id="gallery"/,
+      /id="anatomy"/,
+      /id="systems"/,
+      /id="climate"/,
+      /id="experience"/,
+      /id="applications"/,
+      /id="research"/,
+      /bt3d-launch/,
+      /biotree-studio\.js/,
+      /class="site-footer"/,
+      /--bt-bg:/
+    ];
+
+    if(!required.every(pattern=>pattern.test(html))) {
+      throw new Error(
+        'The selected file is not the complete BioTree master. '+
+        'Select the original V3.1 source, not an expansion block.'
       );
-
-      ambient.intensity = preset.ambient;
-
-      key.intensity = preset.key;
-
-      fill.intensity = preset.fill;
-
-      warm.intensity = preset.warm;
-
-      renderer.toneMappingExposure =
-
-        preset.exposure;
-
-      scene.environmentIntensity =
-
-        name === 'night'
-
-          ? 0.15
-
-          : name === 'blue'
-
-            ? 0.35
-
-            : 0.65;
-
-      UI.lighting.forEach(button => {
-
-        button.setAttribute(
-
-          'aria-pressed',
-
-          String(
-
-            button.dataset.btLight === name
-
-          )
-
-        );
-
-      });
-
-      render();
-
     }
 
-    // ========================================================
-    // 20 — LOAD PUBLIC BIOTREE MODEL
-    // ========================================================
+    if(html.includes('id="bt-infrastructure"') ||
+       html.includes('id="btx-scenario"') ||
+       html.includes('id="bt-energy-calculator"')) {
+      throw new Error(
+        'The infrastructure expansion already exists. '+
+        'Select the unmodified V3.1 master.'
+      );
+    }
 
-    const loader = new GLTFLoader();
+    // Upgrade master version references.
 
-    setLoadingMessage(
+    html=html.replace(/V3\.1/g,'V4.2');
 
-      'Loading the public BioTree model...'
-
+    html=html.replace(
+      /Website Version:\s*3\.1/,
+      'Website Version: 4.2'
     );
 
-    const gltf = await loader.loadAsync(
+    // Verified favicon filename.
 
-      MODEL_URL,
-
-      event => {
-
-        if (event.total > 0) {
-
-          const percent = Math.min(
-
-            100,
-
-            Math.round(
-
-              event.loaded / event.total * 100
-
-            )
-
-          );
-
-          setLoadingMessage(
-
-            `Loading BioTree... ${percent}%`
-
-          );
-
-        } else {
-
-          const megabytes = (
-
-            event.loaded / 1048576
-
-          ).toFixed(1);
-
-          setLoadingMessage(
-
-            `Loading BioTree... ${megabytes} MB`
-
-          );
-
-        }
-
-      }
-
+    html=html.replace(
+      /href="\/images\/favicon\.ico"/g,
+      'href="/images/favicon.ico.webp"'
     );
 
-    model = gltf.scene;
+    // Preserve original SEO theme and expand its description.
 
-    if (!model) {
+    html=html.replace(
+      /(<meta\s+name="description"\s+content=")[^"]*(")/i,
+      '$1Explore BioTree™, an original biomimetic architecture '+
+      'concept integrating renewable electricity, thermal storage, '+
+      'atmospheric water recovery, electric mobility, community '+
+      'services and distributed grid support.$2'
+    );
+
+    // Preserve original navigation and add new chapter links.
+
+    const researchLink='<a href="#research">Research</a>';
+
+    if(!html.includes(researchLink)) {
+      throw new Error(
+        'Original navigation marker was not found. '+
+        'No file has been generated.'
+      );
+    }
+
+    html=html.replace(
+      researchLink,
+      '<a href="#bt-infrastructure">Mobility Infrastructure</a>\n'+
+      '      <a href="#bt-regional-energy">Regional Energy</a>\n'+
+      '      <a href="#bt-energy-calculator">Energy Calculator</a>\n'+
+      '      '+researchLink
+    );
+
+    // Add new CSS without replacing original styling.
+
+    html=html.replace(
+      /<\/head>/i,
+      ()=>'<style>\n'+additionalCSS+'\n</style>\n</head>'
+    );
+
+    // Insert new chapter before original research section.
+
+    const marker=/<section\s+id="research"\s+class="bt-section"\s*>/;
+
+    if(!marker.test(html)) {
+      throw new Error(
+        'Original research section was not found.'
+      );
+    }
+
+    const addition=document.getElementById(
+      'upgrade-content'
+    ).innerHTML;
+
+    html=html.replace(
+      marker,
+      match=>addition+'\n\n'+match
+    );
+
+    // Keep new calculator independent of existing scripts.
+
+    const newScript=
+      '<scr'+'ipt>\n('+
+      expansionEngine.toString()+
+      ')();\n</scr'+'ipt>\n';
+
+    html=html.replace(
+      /<\/body>/i,
+      ()=>newScript+'\n</body>'
+    );
+
+    // Keep public GLB activation disabled.
+
+    html=html.replace(
+      /data-model-ready="true"/g,
+      'data-model-ready="false"'
+    );
+
+    // Final structural checks.
+
+    if(!html.includes('id="bt-infrastructure"') ||
+       !html.includes('id="btx-annual"') ||
+       !html.includes('data-model-ready="false"') ||
+       !required.every(pattern=>pattern.test(html))) {
 
       throw new Error(
-
-        'The public GLB does not contain a scene.'
-
+        'Final validation failed. No file was generated.'
       );
-
     }
 
-    scene.add(model);
+    // Export a new complete HTML file.
+    // Original source file remains unchanged.
 
-    model.updateMatrixWorld(true);
-
-    // ========================================================
-    // 21 — RECORD ORIGINAL MODEL VISIBILITY
-    //
-    // All original visibility states are preserved
-    // and restored when Complete BioTree is selected.
-    // ========================================================
-
-    const meshes = [];
-
-    const originalVisibility = new Map();
-
-    model.traverse(object => {
-
-      originalVisibility.set(
-
-        object,
-
-        object.visible
-
-      );
-
-      if (object.isMesh) {
-
-        meshes.push(object);
-
-      }
-
+    const blob=new Blob([html],{
+      type:'text/html;charset=utf-8'
     });
 
-    if (!meshes.length) {
+    const url=URL.createObjectURL(blob);
 
-      throw new Error(
+    const download=document.createElement('a');
 
-        'The public model contains no mesh geometry.'
+    download.href=url;
 
-      );
+    download.download='biotree.html';
 
-    }
+    document.body.appendChild(download);
 
-    // ========================================================
-    // 22 — DISCOVER PUBLIC SYSTEM GROUPS
-    // ========================================================
+    download.click();
 
-    const availableSystems = [];
+    download.remove();
 
-    const missingSystems = [];
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
 
-    PUBLIC_SYSTEMS.forEach(system => {
+    status.textContent=
+      'SUCCESS — BioTree V4.2 generated.\n\n'+
+      'Original source preserved.\n'+
+      'New infrastructure chapter included.\n'+
+      'Four uploaded parking images referenced.\n'+
+      'Underground image reference prepared.\n'+
+      'Regional energy calculator included.\n'+
+      'Original Studio retained in standby mode.\n\n'+
+      'Generated file size: '+
+      (blob.size/1024).toFixed(1)+' KB.\n\n'+
+      'Review the generated file before uploading to GitHub.';
 
-      const object =
+  } catch(error) {
 
-        model.getObjectByName(system.id);
-
-      let hasGeometry = false;
-
-      if (object) {
-
-        object.traverse(child => {
-
-          if (child.isMesh) {
-
-            hasGeometry = true;
-
-          }
-
-        });
-
-      }
-
-      if (object && hasGeometry) {
-
-        availableSystems.push({
-
-          ...system,
-
-          object
-
-        });
-
-      } else {
-
-        missingSystems.push(system.id);
-
-      }
-
-    });
-
-    // ========================================================
-    // 23 — MODEL HIERARCHY UTILITIES
-    // ========================================================
-
-    function belongsTo(object, group) {
-
-      let current = object;
-
-      while (current) {
-
-        if (current === group) return true;
-
-        current = current.parent;
-
-      }
-
-      return false;
-
-    }
-
-    function isEffectivelyVisible(object) {
-
-      let current = object;
-
-      while (current) {
-
-        if (!current.visible) return false;
-
-        if (current === model) break;
-
-        current = current.parent;
-
-      }
-
-      return true;
-
-    }
-
-    function restoreOriginalVisibility() {
-
-      originalVisibility.forEach(
-
-        (visible, object) => {
-
-          object.visible = visible;
-
-        }
-
-      );
-
-    }
-
-    function revealAncestors(object) {
-
-      let current = object;
-
-      while (current) {
-
-        current.visible = true;
-
-        if (current === model) break;
-
-        current = current.parent;
-
-      }
-
-    }
-
-    // ========================================================
-    // 24 — VISIBLE GEOMETRY BOUNDING BOX
-    //
-    // Camera framing considers visible geometry,
-    // rather than unrelated hidden model layers.
-    // ========================================================
-
-    function getVisibleBounds() {
-
-      const bounds = new THREE.Box3();
-
-      const meshBounds = new THREE.Box3();
-
-      model.updateMatrixWorld(true);
-
-      meshes.forEach(mesh => {
-
-        if (!isEffectivelyVisible(mesh)) return;
-
-        const geometry = mesh.geometry;
-
-        if (!geometry) return;
-
-        if (!geometry.boundingBox) {
-
-          geometry.computeBoundingBox();
-
-        }
-
-        if (!geometry.boundingBox) return;
-
-        if (mesh.isInstancedMesh) {
-
-          if (!mesh.boundingBox) {
-
-            mesh.computeBoundingBox();
-
-          }
-
-          if (mesh.boundingBox) {
-
-            meshBounds.copy(mesh.boundingBox);
-
-          } else {
-
-            return;
-
-          }
-
-        } else {
-
-          meshBounds.copy(geometry.boundingBox);
-
-        }
-
-        meshBounds.applyMatrix4(
-
-          mesh.matrixWorld
-
-        );
-
-        bounds.union(meshBounds);
-
-      });
-
-      return bounds;
-
-    }
-
-    // ========================================================
-    // 25 — RESPONSIVE VIEWPORT
-    // ========================================================
-
-    function resize() {
-
-      if (contextLost) return;
-
-      const width = Math.max(
-
-        UI.stage.clientWidth,
-
-        1
-
-      );
-
-      const height = Math.max(
-
-        UI.stage.clientHeight,
-
-        1
-
-      );
-
-      camera.aspect = width / height;
-
-      camera.updateProjectionMatrix();
-
-      renderer.setSize(
-
-        width,
-
-        height,
-
-        false
-
-      );
-
-      render();
-
-    }
-
-    // ========================================================
-    // 26 — AUTOMATIC CAMERA FRAMING
-    // ========================================================
-
-    function frameVisibleModel() {
-
-      const bounds = getVisibleBounds();
-
-      if (bounds.isEmpty()) {
-
-        return false;
-
-      }
-
-      const sphere = bounds.getBoundingSphere(
-
-        new THREE.Sphere()
-
-      );
-
-      const radius = Math.max(
-
-        sphere.radius,
-
-        0.1
-
-      );
-
-      const verticalFov =
-
-        THREE.MathUtils.degToRad(camera.fov);
-
-      const horizontalFov =
-
-        2 * Math.atan(
-
-          Math.tan(verticalFov / 2) *
-
-          camera.aspect
-
-        );
-
-      const limitingFov = Math.min(
-
-        verticalFov,
-
-        horizontalFov
-
-      );
-
-      const distance =
-
-        radius /
-
-        Math.sin(limitingFov / 2) *
-
-        1.18;
-
-      const direction = new THREE.Vector3(
-
-        1.0,
-
-        0.46,
-
-        1.15
-
-      ).normalize();
-
-      controls.target.copy(
-
-        sphere.center
-
-      );
-
-      camera.position
-
-        .copy(sphere.center)
-
-        .addScaledVector(
-
-          direction,
-
-          distance
-
-        );
-
-      camera.near = Math.max(
-
-        radius / 10000,
-
-        0.001
-
-      );
-
-      camera.far = Math.max(
-
-        distance * 100,
-
-        radius * 20
-
-      );
-
-      controls.minDistance =
-
-        radius * 0.08;
-
-      controls.maxDistance =
-
-        distance * 12;
-
-      camera.updateProjectionMatrix();
-
-      controls.update();
-
-      render();
-
-      return true;
-
-    }
-
-    resize();
-
-    if (!frameVisibleModel()) {
-
-      throw new Error(
-
-        'The public model contains no visible geometry.'
-
-      );
-
-    }
-
-    // ========================================================
-    // 27 — AUTOMATIC ROTATION
-    // ========================================================
-
-    const clock = new THREE.Clock();
-
-    function stopRotation() {
-
-      animationActive = false;
-
-      controls.autoRotate = false;
-
-      renderer.setAnimationLoop(null);
-
-      UI.rotate.setAttribute(
-
-        'aria-pressed',
-
-        'false'
-
-      );
-
-      UI.rotate.textContent = 'Auto Rotate';
-
-    }
-
-    function startRotation() {
-
-      if (contextLost) return;
-
-      animationActive = true;
-
-      controls.autoRotate = true;
-
-      clock.start();
-
-      UI.rotate.setAttribute(
-
-        'aria-pressed',
-
-        'true'
-
-      );
-
-      UI.rotate.textContent = 'Stop Rotation';
-
-      renderer.setAnimationLoop(() => {
-
-        if (!animationActive || contextLost) {
-
-          return;
-
-        }
-
-        const delta = Math.min(
-
-          clock.getDelta(),
-
-          0.05
-
-        );
-
-        controls.update(delta);
-
-        render();
-
-      });
-
-    }
-
-    controls.addEventListener(
-
-      'start',
-
-      stopRotation
-
-    );
-
-    // ========================================================
-    // 28 — INDIVIDUAL SYSTEM ISOLATION
-    //
-    // Selecting a system reveals its public meshes.
-    // Unrelated geometry is hidden.
-    //
-    // Complete BioTree restores the original
-    // Blender-exported visibility state.
-    // ========================================================
-
-    let selectedSystem = null;
-
-    function selectSystem(system = null) {
-
-      stopRotation();
-
-      restoreOriginalVisibility();
-
-      if (system) {
-
-        meshes.forEach(mesh => {
-
-          mesh.visible = false;
-
-        });
-
-        meshes.forEach(mesh => {
-
-          if (
-
-            belongsTo(mesh, system.object)
-
-          ) {
-
-            revealAncestors(mesh);
-
-          }
-
-        });
-
-      }
-
-      if (!frameVisibleModel()) {
-
-        restoreOriginalVisibility();
-
-        frameVisibleModel();
-
-        selectedSystem = null;
-
-        UI.title.textContent = 'Complete BioTree';
-
-        UI.description.textContent =
-
-          'The selected system contains no visible geometry. The complete public model has been restored.';
-
-        setStatus(
-
-          'Selected system unavailable.'
-
-        );
-
-      } else {
-
-        selectedSystem = system;
-
-        UI.title.textContent = system
-
-          ? system.label
-
-          : 'Complete BioTree';
-
-        UI.description.textContent = system
-
-          ? system.description
-
-          : 'Explore the complete public architectural model and its proposed environmental systems.';
-
-        setStatus(
-
-          system
-
-            ? `Exploring: ${system.label}`
-
-            : `Public model loaded. ${availableSystems.length} individual systems available.`
-
-        );
-
-      }
-
-      UI.systems.querySelectorAll('button')
-
-        .forEach(button => {
-
-          button.setAttribute(
-
-            'aria-pressed',
-
-            String(
-
-              button.dataset.system ===
-
-              (selectedSystem
-
-                ? selectedSystem.id
-
-                : 'all')
-
-            )
-
-          );
-
-        });
-
-      render();
-
-    }
-
-    // ========================================================
-    // 29 — BUILD STUDIO SYSTEM BUTTONS
-    // ========================================================
-
-    UI.systems.replaceChildren();
-
-    function createSystemButton(system = null) {
-
-      const button =
-
-        document.createElement('button');
-
-      button.type = 'button';
-
-      button.className = 'bt3d-button';
-
-      button.dataset.system = system
-
-        ? system.id
-
-        : 'all';
-
-      button.textContent = system
-
-        ? system.label
-
-        : 'Complete BioTree';
-
-      button.setAttribute(
-
-        'aria-pressed',
-
-        String(!system)
-
-      );
-
-      listen(
-
-        button,
-
-        'click',
-
-        () => selectSystem(system)
-
-      );
-
-      UI.systems.appendChild(button);
-
-    }
-
-    createSystemButton();
-
-    availableSystems.forEach(
-
-      createSystemButton
-
-    );
-
-    // ========================================================
-    // 30 — CONNECT HTML BIOLOGICAL ANATOMY
-    // ========================================================
-
-    listen(
-
-      UI.anatomy,
-
-      'click',
-
-      event => {
-
-        const button = event.target.closest(
-
-          '[data-organ]'
-
-        );
-
-        if (!button) return;
-
-        const groupId =
-
-          ANATOMY_MAP[button.dataset.organ];
-
-        const system = availableSystems.find(
-
-          item => item.id === groupId
-
-        );
-
-        if (system) {
-
-          selectSystem(system);
-
-        } else if (groupId) {
-
-          setStatus(
-
-            'The selected anatomy is not included in this public model version.'
-
-          );
-
-        }
-
-      }
-
-    );
-
-    listen(
-
-      UI.anatomyReset,
-
-      'click',
-
-      () => selectSystem()
-
-    );
-
-    // ========================================================
-    // 31 — LIGHTING BUTTONS
-    // ========================================================
-
-    UI.lighting.forEach(button => {
-
-      listen(
-
-        button,
-
-        'click',
-
-        () => setEnvironment(
-
-          button.dataset.btLight
-
-        )
-
-      );
-
-    });
-
-    // ========================================================
-    // 32 — CAMERA BUTTONS
-    // ========================================================
-
-    listen(
-
-      UI.reset,
-
-      'click',
-
-      () => {
-
-        stopRotation();
-
-        frameVisibleModel();
-
-      }
-
-    );
-
-    listen(
-
-      UI.rotate,
-
-      'click',
-
-      () => {
-
-        if (animationActive) {
-
-          stopRotation();
-
-        } else {
-
-          startRotation();
-
-        }
-
-      }
-
-    );
-
-    // ========================================================
-    // 33 — FULLSCREEN EXPLORATION
-    // ========================================================
-
-    listen(
-
-      UI.fullscreen,
-
-      'click',
-
-      async () => {
-
-        try {
-
-          if (
-
-            document.fullscreenElement === UI.stage
-
-          ) {
-
-            await document.exitFullscreen();
-
-          } else {
-
-            await UI.stage.requestFullscreen();
-
-          }
-
-        } catch (error) {
-
-          console.warn(
-
-            `${STUDIO_NAME}: Fullscreen unavailable`,
-
-            error
-
-          );
-
-          setStatus(
-
-            'Fullscreen is unavailable on this device.'
-
-          );
-
-        }
-
-      }
-
-    );
-
-    listen(
-
-      document,
-
-      'fullscreenchange',
-
-      () => {
-
-        const active =
-
-          document.fullscreenElement === UI.stage;
-
-        UI.fullscreen.textContent = active
-
-          ? 'Exit Fullscreen'
-
-          : 'Fullscreen';
-
-        UI.fullscreen.setAttribute(
-
-          'aria-pressed',
-
-          String(active)
-
-        );
-
-        resize();
-
-        frameVisibleModel();
-
-      }
-
-    );
-
-    // ========================================================
-    // 34 — RESPONSIVE MONITORING
-    // ========================================================
-
-    if ('ResizeObserver' in window) {
-
-      const resizeObserver =
-
-        new ResizeObserver(resize);
-
-      resizeObserver.observe(UI.stage);
-
-      cleanupCallbacks.push(
-
-        () => resizeObserver.disconnect()
-
-      );
-
-    } else {
-
-      listen(
-
-        window,
-
-        'resize',
-
-        resize
-
-      );
-
-    }
-
-    // ========================================================
-    // 35 — PAUSE ANIMATION WHEN OFFSCREEN
-    // ========================================================
-
-    if ('IntersectionObserver' in window) {
-
-      const visibilityObserver =
-
-        new IntersectionObserver(entries => {
-
-          if (!entries[0]?.isIntersecting) {
-
-            stopRotation();
-
-          }
-
-        });
-
-      visibilityObserver.observe(UI.stage);
-
-      cleanupCallbacks.push(
-
-        () => visibilityObserver.disconnect()
-
-      );
-
-    }
-
-    listen(
-
-      document,
-
-      'visibilitychange',
-
-      () => {
-
-        if (document.hidden) {
-
-          stopRotation();
-
-        }
-
-      }
-
-    );
-
-    // ========================================================
-    // 36 — WEBGL CONTEXT LOSS HANDLING
-    // ========================================================
-
-    listen(
-
-      renderer.domElement,
-
-      'webglcontextlost',
-
-      event => {
-
-        event.preventDefault();
-
-        contextLost = true;
-
-        stopRotation();
-
-        setControlsEnabled(false);
-
-        UI.cover.hidden = false;
-
-        UI.launch.hidden = false;
-
-        UI.launch.disabled = true;
-
-        setLoadingMessage(
-
-          'The graphics connection was interrupted. Reload this page to restart the 3D exhibition.'
-
-        );
-
-        setStatus(
-
-          'Graphics rendering interrupted.'
-
-        );
-
-      }
-
-    );
-
-    listen(
-
-      renderer.domElement,
-
-      'webglcontextrestored',
-
-      () => {
-
-        contextLost = false;
-
-        UI.cover.hidden = true;
-
-        setControlsEnabled(true);
-
-        resize();
-
-        setEnvironment(currentEnvironment);
-
-        setStatus(
-
-          'BioTree graphics connection restored.'
-
-        );
-
-      }
-
-    );
-
-    // ========================================================
-    // 37 — STUDIO READY
-    // ========================================================
-
-    selectSystem();
-
-    setEnvironment('day');
-
-    setControlsEnabled(true);
-
-    UI.cover.hidden = true;
-
-    initialized = true;
-
-    activeStudio = {
-
-      dispose: cleanup
-
-    };
-
-    setStatus(
-
-      `Public model loaded. ${availableSystems.length} individual systems available.`
-
-    );
-
-    console.group(
-
-      `${STUDIO_NAME} V${STUDIO_VERSION}`
-
-    );
-
-    console.info(
-
-      'Studio initialized successfully.'
-
-    );
-
-    console.info(
-
-      'Public model:',
-
-      MODEL_URL
-
-    );
-
-    console.info(
-
-      'Mesh count:',
-
-      meshes.length
-
-    );
-
-    console.info(
-
-      'Available systems:',
-
-      availableSystems.map(system => system.id)
-
-    );
-
-    console.info(
-
-      'Systems not included:',
-
-      missingSystems
-
-    );
-
-    console.groupEnd();
-
-  } catch (error) {
-
-    // ========================================================
-    // 38 — INITIALIZATION FAILURE
-    // ========================================================
-
-    console.error(
-
-      `${STUDIO_NAME}: Initialization failed.`,
-
-      error
-
-    );
-
-    cleanup();
-
-    UI.cover.hidden = false;
-
-    UI.launch.hidden = false;
-
-    UI.launch.disabled = false;
-
-    UI.launch.textContent = 'Retry 3D Viewer';
-
-    setLoadingMessage(
-
-      'The interactive model could not be loaded. Please check the connection, public model file or graphics support and try again.'
-
-    );
-
-    setStatus(
-
-      'Interactive model unavailable. The architectural gallery remains accessible.'
-
-    );
-
-  } finally {
-
-    initializing = false;
+    status.textContent='ERROR: '+error.message;
 
   }
 
-}
+});
 
-// ============================================================
-// 39 — PAGE LIFECYCLE
-// ============================================================
-
-window.addEventListener(
-
-  'pagehide',
-
-  event => {
-
-    // Preserve the viewer if the page enters
-    // the browser's back-forward cache.
-
-    if (!event.persisted) {
-
-      activeStudio?.dispose();
-
-    }
-
-  }
-
-);
-
-// ============================================================
-// 40 — START STUDIO IN STANDBY MODE
-// ============================================================
-
-if (document.readyState === 'loading') {
-
-  document.addEventListener(
-
-    'DOMContentLoaded',
-
-    prepareStudio,
-
-    { once: true }
-
-  );
-
-} else {
-
-  prepareStudio();
-
-}
-
-// ============================================================
-// END — HALOCYBERLIFE™ BIOTREE STUDIO V1.0
-//
-// Original Concept & Development: Luis Amaya
-//
-// Architecture Inspired by Life.
-//
-// Explore.
-// Interact.
-// Discover.
-// Imagine.
-//
-// Don't Just Read About Innovation.
-// Experience It.
-//
-// © 2026 HaloCyberLife. All rights reserved.
-// ============================================================
+</script>
+</body>
+</html>
