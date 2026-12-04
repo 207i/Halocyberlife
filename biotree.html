@@ -5835,36 +5835,40 @@
 
       ];
 
-      function loadFeatureImage(image) {
+     
+function loadFeatureImage(image) {
 
-        if (image.dataset.requested === 'true') return;
+  if (image.dataset.requested === 'true') return;
 
-        image.dataset.requested = 'true';
+  image.dataset.requested = 'true';
 
-        const fallback = image.closest('.bt-media')
-          ?.querySelector('.bt-media-fallback');
+  const fallback = image.closest('.bt-media')
+    ?.querySelector('.bt-media-fallback');
 
-        image.addEventListener('load',() => {
+  const loader = new Image();
 
-          image.hidden = false;
+  loader.onload = () => {
 
-          if (fallback) fallback.hidden = true;
+    image.loading = 'eager';
+    image.src = loader.src;
+    image.hidden = false;
 
-        },{once:true});
+    if (fallback) fallback.hidden = true;
 
-        image.addEventListener('error',() => {
+  };
 
-          image.hidden = true;
+  loader.onerror = () => {
 
-          if (fallback) fallback.hidden = false;
+    image.hidden = true;
 
-        },{once:true});
+    if (fallback) fallback.hidden = false;
 
-        image.src = resolveImagePath(
-          image.dataset.asset
-        );
+  };
 
-      }
+  loader.src = resolveImagePath(image.dataset.asset);
+
+}
+
 
       if ('IntersectionObserver' in window) {
 
