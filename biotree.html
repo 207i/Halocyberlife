@@ -5773,14 +5773,18 @@
 
       };
 
+            
       function resolveImagePath(filename) {
-
-        return IMAGE_DIRECTORY +
-
-          encodeURIComponent(
-            IMAGE_FILES[filename] || filename
-          );
-
+      
+        const cleanName = String(filename)
+          .trim()
+          .split('/')
+          .pop();
+      
+        const actual = IMAGE_FILES[cleanName] || cleanName;
+      
+        return IMAGE_DIRECTORY + encodeURIComponent(actual);
+      
       }
 
       // ==================================================
