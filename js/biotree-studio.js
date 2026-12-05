@@ -278,7 +278,19 @@
   function classify(name) {
 
     const n = name.toLowerCase();
+        if (/left[\s_.-]*wall|wall[\s_.-]*left/.test(n))
+      return "leftwall";
 
+    if (/right[\s_.-]*wall|wall[\s_.-]*right/.test(n))
+      return "rightwall";
+
+    if (/(rear|back)[\s_.-]*wall|wall[\s_.-]*(rear|back)/.test(n))
+      return "rearwall";
+
+    if (/underground.*floor|service.*floor/.test(n))
+      return "undergroundfloor";
+
+     
     if (/terrain|landscape|grass/.test(n))
       return "landscape";
 
