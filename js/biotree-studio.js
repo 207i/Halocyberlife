@@ -143,8 +143,12 @@
         actions.push(action);
       }
 
+      playing = !reducedMotion;
+
       mixer.update(0);
 
+      frameModel();
+      
       frameModel();
       buildSystemControls();
       buildTerrainControls();
