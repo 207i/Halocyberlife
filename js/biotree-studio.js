@@ -700,6 +700,224 @@ function updateNightEnvironment(mode) {
 
   }
 
+     // LIVING ENVIRONMENTAL SYSTEMS
+
+  const environmentalEffects = {};
+  const environmentalButtons = {};
+
+  let activeAirMode = null;
+  let mistEnabled = false;
+
+  function createEnvironmentalParticles(type, count) {
+
+    const settings = {
+      hot:  { color: 0xff8844, size: 0.25, opacity: 0.65 },
+      cold: { color: 0x55baff, size: 0.25, opacity: 0.60 },
+      mist: { color: 0xdbf6ff, size: 0.38, opacity: 0.30 }
+    };
+
+    const config = settings[type];
+
+    const geometry = new THREE.BufferGeometry();
+
+    geometry.setAttribute(
+      "position",
+      new THREE.BufferAttribute(
+        new Float32Array(count * 3), 3
+      )
+    );
+
+    const textureCanvas = document.createElement("canvas");
+    textureCanvas.width = 64;
+    textureCanvas.height = 64;
+
+    const ctx = textureCanvas.getContext("2d");
+
+    const glow = ctx.createRadialGradient(
+      32, 32, 0, 32, 32, 32
+    );
+
+    glow.addColorStop(0, "rgba(255,255,255,0.9)");
+    glow.addColorStop(0.3, "rgba(255,255,255,0.45)");
+    glow.addColorStop(1, "rgba(255,255,255,0)");
+
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, 64, 64);
+
+    const texture = new THREE.CanvasTexture(textureCanvas);
+
+    const material = new THREE.PointsMaterial({
+      color: config.color,
+      size: config.size,
+      opacity: config.opacity,
+      map: texture,
+      transparent: true,
+      depthWrite: false,
+      sizeAttenuation: true,
+      toneMapped: false
+    });
+
+    const effect = new THREE.Points(geometry, material);
+
+    effect.visible = false;
+    effect.frustumCulled = false;
+
+    effect.userData.elapsed = 0;
+
+    effect.userData.seeds = Array.from(
+      { length: count },
+      () => ({
+        angle: Math.random() * Math.PI * 2,
+        phase: Math.random(),
+        spread: Math.random(),
+        speed: 0.5 + Math.random() * 0.8
+      })
+    );
+
+    scene.add(effect);
+
+    return effect;
+
+  }
+
+  function updateEnvironmentalEffects(delta) {
+
+    for (const [type, effect] of Object.entries(
+      environmentalEffects
+    )) {
+
+      if (!effect.visible) continue;
+
+      effect.userData.elapsed += delta;
+
+      const time = effect.userData.elapsed;
+      const position = effect.geometry.attributes.position;
+
+      effect.userData.seeds.forEach((s, i) => {
+
+        const progress =
+          (s.phase + time * 0.20 * s.speed) % 1;
+
+        let radius;
+        let height;
+        let angle = s.angle;
+
+        if (type === "hot") {
+
+          radius = 2.0 + progress * 2.7;
+          height = 5.0 - progress * 4.2;
+
+        } else if (type === "cold") {
+
+          radius = 2.0 + progress * 3.4;
+          height = 4.8 - progress * 3.8;
+          angle += progress * 0.15;
+
+        } else {
+
+          radius = 1.8 + progress * 3.8 + s.spread * 0.5;
+          height = 3.0 - progress * 2.3 + s.spread * 0.3;
+
+        }
+
+        position.setXYZ(
+          i,
+          Math.cos(angle) * radius,
+          height,
+          Math.sin(angle) * radius
+        );
+
+      });
+
+      position.needsUpdate = true;
+
+    }
+
+  }
+
+  function buildEnvironmentalControls() {
+
+    const container = addControlSection(
+      "Living Environmental Systems"
+    );
+
+    environmentalEffects.hot =
+      createEnvironmentalParticles("hot", 600);
+
+    environmentalEffects.cold =
+      createEnvironmentalParticles("cold", 600);
+
+    environmentalEffects.mist =
+      createEnvironmentalParticles("mist", 1100);
+
+    const modes = [
+
+      ["hot", "Hot Air",
+       "Illustrative warm airflow for winter comfort."],
+
+      ["cold", "Cold Air",
+       "Illustrative conditioned airflow for summer comfort."],
+
+      ["mist", "Water Mist",
+       "Illustrative independent water mist dispersal."]
+
+    ];
+
+    for (const [type, label, text] of modes) {
+
+      const button = createButton(
+        label,
+        () => {
+
+          if (type === "mist") {
+
+            mistEnabled = !mistEnabled;
+
+          } else {
+
+            activeAirMode =
+              activeAirMode === type ? null : type;
+
+          }
+
+          for (const key of ["hot", "cold", "mist"]) {
+
+            const enabled = key === "mist"
+              ? mistEnabled
+              : activeAirMode === key;
+
+            environmentalEffects[key].visible = enabled;
+
+            environmentalButtons[key].setAttribute(
+              "aria-pressed", String(enabled)
+            );
+
+          }
+
+          updateEnvironmentalEffects(0);
+
+          title.textContent = label;
+          description.textContent = text;
+
+          setStatus(
+            label + (
+              environmentalEffects[type].visible
+                ? " visualization active"
+                : " visualization disabled"
+            )
+          );
+
+        },
+        false
+      );
+
+      environmentalButtons[type] = button;
+      container.append(button);
+
+    }
+
+  }
+
   // CONTROL HELPERS
 
   function createButton(label, callback, pressed) {
