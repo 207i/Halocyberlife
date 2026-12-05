@@ -837,7 +837,7 @@ function updateNightEnvironment(mode) {
           });
 
           if (key === "landscape") {
-            ground.visible = visible;
+            ground.visible = false;
           }
 
           element.setAttribute(
