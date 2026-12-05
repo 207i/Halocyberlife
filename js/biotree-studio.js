@@ -277,6 +277,82 @@
 
   }
 
+    // SCENIC LANDSCAPE BACKGROUND
+
+  function buildScenicBackground() {
+
+    const scenery = new THREE.Group();
+
+    const foliage = [
+      new THREE.MeshStandardMaterial({ color: 0x47633c }),
+      new THREE.MeshStandardMaterial({ color: 0x65834c }),
+      new THREE.MeshStandardMaterial({ color: 0x38583e })
+    ];
+
+    const bark = new THREE.MeshStandardMaterial({
+      color: 0x66503a,
+      roughness: 1
+    });
+
+    const crownGeometry =
+      new THREE.IcosahedronGeometry(1, 2);
+
+    const trunkGeometry =
+      new THREE.CylinderGeometry(0.07, 0.12, 1.4, 8);
+
+    for (let i = 0; i < 32; i++) {
+
+      const angle = Math.PI * 2 * i / 32;
+      const radius = 7.1 + Math.sin(i * 2.7) * 0.4;
+
+      const plant = new THREE.Group();
+
+      const trunk = new THREE.Mesh(
+        trunkGeometry, bark
+      );
+
+      trunk.position.y = 0.7;
+      plant.add(trunk);
+
+      for (let j = 0; j < 3; j++) {
+
+        const crown = new THREE.Mesh(
+          crownGeometry,
+          foliage[(i + j) % 3]
+        );
+
+        crown.scale.set(0.65, 0.85, 0.65);
+
+        crown.position.set(
+          Math.cos(j * 2.1) * 0.3,
+          1.3 + j * 0.25,
+          Math.sin(j * 2.1) * 0.3
+        );
+
+        plant.add(crown);
+
+      }
+
+      plant.position.set(
+        Math.cos(angle) * radius,
+        -0.4,
+        Math.sin(angle) * radius
+      );
+
+      plant.scale.setScalar(
+        0.45 + 0.3 * Math.abs(Math.sin(i * 3.7))
+      );
+
+      scenery.add(plant);
+
+    }
+
+    scene.add(scenery);
+
+    ground.userData.scenery = scenery;
+
+  }
+
   // ARCHITECTURAL CLASSIFICATION
 
   function classify(name) {
