@@ -22,8 +22,8 @@
 
   if (!launch || !stage || !canvas || !systems) return;
 
-  const MODEL_URL = "/assets/biotree/biotree-public.glb";
-
+  const MODEL_URL ="/assets/biotree/biotree-public.glb?v=20261205-cutaway"; 
+   
   let THREE;
   let scene, camera, renderer, controls;
   let model, mixer, clock;
