@@ -277,38 +277,43 @@
 
   function classify(name) {
 
-    const n = name.toLowerCase();
-        if (/left[\s_.-]*wall|wall[\s_.-]*left/.test(n))
-      return "leftwall";
+  const n = name.toLowerCase();
+  const normalized = n.replace(/[^a-z0-9]/g, "");
 
-    if (/right[\s_.-]*wall|wall[\s_.-]*right/.test(n))
-      return "rightwall";
+  // EXACT UNDERGROUND STRUCTURE
 
-    if (/(rear|back)[\s_.-]*wall|wall[\s_.-]*(rear|back)/.test(n))
-      return "rearwall";
+  if (normalized.startsWith("bt104leftchamberwall"))
+    return "leftwall";
 
-    if (/underground.*floor|service.*floor/.test(n))
-      return "undergroundfloor";
+  if (normalized.startsWith("bt104rightchamberwall"))
+    return "rightwall";
 
-     
-    if (/terrain|landscape|grass/.test(n))
-      return "landscape";
+  if (normalized.startsWith("bt104rearservicechamberwall"))
+    return "rearwall";
 
-    if (/led|lighting|illumination/.test(n))
-      return "lighting";
+  if (normalized.startsWith("bt104undergroundservicefloor"))
+    return "undergroundfloor";
 
-    if (/locker|charging|hydration|seat|bench|bt143_/.test(n))
-      return "facilities";
+  // EXISTING ARCHITECTURAL SYSTEMS
 
-    if (/bt105_|solar|photovoltaic|leaf/.test(n))
-      return "canopy";
+  if (/terrain|landscape|grass/.test(n))
+    return "landscape";
 
-    if (/foundation|platform|plaza|paving|pathway/.test(n))
-      return "platform";
+  if (/led|lighting|illumination/.test(n))
+    return "lighting";
 
-    return "architecture";
+  if (/locker|charging|hydration|seat|bench|bt143_/.test(n))
+    return "facilities";
 
-  }
+  if (/bt105_|solar|photovoltaic|leaf/.test(n))
+    return "canopy";
+
+  if (/foundation|platform|plaza|paving|pathway/.test(n))
+    return "platform";
+
+  return "architecture";
+
+}
 
   function prepareModel() {
 
