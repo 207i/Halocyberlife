@@ -1371,6 +1371,11 @@ function updateNightEnvironment(mode) {
 
     if (mixer && playing) mixer.update(delta);
 
+    updateEnvironmentalEffects(delta);
+
+    controls.update();
+
+    renderer.render(scene, camera);
     controls.update();
 
     renderer.render(scene, camera);
