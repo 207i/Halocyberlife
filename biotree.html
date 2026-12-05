@@ -5836,6 +5836,7 @@
       ];
 
      
+  
 function loadFeatureImage(image) {
 
   if (image.dataset.requested === 'true') return;
@@ -5845,30 +5846,37 @@ function loadFeatureImage(image) {
   const fallback = image.closest('.bt-media')
     ?.querySelector('.bt-media-fallback');
 
-  const loader = new Image();
+  const url = resolveImagePath(image.dataset.asset);
 
-  loader.onload = () => {
+  image.loading = 'eager';
 
-    image.loading = 'eager';
-    image.src = loader.src;
+  image.onload = () => {
+
     image.hidden = false;
 
     if (fallback) fallback.hidden = true;
 
+    image.dataset.status = 'loaded';
+
+    console.info('[BioTree] Image loaded:', url);
+
   };
 
-  loader.onerror = () => {
+  image.onerror = () => {
 
     image.hidden = true;
 
     if (fallback) fallback.hidden = false;
 
+    image.dataset.status = 'failed';
+
+    console.error('[BioTree] Image failed:', url);
+
   };
 
-  loader.src = resolveImagePath(image.dataset.asset);
+  image.src = url;
 
 }
-
 
       if ('IntersectionObserver' in window) {
 
