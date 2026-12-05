@@ -420,7 +420,205 @@
 }
 
   // ENVIRONMENT LIGHTING
+  let nightEnvironment;
+let moonlight;
+let rootLight;
+let trunkLight;
 
+function createNightEnvironment() {
+
+  if (nightEnvironment) return;
+
+  nightEnvironment = new THREE.Group();
+
+  // STAR FIELD
+
+  const starPositions = [];
+  let seed = 2026;
+
+  function random() {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  }
+
+  for (let i = 0; i < 1800; i++) {
+
+    const theta = random() * Math.PI * 2;
+    const y = 0.04 + random() * 0.96;
+    const radius = 180;
+    const horizontal = Math.sqrt(1 - y * y);
+
+    starPositions.push(
+      radius * horizontal * Math.cos(theta),
+      radius * y,
+      radius * horizontal * Math.sin(theta)
+    );
+
+  }
+
+  const starGeometry = new THREE.BufferGeometry();
+
+  starGeometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(
+      starPositions, 3
+    )
+  );
+
+  const stars = new THREE.Points(
+    starGeometry,
+    new THREE.PointsMaterial({
+      color: 0xe5efff,
+      size: 0.32,
+      transparent: true,
+      opacity: 0.85,
+      sizeAttenuation: true,
+      depthWrite: false,
+      toneMapped: false
+    })
+  );
+
+  nightEnvironment.add(stars);
+
+  // MOON AND SOFT HALO
+
+  const moonCanvas = document.createElement("canvas");
+  moonCanvas.width = 512;
+  moonCanvas.height = 512;
+
+  const ctx = moonCanvas.getContext("2d");
+
+  const glow = ctx.createRadialGradient(
+    256, 256, 65,
+    256, 256, 256
+  );
+
+  glow.addColorStop(0, "rgba(215,230,255,0.65)");
+  glow.addColorStop(0.45, "rgba(180,205,255,0.13)");
+  glow.addColorStop(1, "rgba(150,185,255,0)");
+
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, 512, 512);
+
+  const disk = ctx.createRadialGradient(
+    235, 230, 8,
+    256, 256, 108
+  );
+
+  disk.addColorStop(0, "#ffffff");
+  disk.addColorStop(1, "#bacbdb");
+
+  ctx.beginPath();
+  ctx.arc(256, 256, 108, 0, Math.PI * 2);
+  ctx.fillStyle = disk;
+  ctx.fill();
+
+  ctx.save();
+  ctx.clip();
+
+  for (let i = 0; i < 65; i++) {
+
+    ctx.beginPath();
+
+    ctx.arc(
+      148 + random() * 216,
+      148 + random() * 216,
+      3 + random() * 17,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fillStyle = "rgba(95,115,135,0.09)";
+    ctx.fill();
+
+  }
+
+  ctx.restore();
+
+  const moonTexture = new THREE.CanvasTexture(
+    moonCanvas
+  );
+
+  moonTexture.colorSpace = THREE.SRGBColorSpace;
+
+  const moon = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: moonTexture,
+      transparent: true,
+      depthWrite: false,
+      toneMapped: false
+    })
+  );
+
+  moon.position.set(42, 27, -115);
+  moon.scale.set(23, 23, 1);
+
+  nightEnvironment.add(moon);
+
+  scene.add(nightEnvironment);
+
+  // COOL MOONLIGHT
+
+  moonlight = new THREE.DirectionalLight(
+    0xb7d4ff, 1.5
+  );
+
+  moonlight.position.set(8, 12, -5);
+
+  scene.add(moonlight);
+
+  // WARM ARCHITECTURAL LIGHTING
+
+  trunkLight = new THREE.PointLight(
+    0xffc078, 35, 16, 2
+  );
+
+  trunkLight.position.set(0, 1, 3);
+
+  scene.add(trunkLight);
+
+  // UNDERGROUND EXHIBITION LIGHTING
+
+  rootLight = new THREE.PointLight(
+    0xc5e5ff, 45, 12, 2
+  );
+
+  rootLight.position.set(0, -1.4, 4);
+
+  scene.add(rootLight);
+
+  nightEnvironment.visible = false;
+  moonlight.visible = false;
+  trunkLight.visible = false;
+  rootLight.visible = false;
+
+}
+
+function updateNightEnvironment(mode) {
+
+  createNightEnvironment();
+
+  const enabled = mode === "night";
+
+  nightEnvironment.visible = enabled;
+  moonlight.visible = enabled;
+  trunkLight.visible = enabled;
+  rootLight.visible = enabled;
+
+  if (enabled) {
+
+    scene.background.set("#071326");
+
+    ambient.intensity = 1.15;
+    sunlight.intensity = 0.35;
+    fillLight.intensity = 0.65;
+
+    renderer.toneMappingExposure = 1.1;
+
+  }
+
+}
+   
   function setLighting(mode) {
 
     const settings = {
