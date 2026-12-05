@@ -416,7 +416,8 @@
         : [object.material];
 
       if (category === "landscape") {
-
+        object.scale.x *= 0.65;
+        object.scale.z *= 0.65;
         const replacements = original.map(material => {
 
           const copy = material.clone();
