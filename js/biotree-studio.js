@@ -942,7 +942,7 @@ function updateNightEnvironment(mode) {
     );
 
     const play = createButton(
-      "Play Canopy Animation",
+  playing ? "Pause Canopy Animation" : "Play Canopy Animation",
       button => {
 
         playing = !playing;
