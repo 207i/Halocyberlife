@@ -765,8 +765,19 @@ function updateNightEnvironment(mode) {
        "The platform and surrounding pedestrian surfaces."],
 
       ["landscape", "Landscape",
-       "The environmental context around BioTree."]
+       "The environmental context around BioTree."],
 
+      ["leftwall", "Left Underground Wall",
+       "Toggle the left wall to reveal internal equipment."],
+
+      ["rightwall", "Right Underground Wall",
+       "Toggle the right wall to explore the service room."],
+
+      ["rearwall", "Rear Underground Wall",
+       "Reveal the underground equipment from behind."],
+
+      ["undergroundfloor", "Underground Floor",
+       "Toggle the service room floor for underside inspection."]
     ];
 
     const toggles = [];
