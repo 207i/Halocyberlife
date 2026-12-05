@@ -1365,7 +1365,7 @@ function updateNightEnvironment(mode) {
 
   // RENDER LOOP
 
-  function animate() {
+    function animate() {
 
     animationFrame = requestAnimationFrame(animate);
 
@@ -1377,9 +1377,6 @@ function updateNightEnvironment(mode) {
 
     updateEnvironmentalEffects(delta);
 
-    controls.update();
-
-    renderer.render(scene, camera);
     controls.update();
 
     renderer.render(scene, camera);
