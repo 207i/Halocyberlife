@@ -149,6 +149,7 @@
       buildSystemControls();
       buildTerrainControls();
       buildAnimationControls();
+      buildEnvironmentalControls();
       connectExistingControls();
 
       setLighting("day");
