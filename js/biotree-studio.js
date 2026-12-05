@@ -969,7 +969,7 @@ function updateNightEnvironment(mode) {
         );
 
       },
-      false
+      playing
     );
 
     play.disabled = actions.length === 0;
