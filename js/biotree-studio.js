@@ -254,8 +254,8 @@
 
     scene.add(ambient, sunlight, fillLight);
 
-    ground = new THREE.Mesh(
-      new THREE.PlaneGeometry(240, 240),
+        ground = new THREE.Mesh(
+      new THREE.CircleGeometry(8.5, 96),
       new THREE.MeshStandardMaterial({
         color: 0x738b60,
         roughness: 1
@@ -265,6 +265,8 @@
     ground.rotation.x = -Math.PI / 2;
     ground.position.y = -0.4;
     scene.add(ground);
+
+    buildScenicBackground();
 
     clock = new THREE.Clock();
 
