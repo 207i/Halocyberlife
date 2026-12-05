@@ -755,7 +755,11 @@ function updateNightEnvironment(mode) {
 
     const config = settings[mode] || settings.day;
 
-    scene.background.set(config.background);
+    if (scene.background && scene.background.isTexture) {
+     scene.background.dispose();
+    }
+
+    scene.background = new THREE.Color(config.background);
 
     ambient.color.set(config.sky);
     ambient.intensity = config.ambient;
