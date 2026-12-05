@@ -668,7 +668,8 @@ function updateNightEnvironment(mode) {
     fillLight.intensity = config.fill;
 
     renderer.toneMappingExposure = config.exposure;
-
+    updateNightEnvironment(mode);
+     
     document.querySelectorAll(
       "#studio [data-bt-light]"
     ).forEach(button => {
