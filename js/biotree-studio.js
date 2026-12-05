@@ -358,74 +358,66 @@
 
   // CAMERA FRAMING
 
-  function frameModel() {
+ function frameModel() {
 
-    model.updateMatrixWorld(true);
+  model.updateMatrixWorld(true);
 
-    const bounds = new THREE.Box3();
+  const bounds = new THREE.Box3();
 
-    model.traverse(object => {
+  model.traverse(object => {
 
-      if (
-        object.isMesh &&
-        classify(object.name) !== "landscape"
-      ) {
+    if (!object.isMesh) return;
 
-        bounds.expandByObject(object);
+    const name = object.name.toLowerCase();
 
-      }
+    if (/terrain|landscape|grass/.test(name)) return;
 
-    });
+    bounds.expandByObject(object);
 
-    if (bounds.isEmpty()) {
-      bounds.setFromObject(model);
-    }
+  });
 
-    const center = bounds.getCenter(
-      new THREE.Vector3()
-    );
-
-    const size = bounds.getSize(
-      new THREE.Vector3()
-    );
-
-    const verticalFov =
-      THREE.MathUtils.degToRad(camera.fov);
-
-    const horizontalFov = 2 * Math.atan(
-      Math.tan(verticalFov / 2) * camera.aspect
-    );
-
-    const limitingFov = Math.min(
-      verticalFov, horizontalFov
-    );
-
-    const radius = size.length() / 2;
-
-    const distance =
-      radius / Math.sin(limitingFov / 2) * 1.12;
-
-    const direction = new THREE.Vector3(
-      1, 0.42, 1
-    ).normalize();
-
-    camera.position.copy(center).addScaledVector(
-      direction, distance
-    );
-
-    camera.near = Math.max(0.01, distance / 1000);
-    camera.far = Math.max(500, distance * 12);
-
-    camera.updateProjectionMatrix();
-
-    controls.target.copy(center);
-    controls.maxDistance = distance * 5;
-    controls.update();
-    controls.saveState();
-
-    ground.position.y = bounds.min.y - 0.025;
-
+  if (bounds.isEmpty()) {
+    bounds.setFromObject(model);
   }
+
+  const center = bounds.getCenter(new THREE.Vector3());
+  const size = bounds.getSize(new THREE.Vector3());
+
+  const vfov = THREE.MathUtils.degToRad(camera.fov);
+
+  const hfov = 2 * Math.atan(
+    Math.tan(vfov / 2) * camera.aspect
+  );
+
+  const distance = Math.max(
+    size.x / (2 * Math.tan(hfov / 2)),
+    size.y / (2 * Math.tan(vfov / 2))
+  ) * 1.22 + size.z / 2;
+
+  // Front-facing architectural cutaway.
+  camera.position.set(
+    center.x,
+    center.y + size.y * 0.035,
+    center.z + distance
+  );
+
+  camera.near = 0.05;
+  camera.far = 500;
+  camera.updateProjectionMatrix();
+
+  controls.target.copy(center);
+  controls.minDistance = 1;
+  controls.maxDistance = distance * 4;
+  controls.maxPolarAngle = Math.PI * 0.98;
+
+  controls.update();
+  controls.saveState();
+
+  // Remove the artificial infinite ground plane.
+  // Retain the actual BioTree landscape.
+  ground.visible = false;
+
+}
 
   // ENVIRONMENT LIGHTING
 
