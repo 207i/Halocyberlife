@@ -767,6 +767,41 @@ function updateNightEnvironment(mode) {
 
     renderer.toneMappingExposure = config.exposure;
     updateNightEnvironment(mode);
+         const skyCanvas = document.createElement("canvas");
+    skyCanvas.width = 2;
+    skyCanvas.height = 512;
+
+    const ctx = skyCanvas.getContext("2d");
+
+    const gradient = ctx.createLinearGradient(
+      0, 0, 0, 512
+    );
+
+    const colors = {
+      day: ["#518dbb", "#b8d9ec", "#edf1df"],
+      blue: ["#172b50", "#687da2", "#d6a999"],
+      night: ["#020611", "#071326", "#182a40"]
+    };
+
+    const palette = colors[mode] || colors.day;
+
+    gradient.addColorStop(0, palette[0]);
+    gradient.addColorStop(0.55, palette[1]);
+    gradient.addColorStop(1, palette[2]);
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 2, 512);
+
+    if (scene.background.isTexture) {
+      scene.background.dispose();
+    }
+
+    scene.background = new THREE.CanvasTexture(
+      skyCanvas
+    );
+
+    scene.background.colorSpace =
+      THREE.SRGBColorSpace;
      
     document.querySelectorAll(
       "#studio [data-bt-light]"
