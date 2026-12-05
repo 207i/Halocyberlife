@@ -794,7 +794,7 @@ function updateNightEnvironment(mode) {
 
         });
 
-        ground.visible = true;
+        ground.visible = false;
 
         toggles.forEach(button => {
 
