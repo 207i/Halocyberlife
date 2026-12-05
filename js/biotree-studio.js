@@ -146,8 +146,6 @@
       playing = !reducedMotion;
 
       mixer.update(0);
-
-      frameModel();
       
       frameModel();
       buildSystemControls();
