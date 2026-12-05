@@ -139,9 +139,8 @@
 
         const action = mixer.clipAction(clip);
         action.play();
-        action.paused = true;
+        action.paused = reducedMotion;
         actions.push(action);
-
       }
 
       mixer.update(0);
