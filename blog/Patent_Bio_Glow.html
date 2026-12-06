@@ -1,32 +1,146 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BIOGLOW™ Patent · Public Disclosure | Halocyberlife</title>
-  <meta name="hodescription" content="BIOGLOW™ — Architectural Resonant Illumination System, public disclosure by Luis Amaya." />
-  <meta name="autr" content="Luis Amaya" />
+
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <!-- =====================================================
+       HALOCYBERLIFE™
+
+       BIOGLOW™ — PUBLIC PATENT DISCLOSURE
+
+       Original Concept & Development: Luis Amaya
+
+       Historical Provisional Patent Documentation
+       Public Research Presentation
+
+       Copyright HaloCyberLife.
+       All Rights Reserved.
+       ===================================================== -->
+
+  <!-- PRIMARY METADATA -->
+
+  <title>BIOGLOW™ Patent — Public Disclosure | HaloCyberLife</title>
+
+  <meta name="description"
+        content="BIOGLOW™ — Architectural Resonant Illumination System. Public presentation of historical provisional patent documentation and original research by Luis Amaya, HaloCyberLife.">
+
+  <meta name="author" content="Luis Amaya">
+
+  <meta name="theme-color" content="#020617">
+
   <meta name="robots" content="noindex, follow">
+
+  <link rel="canonical"
+        href="https://halocyberlife.com/blog/Patent_Bio_Glow.html">
+
+  <!-- FAVICONS -->
+
+  <link rel="icon"
+        href="/images/favicon.ico.webp"
+        type="image/webp">
+
+  <link rel="apple-touch-icon"
+        href="/images/favicons/apple-touch-icon.png">
+
+  <!-- OPEN GRAPH -->
+
+  <meta property="og:type" content="website">
+
+  <meta property="og:site_name"
+        content="HaloCyberLife">
+
+  <meta property="og:title"
+        content="BIOGLOW™ — Provisional Patent Disclosure">
+
+  <meta property="og:description"
+        content="Public presentation of BIOGLOW architectural illumination research and historical provisional patent documentation by Luis Amaya.">
+
+  <meta property="og:url"
+        content="https://halocyberlife.com/blog/Patent_Bio_Glow.html">
+
+  <meta property="og:image"
+        content="https://halocyberlife.com/images/logo_v4_2.webp">
+
+  <meta property="og:image:alt"
+        content="HaloCyberLife logo">
+
+  <!-- =====================================================
+       ORIGINAL BIOGLOW DESIGN SYSTEM
+       ===================================================== -->
+
   <style>
+
     :root {
       --bg: #020617;
       --text: #f9fafb;
       --muted: #9ca3af;
       --accent: #22d3ee;
+      --accent2: #8b5cf6;
       --border: rgba(148,163,184,0.28);
       --radius: 18px;
       --shadow: 0 24px 70px rgba(0,0,0,.45);
       --panel: rgba(0,0,0,0.38);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
-      background: radial-gradient(circle at top, #111827 0, #020617 55%, #02040a 100%);
+      font-family: system-ui, -apple-system,
+        Segoe UI, Roboto, Inter, Arial, sans-serif;
+
+      background: radial-gradient(
+        circle at top,
+        #111827 0,
+        #020617 55%,
+        #02040a 100%
+      );
+
       color: var(--text);
       line-height: 1.6;
     }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    .slide img:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    /* ACCESSIBILITY */
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 12px;
+      z-index: 2000;
+      padding: 12px 18px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    /* ORIGINAL HEADER */
 
     header {
       position: sticky;
@@ -48,9 +162,14 @@
       letter-spacing: .06em;
     }
 
-    header img { width: 40px; height: 40px; }
+    header img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
 
-    /* BIGGER patent area */
+    /* BIGGER PATENT AREA */
+
     main {
       max-width: 1700px;
       margin: 0 auto;
@@ -69,7 +188,8 @@
       margin-bottom: .9rem;
     }
 
-    /*  Small blended disclaimer */
+    /* SMALL BLENDED DISCLAIMER */
+
     .disclosure {
       max-width: 1320px;
       margin: 0 auto 1.1rem;
@@ -82,9 +202,18 @@
       line-height: 1.55;
       text-align: center;
     }
-    .disclosure strong { color: var(--text); font-weight: 650; }
+
+    .disclosure strong {
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    .disclosure p + p {
+      margin-top: .75rem;
+    }
 
     /* ===== SLIDER ===== */
+
     .slider {
       position: relative;
       overflow: hidden;
@@ -100,7 +229,8 @@
       will-change: transform;
     }
 
-    /*  less padding so the image can be larger */
+    /* LESS PADDING FOR LARGER PATENT IMAGES */
+
     .slide {
       min-width: 100%;
       padding: .45rem;
@@ -109,7 +239,8 @@
       align-items: center;
     }
 
-    /*  Bigger patent pages */
+    /* BIGGER PATENT PAGES */
+
     .slide img {
       max-width: 99.5%;
       max-height: 92vh;
@@ -117,12 +248,13 @@
       height: auto;
       border-radius: 12px;
       border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
       margin: auto;
       cursor: zoom-in;
     }
 
-    /*  Slider arrows (ALWAYS visible, including mobile) */
+    /* SLIDER ARROWS — ALWAYS VISIBLE */
+
     .nav-btn {
       position: absolute;
       top: 50%;
@@ -139,15 +271,44 @@
       user-select: none;
       z-index: 5;
     }
-    .nav-btn:hover { border-color: var(--accent); }
-    .prev { left: .75rem; }
-    .next { right: .75rem; }
 
-    /*  Mobile tweaks: arrows smaller, still visible */
+    .nav-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .prev {
+      left: .75rem;
+    }
+
+    .next {
+      right: .75rem;
+    }
+
+    /* PAGE INDICATOR */
+
+    .slider-status {
+      margin: 16px auto 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: .82rem;
+      letter-spacing: .05em;
+    }
+
+    /* MOBILE TWEAKS */
+
     @media (max-width: 600px) {
-      main { padding: 1rem .35rem 2.2rem; }
-      .slide { padding: .35rem; }
-      .slide img { max-height: 90vh; }
+
+      main {
+        padding: 1rem .35rem 2.2rem;
+      }
+
+      .slide {
+        padding: .35rem;
+      }
+
+      .slide img {
+        max-height: 90vh;
+      }
 
       .nav-btn {
         padding: .45rem .7rem;
@@ -155,8 +316,15 @@
         letter-spacing: .06em;
         opacity: .92;
       }
-      .prev { left: .4rem; }
-      .next { right: .4rem; }
+
+      .prev {
+        left: .4rem;
+      }
+
+      .next {
+        right: .4rem;
+      }
+
     }
 
     footer {
@@ -168,7 +336,8 @@
       border-top: 1px solid rgba(255,255,255,0.08);
     }
 
-    /* ===== LIGHTBOX (ONLY X, no left/right) ===== */
+    /* ===== LIGHTBOX (ONLY X, NO LEFT/RIGHT) ===== */
+
     .lightbox {
       position: fixed;
       inset: 0;
@@ -180,7 +349,10 @@
       z-index: 999;
       padding: 1rem;
     }
-    .lightbox.is-open { display: flex; }
+
+    .lightbox.is-open {
+      display: flex;
+    }
 
     .lightbox__img {
       max-width: min(1900px, 98vw);
@@ -211,112 +383,120 @@
       user-select: none;
       z-index: 1000;
     }
-    .lightbox__close:hover { border-color: var(--accent); }
 
-     /* =========================
-         INLINE FOOTER SYSTEM
-         ========================= */
-      
-      .site-footer {
-        background: #020617;
-        border-top: 1px solid rgba(139, 92, 246, 0.25);
-        padding: 3rem 0 2.5rem;
-        margin-top: 5rem;
-        color: rgba(209,213,219,0.9);
-      }
-      
+    .lightbox__close:hover {
+      border-color: var(--accent);
+    }
+
+    /* =====================================================
+       ORIGINAL INLINE FOOTER SYSTEM
+       ===================================================== */
+
+    .site-footer {
+      background: #020617;
+      border-top: 1px solid rgba(139,92,246,0.25);
+      padding: 3rem 0 2.5rem;
+      margin-top: 5rem;
+      color: rgba(209,213,219,0.9);
+    }
+
+    .footer-inner {
+      display: grid;
+      gap: 2.5rem;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+
       .footer-inner {
-        display: grid;
-        gap: 2.5rem;
-        max-width: 980px;
-        margin: 0 auto;
-        padding: 0 1.25rem;
+        grid-template-columns: 2fr 1fr 1.2fr;
+        align-items: start;
       }
-      
-      @media (min-width: 768px) {
-        .footer-inner {
-          grid-template-columns: 2fr 1fr 1.2fr;
-          align-items: start;
-        }
-      }
-      
-      .footer-column {
-        display: flex;
-        flex-direction: column;
-        gap: 0.6rem;
-      }
-      
-      .footer-brand {
-        display: flex;
-        align-items: center;
-        gap: 0.7rem;
-        margin-bottom: 0.5rem;
-      }
-      
-      .footer-logo {
-        width: 34px;
-        height: auto;
-        filter: drop-shadow(0 0 6px rgba(139,92,246,0.5));
-      }
-      
-      .footer-brand-text {
-        font-weight: 600;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        font-size: 0.8rem;
-        color: #fff;
-      }
-      
-      .footer-text {
-        font-size: 0.9rem;
-        line-height: 1.5;
-        color: rgba(209,213,219,0.85);
-      }
-      
-      .footer-meta {
-        font-size: 0.78rem;
-        color: rgba(148,163,184,0.7);
-        margin-top: 0.5rem;
-      }
-      
-      .footer-heading {
-        font-size: 0.95rem;
-        margin-bottom: 0.4rem;
-        color: #fff;
-      }
-      
-      .footer-links {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        font-size: 0.88rem;
-      }
-      
-      .footer-links li + li {
-        margin-top: 0.35rem;
-      }
-      
-      .footer-links a {
-        color: rgba(209,213,219,0.85);
-        text-decoration: none;
-      }
-      
-      .footer-links a:hover {
-        color: var(--accent2);
-        text-decoration: underline;
-      }
-      
-      .footer-social a {
-        font-size: 0.88rem;
-        color: var(--accent);
-        text-decoration: none;
-      }
-      
-      .footer-social a:hover {
-        text-decoration: underline;
-      } 
 
-      /* ===== BACK TO TOP BUTTON ===== */
+    }
+
+    .footer-column {
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      margin-bottom: .5rem;
+    }
+
+    .footer-logo {
+      width: 34px;
+      height: auto;
+      filter: drop-shadow(
+        0 0 6px rgba(139,92,246,0.5)
+      );
+    }
+
+    .footer-brand-text {
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: .8rem;
+      color: #fff;
+    }
+
+    .footer-text {
+      font-size: .9rem;
+      line-height: 1.5;
+      color: rgba(209,213,219,0.85);
+    }
+
+    .footer-meta {
+      font-size: .78rem;
+      color: rgba(148,163,184,0.7);
+      margin-top: .5rem;
+    }
+
+    .footer-heading {
+      font-size: .95rem;
+      margin-bottom: .4rem;
+      color: #fff;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: .88rem;
+    }
+
+    .footer-links li + li {
+      margin-top: .35rem;
+    }
+
+    .footer-links a {
+      color: rgba(209,213,219,0.85);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent2);
+      text-decoration: underline;
+    }
+
+    .footer-social a {
+      font-size: .88rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .footer-social a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== BACK TO TOP BUTTON ===== */
+
     .back-to-top {
       position: fixed;
       bottom: 30px;
@@ -324,7 +504,7 @@
       width: 46px;
       height: 46px;
       border-radius: 50%;
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(15,23,42,0.8);
       color: var(--accent);
       border: 1px solid var(--border);
       font-size: 20px;
@@ -334,8 +514,8 @@
       justify-content: center;
       z-index: 90;
       backdrop-filter: blur(8px);
-      transition: all 0.3s ease;
-      opacity: 0; /* Hidden by default */
+      transition: all .3s ease;
+      opacity: 0;
       visibility: hidden;
       box-shadow: 0 4px 20px rgba(0,0,0,0.4);
     }
@@ -348,238 +528,1070 @@
     .back-to-top:hover {
       border-color: var(--accent);
       transform: translateY(-4px);
-      box-shadow: 0 0 15px rgba(34, 211, 238, 0.4);
+      box-shadow: 0 0 15px rgba(34,211,238,0.4);
     }
 
-    /* Header Back Button Styling */
+    /* HEADER BACK BUTTON STYLING */
+
     .back-wrap {
       display: flex;
       justify-content: center;
-      margin-top: 0.5rem; /* Aligns it better within the sticky header */
+      margin-top: .5rem;
     }
 
     .back-btn {
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15,23,42,0.6);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 0.5rem 1.4rem;
-      font-size: 0.75rem;
+      padding: .5rem 1.4rem;
+      font-size: .75rem;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: .1em;
       text-transform: uppercase;
       cursor: pointer;
       backdrop-filter: blur(8px);
-      transition: all 0.3s ease;
+      transition: all .3s ease;
       display: flex;
       align-items: center;
       gap: 8px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.3);
     }
 
-    /* The "Nice" Glow Effect on Hover */
+    /* ORIGINAL GLOW EFFECT */
+
     .back-btn:hover {
       border-color: var(--accent);
-      background: rgba(34, 211, 238, 0.1);
+      background: rgba(34,211,238,0.1);
       color: var(--accent);
       transform: translateY(-1px);
-      box-shadow: 0 0 20px rgba(34, 211, 238, 0.25);
+      box-shadow: 0 0 20px rgba(34,211,238,0.25);
     }
 
     .back-btn:active {
       transform: translateY(1px);
     }
+
+    /* REDUCED MOTION ACCESSIBILITY */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+
+    }
+
   </style>
+
 </head>
 
 <body>
-<header>
-  <div class="brand">
-    <img src="../images/negative_white_halocyberlife_logo.png" alt="Halocyberlife logo">
-    <span>Halocyberlife</span>
-  </div>
-   <div class="back-wrap">
-  <button class="back-btn" type="button" onclick="history.back()">
-    ← Back
+
+  <a class="skip-link" href="#main-content">
+    Skip to content
+  </a>
+
+  <!-- =====================================================
+       ORIGINAL HALOCYBERLIFE HEADER
+       ===================================================== -->
+
+  <header>
+
+    <div class="brand">
+
+      <img
+        src="../images/negative_white_halocyberlife_logo.png"
+        alt="HaloCyberLife logo"
+        width="40"
+        height="40">
+
+      <span>Halocyberlife</span>
+
+    </div>
+
+    <div class="back-wrap">
+
+      <button class="back-btn"
+              type="button"
+              onclick="goBack()">
+
+        ← Back
+
       </button>
-    </div>
-</header>
-  
-<main>
-  <div class="meta">Public Disclosure · Patent Pages</div>
-  <h1>BIOGLOW™ — Provisional Patent Disclosure</h1>
-
-  <div class="disclosure" role="note">
-    <strong>Disclosure:</strong> This page is a <strong>public-view</strong> presentation of BIOGLOW™ materials.
-    The original provisional filing is formatted differently for USPTO submission. This version is presented for readability,
-    organization, and public project documentation.
-  </div>
-
-  <section style="max-width:1100px; margin:2rem auto; color:var(--muted); font-size:1.05rem; line-height:1.8;">
-    <p>
-      <strong>BIOGLOW™</strong> is an architectural resonance-based illumination system using integrated
-      photonic-acoustic activation layers. The system is directed toward surface-based luminescence through
-      a multilayer structure including a dielectric resonant substrate, conductive resonance mesh,
-      photonic activation layer, and acoustic or ultrasonic stimulation elements.
-    </p>
-  </section>
-
-  <div class="slider" aria-label="BIOGLOW Patent Slider">
-    <div class="slider-track" id="sliderTrack">
-
-      <div class="slide"><img src="../blog/Images/BioGlow_images/Patent_Images/0.png" alt="BIOGLOW patent page 0"></div>
-      <div class="slide"><img src="../blog/Images/BioGlow_images/Patent_Images/2.png" alt="BIOGLOW patent page 2"></div>
-      <div class="slide"><img src="../blog/Images/BioGlow_images/Patent_Images/1.png" alt="BIOGLOW patent page 1"></div>
-      <div class="slide"><img src="../blog/Images/BioGlow_images/Patent_Images/3.png" alt="BIOGLOW patent page 3"></div>
-      <div class="slide"><img src="../blog/Images/BioGlow_images/Patent_Images/4.png" alt="BIOGLOW patent page 4"></div>
-      <div class="slide"><img src="../blog/Images/BioGlow_images/Patent_Images/5.png" alt="BIOGLOW patent page 5"></div>
-      <div class="slide"><img src="../blog/Images/BioGlow_images/Patent_Images/6.png" alt="BIOGLOW patent page 6"></div>
-      <div class="slide"><img src="../blog/Images/BioGlow_images/Patent_Images/7.png" alt="BIOGLOW patent page 7"></div>
-      <div class="slide"><img src="../blog/Images/BioGlow_images/Patent_Images/8.png" alt="BIOGLOW patent page 8"></div>
-      <div class="slide"><img src="../blog/Images/BioGlow_images/Patent_Images/9.png" alt="BIOGLOW patent page 9"></div>
-      <div class="slide"><img src="../blog/Images/BioGlow_images/Patent_Images/10.png" alt="BIOGLOW patent page 10"></div>
-      <div class="slide"><img src="../blog/Images/BioGlow_images/Patent_Images/11.png" alt="BIOGLOW patent page 11"></div>
-      <div class="slide"><img src="../blog/Images/BioGlow_images/Patent_Images/12.png" alt="BIOGLOW patent page 12"></div>
-      <div class="slide"><img src="../blog/Images/BioGlow_images/Patent_Images/13.png" alt="BIOGLOW patent page 13"></div>
-      <div class="slide"><img src="../blog/Images/BioGlow_images/Patent_Images/14.png" alt="BIOGLOW patent page 14"></div>
-      <div class="slide"><img src="../blog/Images/BioGlow_images/Patent_Images/15.png" alt="BIOGLOW patent page 15"></div>
-      <div class="slide"><img src="../blog/Images/BioGlow_images/Patent_Images/16.png" alt="BIOGLOW patent page 16"></div>
 
     </div>
 
-    <button class="nav-btn prev" type="button" onclick="moveSlide(-1)">Prev</button>
-    <button class="nav-btn next" type="button" onclick="moveSlide(1)">Next</button>
-  </div>
-  
-</main>
-   <!-- FOOTER -->
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <div class="footer-column">
-          <div class="footer-brand">
-            <img src="../images/negative_white_halocyberlife_logo.png" alt="Halocyberlife logo small" class="footer-logo" />
-            <span class="footer-brand-text">Halocyberlife</span>
-          </div>
-          <p class="footer-text">Esoteric insights, experimental tech concepts, and future-conscious craftsmanship.</p>
-          <p class="footer-meta">v2.0.0 · © <span id="year"></span> Halocyberlife.com</p>
+  </header>
+
+  <!-- =====================================================
+       ORIGINAL PUBLIC PATENT DISCLOSURE
+       ===================================================== -->
+
+  <main id="main-content">
+
+    <div class="meta">
+
+      Public Disclosure · Patent Pages
+
+    </div>
+
+    <h1>
+
+      BIOGLOW™ — Provisional Patent Disclosure
+
+    </h1>
+
+    <div class="disclosure" role="note">
+
+      <p>
+
+        <strong>Disclosure:</strong>
+
+        This page is a <strong>public-view</strong>
+        presentation of BIOGLOW™ materials.
+
+        The original provisional filing is formatted
+        differently for USPTO submission.
+
+        This version is presented for readability,
+        organization, and public project documentation.
+
+      </p>
+
+      <p>
+
+        <strong>Patent Status:</strong>
+
+        Historical provisional filing documentation
+        does not establish current patent protection,
+        an active application, or an issued patent.
+
+      </p>
+
+    </div>
+
+    <!-- ORIGINAL BIOGLOW DESCRIPTION -->
+
+    <section
+      aria-label="BIOGLOW architectural research"
+      style="
+        max-width:1100px;
+        margin:2rem auto;
+        color:var(--muted);
+        font-size:1.05rem;
+        line-height:1.8;
+      ">
+
+      <p>
+
+        <strong>BIOGLOW™</strong> is an architectural
+        resonance-based illumination system using
+        integrated photonic-acoustic activation layers.
+
+        The system is directed toward surface-based
+        luminescence through a multilayer structure
+        including a dielectric resonant substrate,
+        conductive resonance mesh,
+        photonic activation layer,
+        and acoustic or ultrasonic stimulation elements.
+
+      </p>
+
+    </section>
+
+    <!-- =====================================================
+         ORIGINAL PATENT IMAGE SLIDER
+
+         All 17 original images retained.
+         Original image sequence retained:
+         0, 2, 1, 3–16.
+
+         Image filenames and directories are unchanged.
+         ===================================================== -->
+
+    <div class="slider"
+         aria-label="BIOGLOW Patent Slider">
+
+      <div class="slider-track" id="sliderTrack">
+
+        <!-- PATENT IMAGE 0 -->
+
+        <div class="slide">
+
+          <img
+            src="../blog/Images/BioGlow_images/Patent_Images/0.png"
+            alt="BIOGLOW patent page 0"
+            fetchpriority="high"
+            decoding="async"
+            tabindex="0"
+            role="button"
+            aria-label="Enlarge BIOGLOW patent page 0">
+
         </div>
-  
-        <div class="footer-column">
-          <h3 class="footer-heading">Navigate</h3>
-          <ul class="footer-links">
-            <li><a href="../index.html#insights">Latest Insights</a></li>
-            <li><a href="../blog.html">All Articles</a></li>
-            <li><a href="../about.html">About</a></li>
-            <li><a href="../contact_us.html">Contact</a></li>
-            <li><a href="../policypage.html">Privacy &amp; Terms</a></li>
-          </ul>
+
+        <!-- PATENT IMAGE 2 -->
+
+        <div class="slide">
+
+          <img
+            src="../blog/Images/BioGlow_images/Patent_Images/2.png"
+            alt="BIOGLOW patent page 2"
+            loading="lazy"
+            decoding="async"
+            tabindex="-1"
+            role="button"
+            aria-label="Enlarge BIOGLOW patent page 2">
+
         </div>
-  
-        <div class="footer-column">
-          <h3 class="footer-heading">Contact &amp; Social</h3>
-          <ul class="footer-links">
-            <li><span>Email:</span> <a href="mailto:luisamaya@halocyberlife.com">luisamaya@halocyberlife.com</a></li>
-          </ul>
-          <div class="footer-social">
-            <a href="https://www.linkedin.com/in/halocyberlife/" aria-label="linkedin">LinkedIn: halocyberlife/</a>
-          </div>
+
+        <!-- PATENT IMAGE 1 -->
+
+        <div class="slide">
+
+          <img
+            src="../blog/Images/BioGlow_images/Patent_Images/1.png"
+            alt="BIOGLOW patent page 1"
+            loading="lazy"
+            decoding="async"
+            tabindex="-1"
+            role="button"
+            aria-label="Enlarge BIOGLOW patent page 1">
+
         </div>
+
+        <!-- PATENT IMAGE 3 -->
+
+        <div class="slide">
+
+          <img
+            src="../blog/Images/BioGlow_images/Patent_Images/3.png"
+            alt="BIOGLOW patent page 3"
+            loading="lazy"
+            decoding="async"
+            tabindex="-1"
+            role="button"
+            aria-label="Enlarge BIOGLOW patent page 3">
+
+        </div>
+
+        <!-- PATENT IMAGE 4 -->
+
+        <div class="slide">
+
+          <img
+            src="../blog/Images/BioGlow_images/Patent_Images/4.png"
+            alt="BIOGLOW patent page 4"
+            loading="lazy"
+            decoding="async"
+            tabindex="-1"
+            role="button"
+            aria-label="Enlarge BIOGLOW patent page 4">
+
+        </div>
+
+        <!-- PATENT IMAGE 5 -->
+
+        <div class="slide">
+
+          <img
+            src="../blog/Images/BioGlow_images/Patent_Images/5.png"
+            alt="BIOGLOW patent page 5"
+            loading="lazy"
+            decoding="async"
+            tabindex="-1"
+            role="button"
+            aria-label="Enlarge BIOGLOW patent page 5">
+
+        </div>
+
+        <!-- PATENT IMAGE 6 -->
+
+        <div class="slide">
+
+          <img
+            src="../blog/Images/BioGlow_images/Patent_Images/6.png"
+            alt="BIOGLOW patent page 6"
+            loading="lazy"
+            decoding="async"
+            tabindex="-1"
+            role="button"
+            aria-label="Enlarge BIOGLOW patent page 6">
+
+        </div>
+
+        <!-- PATENT IMAGE 7 -->
+
+        <div class="slide">
+
+          <img
+            src="../blog/Images/BioGlow_images/Patent_Images/7.png"
+            alt="BIOGLOW patent page 7"
+            loading="lazy"
+            decoding="async"
+            tabindex="-1"
+            role="button"
+            aria-label="Enlarge BIOGLOW patent page 7">
+
+        </div>
+
+        <!-- PATENT IMAGE 8 -->
+
+        <div class="slide">
+
+          <img
+            src="../blog/Images/BioGlow_images/Patent_Images/8.png"
+            alt="BIOGLOW patent page 8"
+            loading="lazy"
+            decoding="async"
+            tabindex="-1"
+            role="button"
+            aria-label="Enlarge BIOGLOW patent page 8">
+
+        </div>
+
+        <!-- PATENT IMAGE 9 -->
+
+        <div class="slide">
+
+          <img
+            src="../blog/Images/BioGlow_images/Patent_Images/9.png"
+            alt="BIOGLOW patent page 9"
+            loading="lazy"
+            decoding="async"
+            tabindex="-1"
+            role="button"
+            aria-label="Enlarge BIOGLOW patent page 9">
+
+        </div>
+
+        <!-- PATENT IMAGE 10 -->
+
+        <div class="slide">
+
+          <img
+            src="../blog/Images/BioGlow_images/Patent_Images/10.png"
+            alt="BIOGLOW patent page 10"
+            loading="lazy"
+            decoding="async"
+            tabindex="-1"
+            role="button"
+            aria-label="Enlarge BIOGLOW patent page 10">
+
+        </div>
+
+        <!-- PATENT IMAGE 11 -->
+
+        <div class="slide">
+
+          <img
+            src="../blog/Images/BioGlow_images/Patent_Images/11.png"
+            alt="BIOGLOW patent page 11"
+            loading="lazy"
+            decoding="async"
+            tabindex="-1"
+            role="button"
+            aria-label="Enlarge BIOGLOW patent page 11">
+
+        </div>
+
+        <!-- PATENT IMAGE 12 -->
+
+        <div class="slide">
+
+          <img
+            src="../blog/Images/BioGlow_images/Patent_Images/12.png"
+            alt="BIOGLOW patent page 12"
+            loading="lazy"
+            decoding="async"
+            tabindex="-1"
+            role="button"
+            aria-label="Enlarge BIOGLOW patent page 12">
+
+        </div>
+
+        <!-- PATENT IMAGE 13 -->
+
+        <div class="slide">
+
+          <img
+            src="../blog/Images/BioGlow_images/Patent_Images/13.png"
+            alt="BIOGLOW patent page 13"
+            loading="lazy"
+            decoding="async"
+            tabindex="-1"
+            role="button"
+            aria-label="Enlarge BIOGLOW patent page 13">
+
+        </div>
+
+        <!-- PATENT IMAGE 14 -->
+
+        <div class="slide">
+
+          <img
+            src="../blog/Images/BioGlow_images/Patent_Images/14.png"
+            alt="BIOGLOW patent page 14"
+            loading="lazy"
+            decoding="async"
+            tabindex="-1"
+            role="button"
+            aria-label="Enlarge BIOGLOW patent page 14">
+
+        </div>
+
+        <!-- PATENT IMAGE 15 -->
+
+        <div class="slide">
+
+          <img
+            src="../blog/Images/BioGlow_images/Patent_Images/15.png"
+            alt="BIOGLOW patent page 15"
+            loading="lazy"
+            decoding="async"
+            tabindex="-1"
+            role="button"
+            aria-label="Enlarge BIOGLOW patent page 15">
+
+        </div>
+
+        <!-- PATENT IMAGE 16 -->
+
+        <div class="slide">
+
+          <img
+            src="../blog/Images/BioGlow_images/Patent_Images/16.png"
+            alt="BIOGLOW patent page 16"
+            loading="lazy"
+            decoding="async"
+            tabindex="-1"
+            role="button"
+            aria-label="Enlarge BIOGLOW patent page 16">
+
+        </div>
+
       </div>
-  
-      <button class="back-to-top" aria-label="Back to top">↑</button>
-    </footer>
 
-<!-- ✅ Lightbox (ONLY X) -->
-<div class="lightbox" id="lightbox" aria-hidden="true">
-  <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Close (Esc)">×</button>
-  <img class="lightbox__img" id="lightboxImg" alt="">
-</div>
+      <!-- ORIGINAL SLIDER CONTROLS -->
 
-<script>
-  let index = 0;
-  const track = document.getElementById("sliderTrack");
-  const total = track.children.length;
+      <button class="nav-btn prev"
+              type="button"
+              aria-label="Previous patent image"
+              aria-controls="sliderTrack"
+              onclick="moveSlide(-1)">
 
-  function moveSlide(direction) {
-    index += direction;
-    if (index < 0) index = total - 1;
-    if (index >= total) index = 0;
-    track.style.transform = `translateX(-${index * 100}%)`;
-  }
+        Prev
 
-  // ✅ Lightbox logic (click page to open; X/outside/image/Esc to close)
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImg = document.getElementById("lightboxImg");
-  const lightboxClose = document.getElementById("lightboxClose");
+      </button>
 
-  function openLightbox(src, alt) {
-    lightboxImg.src = src;
-    lightboxImg.alt = alt || "Patent page";
-    lightbox.classList.add("is-open");
-    lightbox.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-  }
+      <button class="nav-btn next"
+              type="button"
+              aria-label="Next patent image"
+              aria-controls="sliderTrack"
+              onclick="moveSlide(1)">
 
-  function closeLightbox() {
-    lightbox.classList.remove("is-open");
-    lightbox.setAttribute("aria-hidden", "true");
-    lightboxImg.src = "";
-    document.body.style.overflow = "";
-  }
+        Next
 
-  document.querySelectorAll(".slide img").forEach(img => {
-    img.addEventListener("click", () => openLightbox(img.src, img.alt));
-  });
+      </button>
 
-  lightboxClose.addEventListener("click", closeLightbox);
+    </div>
 
-  lightbox.addEventListener("click", (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
+    <!-- PATENT SLIDER PAGE INDICATOR -->
 
-  lightboxImg.addEventListener("click", closeLightbox);
+    <p class="slider-status"
+       id="sliderStatus"
+       aria-live="polite">
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && lightbox.classList.contains("is-open")) closeLightbox();
-  });
+      Document image 1 of 17
 
-  // Back to Top Logic
-  const backToTopBtn = document.querySelector('.back-to-top');
+    </p>
 
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 400) {
-      backToTopBtn.classList.add('show');
-    } else {
-      backToTopBtn.classList.remove('show');
+    <noscript>
+
+      <p style="
+        text-align:center;
+        margin-top:20px;
+        color:var(--muted);
+      ">
+
+        JavaScript is required to navigate and enlarge
+        the patent document images.
+
+      </p>
+
+    </noscript>
+
+  </main>
+
+  <!-- =====================================================
+       ORIGINAL HALOCYBERLIFE FOOTER
+       ===================================================== -->
+
+  <footer class="site-footer">
+
+    <div class="container footer-inner">
+
+      <div class="footer-column">
+
+        <div class="footer-brand">
+
+          <img
+            src="../images/negative_white_halocyberlife_logo.png"
+            alt="Halocyberlife logo small"
+            class="footer-logo"
+            loading="lazy">
+
+          <span class="footer-brand-text">
+
+            Halocyberlife
+
+          </span>
+
+        </div>
+
+        <p class="footer-text">
+
+          Esoteric insights, experimental tech concepts,
+          and future-conscious craftsmanship.
+
+        </p>
+
+        <p class="footer-meta">
+
+          v2.0.0 · © <span id="year">2026</span>
+          Halocyberlife.com
+
+        </p>
+
+      </div>
+
+      <div class="footer-column">
+
+        <h3 class="footer-heading">
+
+          Navigate
+
+        </h3>
+
+        <ul class="footer-links">
+
+          <li>
+            <a href="/#insights">
+              Latest Insights
+            </a>
+          </li>
+
+          <li>
+            <a href="/blog.html">
+              All Articles
+            </a>
+          </li>
+
+          <li>
+            <a href="/projects.html">
+              Projects
+            </a>
+          </li>
+
+          <li>
+            <a href="/about.html">
+              About
+            </a>
+          </li>
+
+          <li>
+            <a href="/contact_us.html">
+              Contact
+            </a>
+          </li>
+
+          <li>
+            <a href="/rpas-studio.html">
+              RPAS Studio
+            </a>
+          </li>
+
+          <li>
+            <a href="/privacy-terms.html">
+              Privacy &amp; Terms
+            </a>
+          </li>
+
+          <li>
+            <a href="/sitemap.html">
+              Site Map
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <div class="footer-column">
+
+        <h3 class="footer-heading">
+
+          Contact &amp; Social
+
+        </h3>
+
+        <ul class="footer-links">
+
+          <li>
+
+            <span>Email:</span>
+
+            <a href="mailto:luisamaya@halocyberlife.com">
+
+              luisamaya@halocyberlife.com
+
+            </a>
+
+          </li>
+
+        </ul>
+
+        <div class="footer-social">
+
+          <a
+            href="https://www.linkedin.com/in/halocyberlife/"
+            aria-label="HaloCyberLife on LinkedIn"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            LinkedIn: halocyberlife/
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ORIGINAL BACK TO TOP BUTTON -->
+
+    <button class="back-to-top"
+            type="button"
+            aria-label="Back to top">
+
+      ↑
+
+    </button>
+
+  </footer>
+
+  <!-- =====================================================
+       ORIGINAL LIGHTBOX — ONLY X
+       ===================================================== -->
+
+  <div class="lightbox"
+       id="lightbox"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Enlarged BIOGLOW patent document"
+       aria-hidden="true">
+
+    <button class="lightbox__close"
+            id="lightboxClose"
+            type="button"
+            aria-label="Close enlarged patent image">
+
+      ×
+
+    </button>
+
+    <img class="lightbox__img"
+         id="lightboxImg"
+         alt="">
+
+  </div>
+
+  <!-- =====================================================
+       BIOGLOW INTERACTIVE FUNCTIONALITY
+
+       Original slider logic
+       Original lightbox behavior
+       Original back-to-top functionality
+       Dynamic copyright year
+
+       Accessibility and navigation improvements
+       ===================================================== -->
+
+  <script>
+
+    /* HEADER BACK BUTTON */
+
+    function goBack() {
+
+      let internalReferrer = false;
+
+      if (document.referrer) {
+
+        try {
+
+          internalReferrer =
+            new URL(document.referrer).origin ===
+            window.location.origin;
+
+        } catch (error) {
+
+          internalReferrer = false;
+
+        }
+
+      }
+
+      if (internalReferrer && window.history.length > 1) {
+
+        window.history.back();
+
+      } else {
+
+        window.location.href = "/blog.html";
+
+      }
+
     }
-  });
 
-  backToTopBtn.addEventListener('click', () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
+    /* =====================================================
+       ORIGINAL PATENT SLIDER
+       ===================================================== */
+
+    let index = 0;
+
+    const track =
+      document.getElementById("sliderTrack");
+
+    const slides =
+      Array.from(track.children);
+
+    const total = slides.length;
+
+    const sliderStatus =
+      document.getElementById("sliderStatus");
+
+    function updateSlider() {
+
+      if (!total) return;
+
+      track.style.transform =
+        `translateX(-${index * 100}%)`;
+
+      slides.forEach((slide, slideIndex) => {
+
+        const active = slideIndex === index;
+
+        slide.setAttribute(
+          "aria-hidden",
+          active ? "false" : "true"
+        );
+
+        const image = slide.querySelector("img");
+
+        if (image) {
+
+          image.tabIndex = active ? 0 : -1;
+
+          if (active) {
+
+            image.loading = "eager";
+
+          }
+
+        }
+
+      });
+
+      if (sliderStatus) {
+
+        sliderStatus.textContent =
+          `Document image ${index + 1} of ${total}`;
+
+      }
+
+    }
+
+    function moveSlide(direction) {
+
+      if (!total) return;
+
+      index += direction;
+
+      if (index < 0) {
+
+        index = total - 1;
+
+      }
+
+      if (index >= total) {
+
+        index = 0;
+
+      }
+
+      updateSlider();
+
+    }
+
+    updateSlider();
+
+    /* =====================================================
+       ORIGINAL LIGHTBOX LOGIC
+
+       Click image to open.
+       X, outside click, image click or Escape to close.
+       ===================================================== */
+
+    const lightbox =
+      document.getElementById("lightbox");
+
+    const lightboxImg =
+      document.getElementById("lightboxImg");
+
+    const lightboxClose =
+      document.getElementById("lightboxClose");
+
+    let previousFocus = null;
+
+    let previousOverflow = "";
+
+    function openLightbox(src, alt) {
+
+      previousFocus = document.activeElement;
+
+      previousOverflow = document.body.style.overflow;
+
+      lightboxImg.src = src;
+
+      lightboxImg.alt = alt || "Patent page";
+
+      lightbox.classList.add("is-open");
+
+      lightbox.setAttribute("aria-hidden", "false");
+
+      document.body.style.overflow = "hidden";
+
+      lightboxClose.focus();
+
+    }
+
+    function closeLightbox() {
+
+      lightbox.classList.remove("is-open");
+
+      lightbox.setAttribute("aria-hidden", "true");
+
+      lightboxImg.removeAttribute("src");
+
+      document.body.style.overflow = previousOverflow;
+
+      if (
+        previousFocus &&
+        typeof previousFocus.focus === "function"
+      ) {
+
+        previousFocus.focus();
+
+      }
+
+      previousFocus = null;
+
+    }
+
+    document.querySelectorAll(".slide img").forEach(img => {
+
+      img.addEventListener("click", () => {
+
+        openLightbox(
+          img.currentSrc || img.src,
+          img.alt
+        );
+
+      });
+
+      img.addEventListener("keydown", event => {
+
+        if (
+          event.key === "Enter" ||
+          event.key === " "
+        ) {
+
+          event.preventDefault();
+
+          openLightbox(
+            img.currentSrc || img.src,
+            img.alt
+          );
+
+        }
+
+      });
+
     });
-  });
 
-  // Also ensuring the footer year is dynamic
-  document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+    lightboxClose.addEventListener(
+      "click",
+      closeLightbox
+    );
+
+    lightbox.addEventListener("click", event => {
+
+      if (event.target === lightbox) {
+
+        closeLightbox();
+
+      }
+
+    });
+
+    lightboxImg.addEventListener(
+      "click",
+      closeLightbox
+    );
+
+    /* KEYBOARD ACCESSIBILITY */
+
+    document.addEventListener("keydown", event => {
+
+      const isOpen =
+        lightbox.classList.contains("is-open");
+
+      if (isOpen) {
+
+        if (event.key === "Escape") {
+
+          event.preventDefault();
+
+          closeLightbox();
+
+        }
+
+        if (event.key === "Tab") {
+
+          event.preventDefault();
+
+          lightboxClose.focus();
+
+        }
+
+        return;
+
+      }
+
+      const slider =
+        document.querySelector(".slider");
+
+      if (
+        slider &&
+        slider.contains(document.activeElement)
+      ) {
+
+        if (event.key === "ArrowLeft") {
+
+          event.preventDefault();
+
+          const imageFocused =
+            document.activeElement.matches(".slide img");
+
+          moveSlide(-1);
+
+          if (imageFocused) {
+
+            slides[index].querySelector("img")?.focus();
+
+          }
+
+        }
+
+        if (event.key === "ArrowRight") {
+
+          event.preventDefault();
+
+          const imageFocused =
+            document.activeElement.matches(".slide img");
+
+          moveSlide(1);
+
+          if (imageFocused) {
+
+            slides[index].querySelector("img")?.focus();
+
+          }
+
+        }
+
+      }
+
+    });
+
+    /* =====================================================
+       ORIGINAL BACK TO TOP LOGIC
+       ===================================================== */
+
+    const backToTopBtn =
+      document.querySelector(".back-to-top");
+
+    if (backToTopBtn) {
+
+      function updateBackToTop() {
+
+        if (window.scrollY > 400) {
+
+          backToTopBtn.classList.add("show");
+
+        } else {
+
+          backToTopBtn.classList.remove("show");
+
+        }
+
+      }
+
+      window.addEventListener(
+        "scroll",
+        updateBackToTop,
+        { passive: true }
+      );
+
+      updateBackToTop();
+
+      backToTopBtn.addEventListener("click", () => {
+
+        const reducedMotion =
+          window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+          ).matches;
+
+        window.scrollTo({
+
+          top: 0,
+
+          behavior:
+            reducedMotion ? "auto" : "smooth"
+
+        });
+
+      });
+
+    }
+
+    /* DYNAMIC COPYRIGHT YEAR */
+
+    const year =
+      document.getElementById("year");
+
+    if (year) {
+
+      year.textContent =
+        new Date().getFullYear();
+
+    }
+
+  </script>
+
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
