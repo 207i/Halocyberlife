@@ -404,7 +404,15 @@
       if (!object.isMesh) return;
 
       const category = classify(object.name);
+             // ALIGN WALKWAYS WITH SHORTENED LANDSCAPE
 
+      if (/walkway|pathway|paving/i.test(object.name)) {
+
+        object.scale.x *= 0.65;
+        object.scale.z *= 0.65;
+
+      }
+       
       if (!groups.has(category)) {
         groups.set(category, []);
       }
