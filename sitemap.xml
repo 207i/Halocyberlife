@@ -1,6 +1,5 @@
 
 <?xml version="1.0" encoding="UTF-8"?>
-
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <!-- ========================================
@@ -36,16 +35,16 @@
   </url>
 
   <url>
-    <loc>https://halocyberlife.com/blog/AquaSentinel.html</loc>
-  </url>
-
-  <url>
     <loc>https://halocyberlife.com/rpas-studio.html</loc>
   </url>
 
   <!-- ========================================
        HALOCYBERLIFE — ARTICLES AND RESEARCH
   ========================================= -->
+
+  <url>
+    <loc>https://halocyberlife.com/blog/BioTree/biotree.html</loc>
+  </url>
 
   <url>
     <loc>https://halocyberlife.com/blog/BioGlow_resonance_light_energy.html</loc>
@@ -72,10 +71,6 @@
   </url>
 
   <url>
-    <loc>https://halocyberlife.com/blog/BioLoop.html</loc>
-  </url>
-
-  <url>
     <loc>https://halocyberlife.com/blog/BioGen.html</loc>
   </url>
 
@@ -99,32 +94,8 @@
     <loc>https://halocyberlife.com/blog/harmonicresonance.html</loc>
   </url>
 
-  <url>
-    <loc>https://halocyberlife.com/blog/Rotatrix%20%7C%20Pyramids%20%26%20Hidden%20Architecture.html</loc>
-  </url>
-
   <!-- ========================================
-       HALOCYBERLIFE — PATENT DOCUMENTATION
-  ========================================= -->
-
-  <url>
-    <loc>https://halocyberlife.com/blog/Patent_Bio_Glow.html</loc>
-  </url>
-
-  <url>
-    <loc>https://halocyberlife.com/blog/Patent_Photonic_Resonant.html</loc>
-  </url>
-
-  <url>
-    <loc>https://halocyberlife.com/blog/Patent_BioLumen.html</loc>
-  </url>
-
-  <url>
-    <loc>https://halocyberlife.com/blog/Patent_BioLoop.html</loc>
-  </url>
-
-  <!-- ========================================
-       HALOCYBERLIFE — LEGAL AND NAVIGATION
+       HALOCYBERLIFE — LEGAL
   ========================================= -->
 
   <url>
