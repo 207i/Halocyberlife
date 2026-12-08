@@ -769,6 +769,611 @@
           </span>
         </div>
 
+        
+<!-- SCIENTIFIC FOUNDATIONS — V2.0 -->
+
+<section class="section-card" id="scientific-foundations">
+
+  <h2>01 — Understanding Frequency and Resonance</h2>
+
+  <p>
+    From the vibration of a microscopic molecule to the
+    oscillation of a bridge, frequency is a fundamental
+    characteristic of dynamic physical systems.
+    It describes how often a repeating event occurs
+    within a given interval of time.
+  </p>
+
+  <p>
+    Resonance occurs when an external excitation couples
+    effectively with a natural mode of a physical system,
+    potentially producing an enhanced response.
+    The magnitude of that response depends on damping,
+    coupling, excitation strength, geometry, material
+    properties, and boundary conditions.
+  </p>
+
+  <div class="callout">
+    <strong>Fundamental principle:</strong>
+    Resonance does not generate energy. It describes
+    how supplied energy interacts with a system,
+    accumulates within it, and is dissipated or transferred.
+  </div>
+
+  <div class="two">
+
+    <div class="mini">
+      <h3>Frequency</h3>
+      <p>
+        The number of oscillations per second,
+        measured in hertz (Hz).
+      </p>
+    </div>
+
+    <div class="mini">
+      <h3>Natural Frequency</h3>
+      <p>
+        A characteristic frequency at which a system
+        oscillates when disturbed from equilibrium.
+      </p>
+    </div>
+
+    <div class="mini">
+      <h3>Resonance</h3>
+      <p>
+        An enhanced response associated with excitation
+        near a characteristic mode of a system.
+      </p>
+    </div>
+
+    <div class="mini">
+      <h3>Damping</h3>
+      <p>
+        Mechanisms that remove energy from an oscillating
+        mode and limit its response.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<hr>
+
+<section class="section-card" id="oscillation-mathematics">
+
+  <h2>02 — The Mathematics of Oscillation</h2>
+
+  <p>
+    Frequency and period are inversely related.
+    A shorter oscillation period corresponds to
+    a higher frequency.
+  </p>
+
+  <div class="note-box">
+    <h4>Frequency and Angular Frequency</h4>
+    <p><code>f = 1 / T</code></p>
+    <p><code>ω = 2πf</code></p>
+    <p>
+      f = frequency in hertz<br>
+      T = period in seconds<br>
+      ω = angular frequency in radians per second
+    </p>
+  </div>
+
+  <p>
+    An idealized mass-spring system provides one of
+    the simplest mathematical models for studying
+    resonance.
+  </p>
+
+  <div class="note-box">
+    <h4>Natural Frequency of an Ideal Mass-Spring System</h4>
+
+    <p><code>f₀ = (1 / 2π) √(k / m)</code></p>
+
+    <p>
+      k = spring stiffness (N/m)<br>
+      m = oscillating mass (kg)<br>
+      f₀ = undamped natural frequency (Hz)
+    </p>
+  </div>
+
+  <p>
+    Increasing stiffness raises the natural frequency,
+    while increasing mass lowers it. Real structures
+    may contain many coupled oscillating modes rather
+    than a single natural frequency.
+  </p>
+
+  <h3>The Driven, Damped Oscillator</h3>
+
+  <div class="note-box">
+    <p>
+      <code>mẍ + cẋ + kx = F₀ cos(ωt)</code>
+    </p>
+
+    <p>
+      m = mass<br>
+      c = damping coefficient<br>
+      k = stiffness<br>
+      x = displacement<br>
+      F₀ = driving force amplitude
+    </p>
+  </div>
+
+  <p>
+    This equation describes the relationship between
+    inertia, energy dissipation, restoring force,
+    and external excitation in a linear oscillator.
+  </p>
+
+  <p>
+    Its steady-state displacement amplitude is:
+  </p>
+
+  <div class="note-box">
+    <p>
+      <code>
+        A(ω) = F₀ / √[(k − mω²)² + (cω)²]
+      </code>
+    </p>
+  </div>
+
+  <p>
+    The response can increase substantially near
+    resonance, but damping limits the amplitude.
+    At sufficiently high excitation levels, nonlinear
+    behavior and material limitations may invalidate
+    the simple linear model.
+  </p>
+
+</section>
+
+<hr>
+
+<section class="section-card" id="wave-characteristics">
+
+  <h2>03 — Amplitude, Phase, Harmonics and Coherence</h2>
+
+  <p>
+    Frequency alone does not fully describe an
+    oscillating system. Its amplitude, phase,
+    spectral composition and coherence are also
+    essential characteristics.
+  </p>
+
+  <div class="two">
+
+    <div class="mini">
+      <h3>Amplitude</h3>
+      <p>
+        The magnitude of an oscillating quantity,
+        such as displacement, pressure, electric
+        field strength or voltage.
+      </p>
+    </div>
+
+    <div class="mini">
+      <h3>Phase</h3>
+      <p>
+        The relative position of an oscillation
+        within its cycle. Phase relationships
+        influence interference and energy transfer.
+      </p>
+    </div>
+
+    <div class="mini">
+      <h3>Harmonics</h3>
+      <p>
+        Frequency components located at integer
+        multiples of a fundamental frequency.
+      </p>
+    </div>
+
+    <div class="mini">
+      <h3>Coherence</h3>
+      <p>
+        The degree to which waves maintain
+        predictable phase relationships across
+        space or time.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="note-box">
+    <h4>Mathematical Representation of a Sinusoidal Wave</h4>
+
+    <p><code>y(t) = A sin(2πft + φ)</code></p>
+
+    <p>
+      A = amplitude<br>
+      f = frequency<br>
+      t = time<br>
+      φ = initial phase
+    </p>
+  </div>
+
+  <p>
+    When waves overlap, their amplitudes may combine
+    constructively or destructively. Constructive
+    interference can increase local intensity,
+    while destructive interference can reduce it.
+    These effects redistribute energy rather than
+    creating additional energy.
+  </p>
+
+  <p>
+    Harmonic relationships are important in music,
+    acoustics, signal processing, electrical systems
+    and optical technologies. However, not every
+    natural resonant mode is an integer harmonic
+    of another mode.
+  </p>
+
+</section>
+
+<hr>
+
+<section class="section-card" id="mechanical-acoustic">
+
+  <h2>04 — Mechanical and Acoustic Resonance</h2>
+
+  <p>
+    Mechanical resonance is observed in structures,
+    machinery, musical instruments, membranes,
+    and microscopic mechanical devices.
+  </p>
+
+  <p>
+    Acoustic resonance involves pressure waves
+    interacting with physical boundaries and
+    materials. The geometry of an acoustic cavity
+    can determine which frequencies are supported
+    or attenuated.
+  </p>
+
+  <div class="note-box">
+    <h4>Wave Propagation</h4>
+
+    <p><code>v = fλ</code></p>
+
+    <p>
+      v = wave speed<br>
+      f = frequency<br>
+      λ = wavelength
+    </p>
+  </div>
+
+  <p>
+    For sound traveling through air near 20°C,
+    the speed of sound is approximately 343 m/s.
+    A 440 Hz acoustic wave therefore has a
+    wavelength of approximately 0.78 meters.
+  </p>
+
+  <h3>Architectural Applications</h3>
+
+  <div class="two">
+
+    <div class="mini">
+      <h3>Acoustic Architecture</h3>
+      <p>
+        Interior geometries, acoustic panels,
+        and absorptive materials can control
+        reverberation and undesirable sound modes.
+      </p>
+    </div>
+
+    <div class="mini">
+      <h3>Structural Engineering</h3>
+      <p>
+        Tuned mass dampers and vibration isolation
+        systems can reduce structural motion
+        under environmental excitation.
+      </p>
+    </div>
+
+    <div class="mini">
+      <h3>Ultrasonic Technology</h3>
+      <p>
+        High-frequency mechanical waves are used
+        in imaging, cleaning, sensing, and
+        specialized manufacturing processes.
+      </p>
+    </div>
+
+    <div class="mini">
+      <h3>Piezoelectric Materials</h3>
+      <p>
+        Certain materials convert mechanical
+        deformation into electrical response,
+        or electrical excitation into deformation.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="callout">
+    <strong>Engineering consideration:</strong>
+    Resonance can be beneficial or destructive.
+    Material fatigue, excessive displacement,
+    acoustic exposure, and structural safety
+    must be considered during system design.
+  </div>
+
+</section>
+
+<hr>
+
+<section class="section-card" id="electromagnetic-resonance">
+
+  <h2>05 — Electromagnetic Resonance</h2>
+
+  <p>
+    Electromagnetic resonance occurs in systems
+    capable of supporting oscillating electric
+    and magnetic fields.
+  </p>
+
+  <p>
+    Examples include radio antennas, electrical
+    resonators, microwave cavities, wireless power
+    systems, and optical resonators.
+  </p>
+
+  <div class="note-box">
+    <h4>Ideal LC Circuit Resonance</h4>
+
+    <p><code>f₀ = 1 / (2π√LC)</code></p>
+
+    <p>
+      L = inductance in henries<br>
+      C = capacitance in farads<br>
+      f₀ = ideal resonant frequency in hertz
+    </p>
+  </div>
+
+  <p>
+    In an ideal LC circuit, stored energy oscillates
+    between the magnetic field of an inductor and
+    the electric field of a capacitor.
+    Real circuits experience electrical resistance,
+    radiation losses, dielectric losses, and other
+    nonideal effects.
+  </p>
+
+  <h3>The Quality Factor</h3>
+
+  <p>
+    The quality factor, commonly represented by Q,
+    describes the relationship between stored energy
+    and energy lost during oscillation.
+  </p>
+
+  <div class="note-box">
+
+    <p><code>Q = ω₀U / P_loss</code></p>
+
+    <p>
+      For an isolated, narrowband resonance:
+    </p>
+
+    <p><code>Q ≈ f₀ / Δf</code></p>
+
+    <p>
+      U = stored energy<br>
+      P_loss = average energy loss rate<br>
+      Δf = half-power resonance bandwidth
+    </p>
+
+  </div>
+
+  <p>
+    Higher Q generally corresponds to a narrower
+    resonance bandwidth and lower relative energy
+    loss. However, a high Q does not automatically
+    guarantee efficient transfer into or out of
+    a resonator.
+  </p>
+
+</section>
+
+<hr>
+
+<section class="section-card" id="photonics">
+
+  <h2>06 — Photonics and Light-Material Interactions</h2>
+
+  <p>
+    Photonics is the study and application of light,
+    including its generation, propagation, detection,
+    confinement, and interaction with matter.
+  </p>
+
+  <p>
+    Light exhibits both electromagnetic wave
+    behavior and quantized interactions described
+    in terms of photons.
+  </p>
+
+  <div class="note-box">
+    <h4>Photon Energy</h4>
+
+    <p><code>E = hf = hc / λ</code></p>
+
+    <p>
+      E = photon energy<br>
+      h = Planck constant<br>
+      c = speed of light in vacuum<br>
+      λ = vacuum wavelength
+    </p>
+  </div>
+
+  <p>
+    Photon energy increases with frequency.
+    A material's response depends on its electronic
+    structure, optical properties, absorption spectrum,
+    and available energy transitions.
+  </p>
+
+  <div class="two">
+
+    <div class="mini">
+      <h3>Photoluminescence</h3>
+      <p>
+        Light emission following absorption
+        of optical excitation.
+      </p>
+    </div>
+
+    <div class="mini">
+      <h3>Electroluminescence</h3>
+      <p>
+        Light emission associated with
+        electrical excitation.
+      </p>
+    </div>
+
+    <div class="mini">
+      <h3>Mechanoluminescence</h3>
+      <p>
+        Light emission induced by mechanical
+        action in certain materials.
+      </p>
+    </div>
+
+    <div class="mini">
+      <h3>Optical Resonators</h3>
+      <p>
+        Structures that confine electromagnetic
+        fields within selected optical modes.
+      </p>
+    </div>
+
+  </div>
+
+  <p style="margin-top:18px">
+    These established phenomena provide scientific
+    starting points for investigating future
+    light-emitting surfaces and responsive materials.
+    They do not, by themselves, establish the
+    feasibility of any particular HaloCyberLife
+    invention.
+  </p>
+
+  <div class="callout">
+    <strong>Cross-domain coupling:</strong>
+    Mechanical, acoustic and electromagnetic
+    frequencies cannot be treated as interchangeable.
+    Conversion between these domains requires
+    a physical coupling mechanism and an appropriate
+    energy source.
+  </div>
+
+</section>
+
+<hr>
+
+<section class="section-card" id="energy-amplification">
+
+  <h2>07 — Energy Transfer, Amplification and Efficiency</h2>
+
+  <p>
+    One of the most important distinctions in
+    resonance research is the difference between
+    amplification of a measured response and
+    amplification of total energy or power.
+  </p>
+
+  <p>
+    A resonator may increase local field intensity,
+    displacement, voltage, or pressure while remaining
+    entirely consistent with energy conservation.
+    Such enhancement depends on energy supplied to
+    the system, its storage characteristics,
+    losses, and coupling.
+  </p>
+
+  <div class="note-box">
+    <h4>General Energy Balance</h4>
+
+    <p>
+      <code>
+        P_input = P_output + P_loss + dU/dt
+      </code>
+    </p>
+
+    <p>
+      P_input = total supplied power<br>
+      P_output = useful extracted power<br>
+      P_loss = dissipated or non-useful power<br>
+      dU/dt = rate of change of stored energy
+    </p>
+
+    <p>
+      Under steady-state conditions,
+      average stored energy remains constant.
+    </p>
+  </div>
+
+  <div class="note-box">
+
+    <h4>Energy Conversion Efficiency</h4>
+
+    <p><code>η = P_useful / P_total_input</code></p>
+
+    <p><code>Efficiency (%) = η × 100</code></p>
+
+  </div>
+
+  <p>
+    All relevant energy sources must be included
+    in the input measurement. An active amplifier
+    may deliver more signal power than it receives
+    at its signal input because it draws energy
+    from a separate power supply.
+  </p>
+
+  <p>
+    In lighting research, optical power and
+    visually perceived light output must also
+    be distinguished. Electrical-to-optical
+    efficiency and luminous efficacy are related
+    but different performance metrics.
+  </p>
+
+  <div class="note-box">
+
+    <h4>System Luminous Efficacy</h4>
+
+    <p><code>K = Φv / P_electrical</code></p>
+
+    <p>
+      Φv = luminous flux in lumens<br>
+      P_electrical = electrical input power in watts<br>
+      K = luminous efficacy in lumens per watt
+    </p>
+
+  </div>
+
+  <div class="callout">
+    <strong>HaloCyberLife research principle:</strong>
+    Resonance may offer opportunities to improve
+    coupling, selectivity, field confinement,
+    or energy utilization. Any proposed performance
+    improvement must be demonstrated against
+    appropriate reference technologies under
+    comparable operating conditions.
+  </div>
+
+</section>
+
+<hr>
+
+<!-- END SCIENTIFIC FOUNDATIONS -->
+
         <!-- ORIGINAL RESONANCE VISION -->
 
         <section class="section-card" id="resonance-tech-vision">
