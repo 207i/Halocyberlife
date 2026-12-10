@@ -219,104 +219,507 @@
 
   }
 
-  /* AMBIENT SOUND FIELD */
+    
+  /* ==================================================
+     HALO HARMONIC SANCTUARY V2.0
+     Original procedural ambient music
 
-  function startAmbient() {
+     Warm harmonic pads
+     Soft melodic notes
+     Crystalline overtones
+     Evolving major-key chord progression
+     ================================================== */
 
-    if (!enabled || !ambientEnabled ||
-        !context || ambientNodes.length ||
-        document.hidden) return;
+  let musicTimer = null;
+  let chordIndex = 0;
+  let musicGeneration = 0;
 
-    ambientBus = context.createGain();
-    ambientBus.gain.value = 0;
+  const musicVoices = new Set();
 
-    ambientBus.connect(master);
+  const TEMPO = 60;
+  const BEAT = 60 / TEMPO;
 
-    const frequencies = [
-      110,
-      164.81,
-      220,
-      329.63
-    ];
+  /* ORIGINAL HARMONIC PROGRESSION */
 
-    frequencies.forEach(function (frequency, index) {
+  const chords = [
 
-      const oscillator = context.createOscillator();
-      const voiceGain = context.createGain();
+    // Cmaj7
+    [130.81, 196.00, 261.63, 329.63, 493.88],
 
-      oscillator.type = "sine";
-      oscillator.frequency.value = frequency;
+    // Am7
+    [110.00, 164.81, 261.63, 329.63, 392.00],
 
-      voiceGain.gain.value =
-        0.018 / (index + 1);
+    // Fmaj7
+    [87.31, 130.81, 220.00, 261.63, 329.63],
 
-      oscillator.connect(voiceGain);
-      voiceGain.connect(ambientBus);
+    // G6
+    [98.00, 146.83, 196.00, 246.94, 329.63],
 
-      const modulation = context.createOscillator();
-      const modulationGain = context.createGain();
+    // Em7
+    [82.41, 164.81, 196.00, 246.94, 293.66],
 
-      modulation.frequency.value =
-        0.07 + index * 0.025;
+    // Am7
+    [110.00, 164.81, 220.00, 261.63, 392.00],
 
-      modulationGain.gain.value =
-        0.004 / (index + 1);
+    // Dm9 without fifth
+    [146.83, 174.61, 261.63, 329.63],
 
-      modulation.connect(modulationGain);
-      modulationGain.connect(voiceGain.gain);
+    // Gsus4
+    [98.00, 146.83, 196.00, 261.63]
 
-      oscillator.start();
-      modulation.start();
+  ];
 
-      ambientNodes.push({
-        oscillator,
-        voiceGain,
-        modulation,
-        modulationGain
-      });
+  /* ORIGINAL MELODIC PALETTE */
 
-    });
+  const melodies = [
 
-    changeGain(ambientBus, 1, 0.8);
+    [523.25, 659.25, 783.99, 493.88],
+    [440.00, 523.25, 659.25, 783.99],
+    [440.00, 523.25, 659.25, 698.46],
+    [392.00, 493.88, 587.33, 659.25],
+    [392.00, 493.88, 587.33, 659.25],
+    [440.00, 523.25, 659.25, 783.99],
+    [293.66, 349.23, 523.25, 659.25],
+    [392.00, 523.25, 587.33, 783.99]
+
+  ];
+
+  /* SOFT REVERBERATION */
+
+  function createReverb() {
+
+    const seconds = 3.5;
+    const length = Math.floor(
+      context.sampleRate * seconds
+    );
+
+    const impulse = context.createBuffer(
+      2,
+      length,
+      context.sampleRate
+    );
+
+    for (let channel = 0; channel < 2; channel++) {
+
+      const data = impulse.getChannelData(channel);
+
+      for (let i = 0; i < length; i++) {
+
+        data[i] =
+          (Math.random() * 2 - 1) *
+          Math.pow(1 - i / length, 3.5);
+
+      }
+
+    }
+
+    const convolver = context.createConvolver();
+
+    convolver.buffer = impulse;
+
+    return convolver;
 
   }
 
+  /* MUSICAL VOICE GENERATOR */
+
+  function musicVoice(
+    destination,
+    frequency,
+    start,
+    duration,
+    attack,
+    release,
+    intensity,
+    type = "sine"
+  ) {
+
+    const oscillator = context.createOscillator();
+    const envelope = context.createGain();
+
+    const end = start + duration;
+
+    oscillator.type = type;
+    oscillator.frequency.value = frequency;
+
+    envelope.gain.setValueAtTime(
+      0.0001,
+      start
+    );
+
+    envelope.gain.exponentialRampToValueAtTime(
+      intensity,
+      start + attack
+    );
+
+    envelope.gain.setValueAtTime(
+      intensity,
+      Math.max(start + attack, end - release)
+    );
+
+    envelope.gain.exponentialRampToValueAtTime(
+      0.0001,
+      end
+    );
+
+    oscillator.connect(envelope);
+    envelope.connect(destination);
+
+    const voice = {
+      oscillator,
+      envelope
+    };
+
+    musicVoices.add(voice);
+
+    oscillator.onended = function () {
+
+      oscillator.disconnect();
+      envelope.disconnect();
+
+      musicVoices.delete(voice);
+
+    };
+
+    oscillator.start(start);
+    oscillator.stop(end + 0.05);
+
+  }
+
+  /* WARM EVOLVING CHORD */
+
+  function playWarmChord(
+    destination,
+    notes,
+    start,
+    duration
+  ) {
+
+    notes.forEach(function (frequency, index) {
+
+      const stagger = index * 0.15;
+
+      // Fundamental voice
+
+      musicVoice(
+        destination,
+        frequency,
+        start + stagger,
+        duration,
+        2.2,
+        3.0,
+        0.019 / Math.sqrt(index + 1),
+        "sine"
+      );
+
+      // Soft harmonic texture
+
+      musicVoice(
+        destination,
+        frequency * 2,
+        start + stagger,
+        duration,
+        3.0,
+        3.5,
+        0.0025 / Math.sqrt(index + 1),
+        "sine"
+      );
+
+      // Slight detuning for depth
+
+      musicVoice(
+        destination,
+        frequency * 1.0015,
+        start + stagger,
+        duration,
+        3.5,
+        3.5,
+        0.004,
+        "sine"
+      );
+
+    });
+
+  }
+
+  /* SOFT PIANO-LIKE NOTE */
+
+  function playPiano(destination, frequency, start) {
+
+    musicVoice(
+      destination,
+      frequency,
+      start,
+      3.2,
+      0.035,
+      3.0,
+      0.017,
+      "sine"
+    );
+
+    musicVoice(
+      destination,
+      frequency * 2,
+      start,
+      1.5,
+      0.015,
+      1.35,
+      0.004,
+      "sine"
+    );
+
+    musicVoice(
+      destination,
+      frequency * 3,
+      start,
+      0.65,
+      0.015,
+      0.55,
+      0.0015,
+      "sine"
+    );
+
+  }
+
+  /* CRYSTALLINE CHIME */
+
+  function playChime(destination, frequency, start) {
+
+    musicVoice(
+      destination,
+      frequency,
+      start,
+      4.5,
+      0.18,
+      4.0,
+      0.006,
+      "sine"
+    );
+
+    musicVoice(
+      destination,
+      frequency * 2.01,
+      start,
+      2.0,
+      0.08,
+      1.8,
+      0.0015,
+      "sine"
+    );
+
+  }
+
+  /* EVOLVING MUSICAL SEQUENCE */
+
+  function scheduleMusic(generation, start) {
+
+    if (
+      generation !== musicGeneration ||
+      !enabled ||
+      !ambientEnabled ||
+      !ambientBus ||
+      document.hidden
+    ) {
+      return;
+    }
+
+    const index = chordIndex % chords.length;
+
+    const notes = chords[index];
+    const melody = melodies[index];
+
+    const chordDuration = BEAT * 8;
+
+    // Gentle overlapping chord transitions.
+
+    playWarmChord(
+      ambientBus,
+      notes,
+      start,
+      chordDuration + 3.5
+    );
+
+    // Spacious, calm melodic phrases.
+
+    const melodyOrder = [
+      0,
+      1,
+      2,
+      1,
+      3,
+      2
+    ];
+
+    const melodyTiming = [
+      0.5,
+      1.75,
+      3.25,
+      4.75,
+      6.0,
+      7.0
+    ];
+
+    melodyOrder.forEach(function (noteIndex, i) {
+
+      playPiano(
+        ambientBus,
+        melody[noteIndex],
+        start + melodyTiming[i] * BEAT
+      );
+
+    });
+
+    // Occasional delicate high chime.
+
+    if (index % 2 === 0) {
+
+      playChime(
+        ambientBus,
+        melody[2] * 2,
+        start + BEAT * 4
+      );
+
+    }
+
+    chordIndex++;
+
+    const nextStart = start + chordDuration;
+
+    const delay = Math.max(
+      100,
+      (nextStart - context.currentTime - 0.5) * 1000
+    );
+
+    musicTimer = window.setTimeout(function () {
+
+      scheduleMusic(
+        generation,
+        Math.max(
+          nextStart,
+          context.currentTime + 0.08
+        )
+      );
+
+    }, delay);
+
+  }
+
+  /* START HARMONIC SANCTUARY */
+
+  function startAmbient() {
+
+    if (
+      !enabled ||
+      !ambientEnabled ||
+      !context ||
+      context.state !== "running" ||
+      ambientBus ||
+      document.hidden
+    ) {
+      return;
+    }
+
+    musicGeneration++;
+
+    chordIndex = 0;
+
+    ambientBus = context.createGain();
+
+    ambientBus.gain.value = 0;
+
+    const output = context.createGain();
+    const dry = context.createGain();
+    const wet = context.createGain();
+
+    const filter = context.createBiquadFilter();
+
+    filter.type = "lowpass";
+    filter.frequency.value = 3500;
+    filter.Q.value = 0.3;
+
+    dry.gain.value = 0.75;
+    wet.gain.value = 0.22;
+    output.gain.value = 0.8;
+
+    const reverb = createReverb();
+
+    ambientBus.connect(filter);
+
+    filter.connect(dry);
+    dry.connect(output);
+
+    filter.connect(reverb);
+    reverb.connect(wet);
+    wet.connect(output);
+
+    output.connect(master);
+
+    ambientNodes = [
+      filter,
+      dry,
+      wet,
+      reverb,
+      output
+    ];
+
+    changeGain(ambientBus, 1, 1.2);
+
+    scheduleMusic(
+      musicGeneration,
+      context.currentTime + 0.1
+    );
+
+  }
+
+  /* STOP WITH A GENTLE FADE */
+
   function stopAmbient() {
+
+    musicGeneration++;
+
+    if (musicTimer !== null) {
+
+      window.clearTimeout(musicTimer);
+      musicTimer = null;
+
+    }
 
     if (!ambientBus || !context) return;
 
     const oldBus = ambientBus;
     const oldNodes = ambientNodes.slice();
 
-    ambientNodes = [];
+    const oldVoices = Array.from(musicVoices);
+
     ambientBus = null;
+    ambientNodes = [];
 
-    changeGain(oldBus, 0, 0.15);
+    changeGain(oldBus, 0, 0.18);
 
-    const stopTime = context.currentTime + 0.8;
+    const stopTime = context.currentTime + 0.9;
 
-    oldNodes.forEach(function (node) {
+    oldVoices.forEach(function (voice) {
 
-      node.oscillator.onended = function () {
-        node.oscillator.disconnect();
-        node.voiceGain.disconnect();
-      };
-
-      node.modulation.onended = function () {
-        node.modulation.disconnect();
-        node.modulationGain.disconnect();
-      };
-
-      node.oscillator.stop(stopTime);
-      node.modulation.stop(stopTime);
+      try {
+        voice.oscillator.stop(stopTime);
+      } catch (error) {
+        // Voice has already ended.
+      }
 
     });
 
     window.setTimeout(function () {
+
       oldBus.disconnect();
-    }, 1000);
+
+      oldNodes.forEach(function (node) {
+        node.disconnect();
+      });
+
+    }, 1100);
 
   }
+
 
   /* MASTER POWER */
 
