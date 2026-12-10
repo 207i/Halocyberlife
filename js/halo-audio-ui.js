@@ -327,6 +327,148 @@
         }
       }
 
+      
+      /* ==========================================
+         HALO RETRACTABLE AUDIO INTERFACE V1.1
+         ========================================== */
+
+      #halo-audio-root {
+        right: 0;
+        bottom: 110px;
+      }
+
+      #halo-audio-root .ha-launcher {
+
+        position: relative;
+
+        min-height: 46px;
+
+        padding: 12px 17px 12px 44px;
+
+        border-radius: 12px 0 0 12px;
+        border-right: 0;
+
+        transform: translateX(calc(100% - 36px));
+
+        transition:
+          transform .4s cubic-bezier(.22,1,.36,1),
+          background .25s ease,
+          box-shadow .25s ease;
+
+        will-change: transform;
+      }
+
+      /* Persistent edge handle */
+
+      #halo-audio-root .ha-launcher::before {
+
+        content: "‹";
+
+        position: absolute;
+
+        left: 0;
+        top: 0;
+        bottom: 0;
+
+        width: 36px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 27px;
+        font-weight: 400;
+
+        color: inherit;
+      }
+
+      /* Reveal launcher */
+
+      #halo-audio-root .ha-launcher:hover,
+      #halo-audio-root .ha-launcher:focus-visible,
+      #halo-audio-root .ha-launcher[aria-expanded="true"] {
+
+        transform: translateX(0);
+      }
+
+      /* Open panel */
+
+      #halo-audio-root .ha-panel {
+
+        margin-right: 12px;
+
+        animation: haloPanelSlideIn .35s ease both;
+      }
+
+      @keyframes haloPanelSlideIn {
+
+        from {
+          opacity: 0;
+          transform: translateX(25px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+
+      }
+
+      /* Touch devices */
+
+      @media (hover: none) {
+
+        #halo-audio-root .ha-launcher {
+
+          min-height: 44px;
+
+          transform: translateX(calc(100% - 44px));
+
+          padding-left: 50px;
+        }
+
+        #halo-audio-root .ha-launcher::before {
+          width: 44px;
+        }
+
+        #halo-audio-root .ha-launcher[aria-expanded="true"] {
+          transform: translateX(0);
+        }
+
+      }
+
+      @media (max-width: 600px) {
+
+        #halo-audio-root {
+          right: 0;
+          bottom: 90px;
+        }
+
+        #halo-audio-root .ha-panel {
+
+          width: 290px;
+
+          max-width: calc(100vw - 24px);
+
+          max-height: calc(100dvh - 175px);
+        }
+
+      }
+
+      /* Accessibility */
+
+      @media (prefers-reduced-motion: reduce) {
+
+        #halo-audio-root .ha-launcher {
+          transition: none;
+        }
+
+        #halo-audio-root .ha-panel {
+          animation: none;
+        }
+
+      }
+
       @media print {
 
         #halo-audio-root {
