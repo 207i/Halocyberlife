@@ -1,9 +1,13 @@
+
 /* ==================================================
    HALOCYBERLIFE™
-   HALO AUDIO INTERFACE V1.0
+   HALO ADAPTIVE SONIC INTERFACE V2.1
 
-   Self-contained floating audio control panel
-   Requires halo-audio.js
+   Default compact waveform
+   Independent expandable settings
+   Retractable edge-mounted interface
+
+   Requires: halo-audio.js
    ================================================== */
 
 (function () {
@@ -17,7 +21,9 @@
 
     const audio = window.HaloAudio;
 
-    /* INTERFACE STYLES */
+    /* ==================================================
+       INTERFACE STYLES
+       ================================================== */
 
     const style = document.createElement("style");
 
@@ -26,19 +32,33 @@
     style.textContent = `
 
       #halo-audio-root {
+
         --ha-cyan: #22d3ee;
+        --ha-green: #6ee7b7;
         --ha-text: #e2e8f0;
         --ha-muted: #aab3d6;
-        --ha-border: rgba(34,211,238,.25);
+        --ha-border: rgba(34,211,238,.28);
 
         position: fixed;
-        right: 20px;
+
+        right: 0;
         bottom: 85px;
+
+        width: 290px;
+        max-width: calc(100vw - 16px);
+
         z-index: 9000;
 
         font-family: Inter, Arial, sans-serif;
-        font-size: 13px;
+        font-size: 12px;
+
         color: var(--ha-text);
+
+        overflow: hidden;
+
+        transition:
+          width .35s cubic-bezier(.22,1,.36,1);
+
       }
 
       #halo-audio-root * {
@@ -55,415 +75,628 @@
       }
 
       #halo-audio-root button {
+
         cursor: pointer;
+
+        color: var(--ha-cyan);
+
       }
 
       #halo-audio-root button:focus-visible,
       #halo-audio-root input:focus-visible {
+
         outline: 2px solid var(--ha-cyan);
-        outline-offset: 4px;
+        outline-offset: -3px;
+
       }
 
-      .ha-launcher {
+      /* COMPACT AUDIO SHELL */
+
+      #halo-audio-root .ha-shell {
+
         display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        margin-left: auto;
-        padding: 13px 17px;
+        flex-direction: column;
 
-        border: 1px solid var(--ha-cyan);
-        border-radius: 40px;
+        width: 290px;
+        max-width: calc(100vw - 16px);
 
-        background: #101624;
-        color: var(--ha-cyan);
+        max-height: calc(100vh - 220px);
+        max-height: calc(100dvh - 220px);
 
-        box-shadow: 0 0 20px rgba(34,211,238,.12);
-
-        font-weight: 600;
-        letter-spacing: .07em;
-
-        transition:
-          background .2s ease,
-          box-shadow .2s ease;
-      }
-
-      .ha-launcher:hover {
-        background: #172938;
-        box-shadow: 0 0 25px rgba(34,211,238,.25);
-      }
-
-      .ha-launcher.ha-active {
-        border-color: #34d399;
-        color: #6ee7b7;
-      }
-
-      .ha-launcher svg {
-        width: 20px;
-        height: 20px;
-      }
-
-      .ha-panel {
-        width: 310px;
-        max-width: calc(100vw - 30px);
-        max-height: calc(100dvh - 155px);
-        overflow-y: auto;
-
-        margin-bottom: 12px;
-        padding: 20px;
+        padding: 14px;
 
         border: 1px solid var(--ha-border);
-        border-radius: 16px;
+        border-right: 0;
+
+        border-radius: 14px 0 0 14px;
 
         background:
           linear-gradient(
             145deg,
-            #101624,
-            #080d19
+            rgba(16,22,36,.98),
+            rgba(8,13,25,.98)
           );
 
         box-shadow:
-          0 12px 45px rgba(0,0,0,.4),
-          0 0 22px rgba(34,211,238,.07);
+          0 0 22px rgba(34,211,238,.08);
+
+        overflow: hidden;
+
+        transform: translateX(0);
+
+        transition:
+          transform .35s cubic-bezier(.22,1,.36,1),
+          opacity .25s ease;
+
       }
 
-      .ha-header {
+      /* INTERFACE HEADER */
+
+      #halo-audio-root .ha-header {
+
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 18px;
+
+        gap: 10px;
+
+        flex-shrink: 0;
+
       }
 
-      .ha-title {
+      #halo-audio-root .ha-brand {
+
         margin: 0;
+
         color: var(--ha-cyan);
-        font-size: 15px;
-        font-weight: 600;
-        letter-spacing: .12em;
-      }
 
-      .ha-subtitle {
-        margin: 5px 0 0;
-        color: var(--ha-muted);
         font-size: 9px;
-        letter-spacing: .12em;
+        font-weight: 600;
+
+        letter-spacing: .14em;
+
       }
 
-      .ha-close {
-        border: 0;
-        background: transparent;
-        color: var(--ha-muted);
-        font-size: 24px !important;
-        line-height: 1;
-        padding: 5px;
+      #halo-audio-root .ha-title {
+
+        margin: 5px 0 0;
+
+        font-size: 13px;
+        font-weight: 600;
+
+        line-height: 1.4;
+
+        color: var(--ha-text);
+
       }
 
-      .ha-waveform {
-        display: flex;
+      #halo-audio-root .ha-icon-button {
+
+        display: inline-flex;
         align-items: center;
         justify-content: center;
+
+        flex-shrink: 0;
+
+        width: 34px;
+        height: 34px;
+
+        padding: 6px;
+
+        border: 0;
+        border-radius: 6px;
+
+        background: transparent;
+
+      }
+
+      #halo-audio-root .ha-icon-button:hover {
+
+        background: rgba(34,211,238,.08);
+
+      }
+
+      #halo-audio-root svg {
+
+        width: 18px;
+        height: 18px;
+
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+
+      }
+
+      /* INDEPENDENT WAVEFORM */
+
+      #halo-audio-root .ha-waveform {
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        flex-shrink: 0;
+
         gap: 3px;
 
-        height: 65px;
-        margin: 0 0 20px;
+        height: 55px;
 
-        border-radius: 8px;
+        margin: 10px 0 6px;
+
+        border-radius: 7px;
+
         background: rgba(34,211,238,.025);
+
         overflow: hidden;
+
       }
 
-      .ha-waveform span {
+      #halo-audio-root .ha-waveform span {
+
+        display: block;
+
         width: 3px;
         height: 3px;
+
         flex: 0 0 3px;
+
         border-radius: 2px;
+
         background: #52647c;
+
       }
 
-      .ha-waveform.ha-playing span {
+      #halo-audio-root .ha-waveform.ha-playing span {
+
         height: var(--ha-height);
+
         background: var(--ha-cyan);
 
         animation:
-          haloAudioPulse
+          haloSanctuaryPulse
           var(--ha-speed)
           ease-in-out
           infinite alternate;
 
         animation-delay: var(--ha-delay);
+
       }
 
+      #halo-audio-root
       .ha-waveform.ha-playing span:nth-child(4n) {
+
         background: #a78bfa;
+
       }
 
-      @keyframes haloAudioPulse {
+      @keyframes haloSanctuaryPulse {
+
         from {
-          transform: scaleY(.35);
-          opacity: .55;
+          transform: scaleY(.25);
+          opacity: .5;
         }
+
         to {
           transform: scaleY(1);
           opacity: 1;
         }
+
       }
 
-      .ha-row {
+      /* PLAYBACK CONTROLS */
+
+      #halo-audio-root .ha-controls {
+
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 16px;
+
+        flex-shrink: 0;
+
+        gap: 8px;
+
       }
 
-      .ha-label {
-        color: var(--ha-muted);
-        font-size: 12px;
-      }
+      #halo-audio-root .ha-play {
 
-      .ha-power {
-        padding: 8px 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: 7px;
+
+        min-height: 36px;
+
+        padding: 7px 12px;
+
         border: 1px solid var(--ha-border);
         border-radius: 7px;
 
-        background: rgba(255,255,255,.035);
-        color: var(--ha-muted);
+        background: rgba(34,211,238,.035);
 
-        font-size: 10px !important;
-        font-weight: 600 !important;
-        letter-spacing: .08em;
+        font-weight: 600;
+
       }
 
-      .ha-power.ha-active {
-        border-color: #34d399;
-        color: #6ee7b7;
-        background: rgba(52,211,153,.08);
+      #halo-audio-root .ha-play.ha-active {
+
+        color: var(--ha-green);
+
+        border-color: rgba(52,211,153,.45);
+
+        background: rgba(52,211,153,.06);
+
       }
 
-      .ha-power:disabled {
+      #halo-audio-root .ha-play:disabled {
+
         opacity: .5;
         cursor: wait;
+
       }
 
-      .ha-volume-value {
-        color: var(--ha-cyan);
-        font-weight: 600;
-      }
+      #halo-audio-root .ha-settings-toggle {
 
-      .ha-volume {
-        display: block;
-        width: 100%;
-        margin: 0 0 20px;
-        accent-color: var(--ha-cyan);
-        cursor: pointer;
-      }
-
-      .ha-divider {
-        border: 0;
-        border-top: 1px solid rgba(255,255,255,.09);
-        margin: 15px 0;
-      }
-
-      .ha-option {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 10px;
-        margin: 13px 0;
-        color: var(--ha-text);
-        cursor: pointer;
-      }
 
-      .ha-option input {
-        width: 16px;
-        height: 16px;
-        margin: 0;
-        accent-color: var(--ha-cyan);
-      }
+        gap: 7px;
 
-      .ha-message {
-        min-height: 16px;
+        min-height: 36px;
+
+        padding: 7px 8px;
+
+        border: 0;
+        border-radius: 6px;
+
+        background: transparent;
+
         color: var(--ha-muted);
-        font-size: 11px;
-        line-height: 1.6;
+
       }
 
-      .ha-footer {
-        margin-top: 15px;
-        text-align: center;
-        color: #8395a3;
-        font-size: 9px;
-        line-height: 1.7;
-        letter-spacing: .08em;
+      #halo-audio-root .ha-settings-toggle:hover {
+
+        color: var(--ha-cyan);
+
+        background: rgba(34,211,238,.05);
+
       }
 
-      @media (max-width: 600px) {
+      #halo-audio-root .ha-settings-arrow {
 
-        #halo-audio-root {
-          right: 12px;
-          bottom: 75px;
-        }
+        transition: transform .25s ease;
 
-        .ha-panel {
-          width: 290px;
-          padding: 17px;
-        }
-
-        .ha-launcher {
-          padding: 11px 14px;
-          font-size: 11px;
-        }
       }
 
-      @media (prefers-reduced-motion: reduce) {
+      #halo-audio-root
+      .ha-settings-toggle[aria-expanded="true"]
+      .ha-settings-arrow {
 
-        .ha-waveform span {
-          animation: none !important;
-        }
+        transform: rotate(180deg);
 
-        .ha-launcher {
-          transition: none;
-        }
       }
 
-      
-      /* ==========================================
-         HALO RETRACTABLE AUDIO INTERFACE V1.1
-         ========================================== */
+      /* SEPARATE SETTINGS DRAWER */
 
-      #halo-audio-root {
-        right: 0;
-        bottom: 110px;
-      }
+      #halo-audio-root .ha-settings {
 
-      #halo-audio-root .ha-launcher {
+        display: grid;
 
-        position: relative;
+        grid-template-rows: 0fr;
 
-        min-height: 46px;
+        min-height: 0;
 
-        padding: 12px 17px 12px 44px;
+        opacity: 0;
 
-        border-radius: 12px 0 0 12px;
-        border-right: 0;
-
-        transform: translateX(calc(100% - 36px));
+        overflow: hidden;
 
         transition:
-          transform .4s cubic-bezier(.22,1,.36,1),
-          background .25s ease,
-          box-shadow .25s ease;
+          grid-template-rows .3s ease,
+          opacity .25s ease;
 
-        will-change: transform;
       }
 
-      /* Persistent edge handle */
+      #halo-audio-root .ha-settings.ha-expanded {
 
-      #halo-audio-root .ha-launcher::before {
+        grid-template-rows: 1fr;
 
-        content: "‹";
+        opacity: 1;
+
+      }
+
+      #halo-audio-root .ha-settings-inner {
+
+        min-height: 0;
+
+        overflow: auto;
+
+        scrollbar-width: thin;
+
+        scrollbar-color:
+          #284653
+          transparent;
+
+      }
+
+      #halo-audio-root .ha-settings-content {
+
+        margin-top: 14px;
+
+        padding-top: 14px;
+
+        border-top:
+          1px solid rgba(255,255,255,.08);
+
+      }
+
+      #halo-audio-root .ha-row {
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 12px;
+
+        margin-bottom: 10px;
+
+      }
+
+      #halo-audio-root .ha-label {
+
+        color: var(--ha-muted);
+
+        font-size: 12px;
+
+      }
+
+      #halo-audio-root .ha-volume-value {
+
+        color: var(--ha-cyan);
+
+        font-weight: 600;
+
+      }
+
+      #halo-audio-root .ha-volume {
+
+        display: block;
+
+        width: 100%;
+
+        margin: 0 0 17px;
+
+        accent-color: var(--ha-cyan);
+
+        cursor: pointer;
+
+      }
+
+      #halo-audio-root .ha-option {
+
+        display: flex;
+        align-items: center;
+
+        gap: 9px;
+
+        margin: 12px 0;
+
+        color: var(--ha-text);
+
+        cursor: pointer;
+
+      }
+
+      #halo-audio-root .ha-option input {
+
+        width: 15px;
+        height: 15px;
+
+        margin: 0;
+
+        accent-color: var(--ha-cyan);
+
+      }
+
+      #halo-audio-root .ha-message {
+
+        flex-shrink: 0;
+
+        color: var(--ha-muted);
+
+        font-size: 10px;
+
+        line-height: 1.5;
+
+        margin-top: 8px;
+
+      }
+
+      #halo-audio-root .ha-footer {
+
+        margin-top: 14px;
+
+        padding-top: 12px;
+
+        border-top:
+          1px solid rgba(255,255,255,.07);
+
+        text-align: center;
+
+        color: #8395a3;
+
+        font-size: 8px;
+
+        line-height: 1.8;
+
+        letter-spacing: .08em;
+
+      }
+
+      /* RETRACTABLE EDGE TAB */
+
+      #halo-audio-root .ha-edge-tab {
 
         position: absolute;
 
-        left: 0;
-        top: 0;
+        right: 0;
         bottom: 0;
-
-        width: 36px;
 
         display: flex;
         align-items: center;
         justify-content: center;
 
-        font-size: 27px;
-        font-weight: 400;
+        flex-direction: column;
 
-        color: inherit;
-      }
+        gap: 8px;
 
-      /* Reveal launcher */
+        width: 44px;
+        height: 78px;
 
-      #halo-audio-root .ha-launcher:hover,
-      #halo-audio-root .ha-launcher:focus-visible,
-      #halo-audio-root .ha-launcher[aria-expanded="true"] {
+        padding: 8px;
 
-        transform: translateX(0);
-      }
+        border: 1px solid var(--ha-border);
+        border-right: 0;
 
-      /* Open panel */
+        border-radius: 12px 0 0 12px;
 
-      #halo-audio-root .ha-panel {
+        background: #101624;
 
-        margin-right: 12px;
+        color: var(--ha-cyan);
 
-        animation: haloPanelSlideIn .35s ease both;
-      }
+        opacity: 0;
 
-      @keyframes haloPanelSlideIn {
+        visibility: hidden;
 
-        from {
-          opacity: 0;
-          transform: translateX(25px);
-        }
+        pointer-events: none;
 
-        to {
-          opacity: 1;
-          transform: translateX(0);
-        }
+        transition:
+          opacity .25s ease,
+          visibility .25s ease;
 
       }
 
-      /* Touch devices */
+      #halo-audio-root.ha-collapsed {
 
-      @media (hover: none) {
-
-        #halo-audio-root .ha-launcher {
-
-          min-height: 44px;
-
-          transform: translateX(calc(100% - 44px));
-
-          padding-left: 50px;
-        }
-
-        #halo-audio-root .ha-launcher::before {
-          width: 44px;
-        }
-
-        #halo-audio-root .ha-launcher[aria-expanded="true"] {
-          transform: translateX(0);
-        }
+        width: 44px;
 
       }
+
+      #halo-audio-root.ha-collapsed .ha-shell {
+
+        transform: translateX(100%);
+
+        opacity: 0;
+
+        pointer-events: none;
+
+      }
+
+      #halo-audio-root.ha-collapsed .ha-edge-tab {
+
+        opacity: 1;
+
+        visibility: visible;
+
+        pointer-events: auto;
+
+      }
+
+      #halo-audio-root .ha-edge-tab.ha-active {
+
+        color: var(--ha-green);
+
+        border-color: rgba(52,211,153,.5);
+
+      }
+
+      #halo-audio-root .ha-edge-tab:hover {
+
+        background: #172638;
+
+      }
+
+      /* MOBILE OPTIMIZATION */
 
       @media (max-width: 600px) {
 
         #halo-audio-root {
-          right: 0;
-          bottom: 90px;
+
+          bottom: calc(
+            75px + env(safe-area-inset-bottom, 0px)
+          );
+
+          width: 250px;
+
         }
 
-        #halo-audio-root .ha-panel {
+        #halo-audio-root .ha-shell {
 
-          width: 290px;
+          width: 250px;
 
-          max-width: calc(100vw - 24px);
+          padding: 12px;
 
-          max-height: calc(100dvh - 175px);
+        }
+
+        #halo-audio-root .ha-waveform {
+
+          gap: 2px;
+
+          height: 42px;
+
+        }
+
+        #halo-audio-root .ha-waveform span {
+
+          width: 2.5px;
+
+          flex-basis: 2.5px;
+
+        }
+
+        #halo-audio-root.ha-collapsed {
+
+          width: 44px;
+
         }
 
       }
 
-      /* Accessibility */
+      /* SHORT SCREENS */
+
+      @media (max-height: 500px) {
+
+        #halo-audio-root {
+
+          bottom: 15px;
+
+        }
+
+        #halo-audio-root .ha-shell {
+
+          max-height: calc(100vh - 95px);
+          max-height: calc(100dvh - 95px);
+
+          overflow-y: auto;
+
+        }
+
+      }
+
+      /* ACCESSIBILITY */
 
       @media (prefers-reduced-motion: reduce) {
 
-        #halo-audio-root .ha-launcher {
-          transition: none;
-        }
+        #halo-audio-root,
+        #halo-audio-root * {
 
-        #halo-audio-root .ha-panel {
-          animation: none;
+          animation: none !important;
+
+          transition: none !important;
+
         }
 
       }
@@ -471,15 +704,20 @@
       @media print {
 
         #halo-audio-root {
+
           display: none !important;
+
         }
+
       }
 
     `;
 
     document.head.appendChild(style);
 
-    /* INTERFACE MARKUP */
+    /* ==================================================
+       INTERFACE MARKUP
+       ================================================== */
 
     const root = document.createElement("div");
 
@@ -488,155 +726,237 @@
     root.innerHTML = `
 
       <section
-        class="ha-panel"
-        id="ha-panel"
-        aria-labelledby="ha-title"
-        hidden>
+        class="ha-shell"
+        id="ha-shell"
+        aria-labelledby="ha-title">
 
         <div class="ha-header">
 
           <div>
+
+            <p class="ha-brand">
+              HALOCYBERLIFE™ AUDIO
+            </p>
+
             <h2 class="ha-title" id="ha-title">
-              HALO AUDIO
+              Harmonic Sanctuary
             </h2>
 
-            <p class="ha-subtitle">
-              SONIC INTERFACE V1.0
-            </p>
           </div>
 
           <button
             type="button"
-            class="ha-close"
-            id="ha-close"
-            aria-label="Close audio controls">
-            &times;
+            class="ha-icon-button"
+            id="ha-collapse"
+            aria-label="Collapse audio to page edge"
+            title="Hide audio visualizer">
+
+            <svg viewBox="0 0 24 24"
+              aria-hidden="true">
+
+              <path d="m9 6 6 6-6 6"/>
+
+            </svg>
+
           </button>
 
         </div>
+
+        <!-- ALWAYS AVAILABLE COMPACT VISUALIZER -->
 
         <div
           class="ha-waveform"
           id="ha-waveform"
-          aria-hidden="true">
+          aria-hidden="true"
+          title="Decorative sound animation">
         </div>
 
-        <div class="ha-row">
+        <!-- MAIN AUDIO CONTROLS -->
 
-          <span class="ha-label">
-            Audio system
-          </span>
+        <div class="ha-controls">
 
           <button
             type="button"
-            class="ha-power"
-            id="ha-power"
-            aria-label="Enable website audio"
-            aria-pressed="false">
-            OFFLINE
+            class="ha-play"
+            id="ha-play"
+            aria-pressed="false"
+            aria-label="Enable website audio">
+
+            <svg viewBox="0 0 24 24"
+              aria-hidden="true"
+              id="ha-play-icon">
+
+              <path d="m8 5 12 7-12 7z"/>
+
+            </svg>
+
+            <span id="ha-play-text">
+              Play
+            </span>
+
+          </button>
+
+          <button
+            type="button"
+            class="ha-settings-toggle"
+            id="ha-settings-toggle"
+            aria-expanded="false"
+            aria-controls="ha-settings">
+
+            <svg viewBox="0 0 24 24"
+              aria-hidden="true">
+
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+              <circle cx="8" cy="7" r="2"
+                fill="#101624"/>
+              <circle cx="16" cy="12" r="2"
+                fill="#101624"/>
+              <circle cx="10" cy="17" r="2"
+                fill="#101624"/>
+
+            </svg>
+
+            Settings
+
+            <svg
+              class="ha-settings-arrow"
+              viewBox="0 0 24 24"
+              aria-hidden="true">
+
+              <path d="m6 9 6 6 6-6"/>
+
+            </svg>
+
           </button>
 
         </div>
 
-        <div class="ha-row">
+        <!-- INDEPENDENT COLLAPSIBLE SETTINGS -->
 
-          <label
-            class="ha-label"
-            for="ha-volume">
-            Master volume
-          </label>
+        <div
+          class="ha-settings"
+          id="ha-settings"
+          aria-hidden="true"
+          inert>
 
-          <span
-            class="ha-volume-value"
-            id="ha-volume-value">
-            25%
-          </span>
+          <div class="ha-settings-inner">
+
+            <div class="ha-settings-content">
+
+              <div class="ha-row">
+
+                <label
+                  class="ha-label"
+                  for="ha-volume">
+
+                  Master volume
+
+                </label>
+
+                <span
+                  class="ha-volume-value"
+                  id="ha-volume-value">
+
+                  25%
+
+                </span>
+
+              </div>
+
+              <input
+                type="range"
+                class="ha-volume"
+                id="ha-volume"
+                min="0"
+                max="100"
+                step="1"
+                value="25"/>
+
+              <label class="ha-option">
+
+                <input
+                  type="checkbox"
+                  id="ha-ambient"/>
+
+                Ambient atmosphere
+
+              </label>
+
+              <label class="ha-option">
+
+                <input
+                  type="checkbox"
+                  id="ha-navigation"/>
+
+                Navigation sounds
+
+              </label>
+
+              <label class="ha-option">
+
+                <input
+                  type="checkbox"
+                  id="ha-effects"/>
+
+                Interface effects
+
+              </label>
+
+              <div class="ha-footer">
+
+                HALOCYBERLIFE™<br/>
+                ORIGINAL PROCEDURAL MUSIC<br/>
+                ADAPTIVE SONIC INTERFACE V2.1
+
+              </div>
+
+            </div>
+
+          </div>
 
         </div>
-
-        <input
-          type="range"
-          class="ha-volume"
-          id="ha-volume"
-          min="0"
-          max="100"
-          step="1"
-          value="25" />
-
-        <hr class="ha-divider" />
-
-        <label class="ha-option">
-
-          <input
-            type="checkbox"
-            id="ha-ambient" />
-
-          Ambient atmosphere
-
-        </label>
-
-        <label class="ha-option">
-
-          <input
-            type="checkbox"
-            id="ha-navigation" />
-
-          Navigation sounds
-
-        </label>
-
-        <label class="ha-option">
-
-          <input
-            type="checkbox"
-            id="ha-effects" />
-
-          Interface effects
-
-        </label>
-
-        <hr class="ha-divider" />
 
         <div
           class="ha-message"
           id="ha-message"
           role="status"
           aria-live="polite">
-          Audio is optional and disabled by default.
-        </div>
 
-        <div class="ha-footer">
-          HALOCYBERLIFE™<br />
-          ORIGINAL PROCEDURAL SOUND SYNTHESIS
+          Press Play to enable sound.
+
         </div>
 
       </section>
 
+      <!-- PERSISTENT EDGE HANDLE -->
+
       <button
         type="button"
-        class="ha-launcher"
-        id="ha-launcher"
-        aria-label="Open audio controls"
-        aria-controls="ha-panel"
-        aria-expanded="false">
+        class="ha-edge-tab"
+        id="ha-edge-tab"
+        aria-label="Restore audio visualizer"
+        aria-controls="ha-shell"
+        aria-expanded="true"
+        title="Open Halo Audio"
+        tabindex="-1">
 
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.7"
-          stroke-linecap="round"
+        <svg viewBox="0 0 24 24"
+          aria-hidden="true">
+
+          <path d="m15 6-6 6 6 6"/>
+
+        </svg>
+
+        <svg viewBox="0 0 24 24"
           aria-hidden="true">
 
           <path d="M3 10v4
                    M7 6v12
                    M12 3v18
                    M17 6v12
-                   M21 10v4" />
+                   M21 10v4"/>
 
         </svg>
-
-        <span>HALO AUDIO</span>
 
       </button>
 
@@ -644,16 +964,39 @@
 
     document.body.appendChild(root);
 
-    /* CONTROL REFERENCES */
+    /* ==================================================
+       CONTROL REFERENCES
+       ================================================== */
 
-    const panel = root.querySelector("#ha-panel");
-    const launcher = root.querySelector("#ha-launcher");
-    const closeButton = root.querySelector("#ha-close");
-    const power = root.querySelector("#ha-power");
+    const shell =
+      root.querySelector("#ha-shell");
 
-    const waveform = root.querySelector("#ha-waveform");
+    const collapse =
+      root.querySelector("#ha-collapse");
 
-    const volume = root.querySelector("#ha-volume");
+    const edgeTab =
+      root.querySelector("#ha-edge-tab");
+
+    const waveform =
+      root.querySelector("#ha-waveform");
+
+    const play =
+      root.querySelector("#ha-play");
+
+    const playIcon =
+      root.querySelector("#ha-play-icon");
+
+    const playText =
+      root.querySelector("#ha-play-text");
+
+    const settings =
+      root.querySelector("#ha-settings");
+
+    const settingsToggle =
+      root.querySelector("#ha-settings-toggle");
+
+    const volume =
+      root.querySelector("#ha-volume");
 
     const volumeValue =
       root.querySelector("#ha-volume-value");
@@ -670,17 +1013,23 @@
     const message =
       root.querySelector("#ha-message");
 
-    /* DECORATIVE WAVEFORM */
+    let collapsed = false;
+    let settingsOpen = false;
+    let starting = false;
+
+    /* ==================================================
+       DECORATIVE WAVEFORM
+       ================================================== */
 
     for (let i = 0; i < 40; i++) {
 
       const bar = document.createElement("span");
 
       const height =
-        8 + Math.abs(
+        6 + Math.abs(
           Math.sin(i * 0.37) *
           Math.cos(i * 0.11)
-        ) * 43;
+        ) * 40;
 
       bar.style.setProperty(
         "--ha-height",
@@ -689,54 +1038,67 @@
 
       bar.style.setProperty(
         "--ha-speed",
-        (0.7 + (i % 7) * 0.12) + "s"
+        (0.8 + (i % 7) * 0.14) + "s"
       );
 
       bar.style.setProperty(
         "--ha-delay",
-        -(i * 0.08) + "s"
+        -(i * 0.09) + "s"
       );
 
       waveform.appendChild(bar);
 
     }
 
-    /* SYNCHRONIZE WITH AUDIO ENGINE */
+    /* ==================================================
+       SYNCHRONIZE AUDIO STATE
+       ================================================== */
 
     function updateInterface() {
 
       const state = audio.getState();
 
-      power.textContent =
-        state.enabled ? "ONLINE" : "OFFLINE";
+      playText.textContent =
+        state.enabled ? "Stop" : "Play";
 
-      power.setAttribute(
+      play.setAttribute(
         "aria-pressed",
         String(state.enabled)
       );
 
-      power.setAttribute(
+      play.setAttribute(
         "aria-label",
         state.enabled
           ? "Disable website audio"
           : "Enable website audio"
       );
 
-      power.classList.toggle(
+      play.classList.toggle(
         "ha-active",
         state.enabled
       );
 
-      launcher.classList.toggle(
+      edgeTab.classList.toggle(
         "ha-active",
         state.enabled
       );
+
+      playIcon.innerHTML = state.enabled
+
+        ? '<rect x="6" y="6" width="12" height="12" rx="1"/>'
+
+        : '<path d="m8 5 12 7-12 7z"/>';
 
       waveform.classList.toggle(
+
         "ha-playing",
+
         state.enabled &&
+        state.ambientEnabled &&
         state.volume > 0 &&
+        !collapsed &&
         !document.hidden
+
       );
 
       volume.value =
@@ -745,7 +1107,8 @@
       volumeValue.textContent =
         volume.value + "%";
 
-      ambient.checked = state.ambientEnabled;
+      ambient.checked =
+        state.ambientEnabled;
 
       navigation.checked =
         state.navigationEnabled;
@@ -755,161 +1118,293 @@
 
     }
 
-    /* OPEN AND CLOSE PANEL */
+    /* ==================================================
+       INDEPENDENT SETTINGS DRAWER
+       ================================================== */
 
-    function setPanelOpen(open, restoreFocus = false) {
+    function setSettingsOpen(open) {
 
-      panel.hidden = !open;
+      settingsOpen = open;
 
-      launcher.setAttribute(
+      settings.classList.toggle(
+        "ha-expanded",
+        open
+      );
+
+      settingsToggle.setAttribute(
         "aria-expanded",
         String(open)
       );
 
-      launcher.setAttribute(
-        "aria-label",
-        open
-          ? "Close audio controls"
-          : "Open audio controls"
+      settings.setAttribute(
+        "aria-hidden",
+        String(!open)
       );
 
-      if (open) {
-        power.focus();
-      } else if (restoreFocus) {
-        launcher.focus();
-      }
+      settings.inert = !open;
 
     }
 
-    launcher.addEventListener("click", function () {
+    settingsToggle.addEventListener(
+      "click",
+      function () {
 
-      setPanelOpen(panel.hidden);
+        setSettingsOpen(!settingsOpen);
 
-    });
+      }
+    );
 
-    closeButton.addEventListener("click", function () {
+    /* ==================================================
+       COLLAPSE / RESTORE VISUALIZER
 
-      setPanelOpen(false, true);
+       Does not interrupt music.
+       ================================================== */
 
-    });
+    function setCollapsed(value, restoreFocus = true) {
 
-    root.addEventListener("keydown", function (event) {
+      collapsed = value;
 
-      if (event.key === "Escape") {
-        setPanelOpen(false, true);
+      if (collapsed) {
+
+        setSettingsOpen(false);
+
       }
 
-    });
+      root.classList.toggle(
+        "ha-collapsed",
+        collapsed
+      );
 
-    /* AUDIO POWER */
+      edgeTab.tabIndex =
+        collapsed ? 0 : -1;
 
-    power.addEventListener("click", async function () {
+      edgeTab.setAttribute(
+        "aria-expanded",
+        String(!collapsed)
+      );
 
-      if (audio.getState().enabled) {
+      shell.inert = collapsed;
 
-        audio.disable();
+      shell.setAttribute(
+        "aria-hidden",
+        String(collapsed)
+      );
 
-        message.textContent =
-          "Audio system disabled.";
+      updateInterface();
 
-      } else {
+      if (restoreFocus) {
 
-        power.disabled = true;
+        if (collapsed) {
 
-        message.textContent =
-          "Initializing audio system...";
+          edgeTab.focus({
+            preventScroll: true
+          });
 
-        try {
+        } else {
 
-          const success = await audio.enable();
-
-          message.textContent = success
-            ? "Original HaloCyberLife audio enabled."
-            : "Audio could not start in this browser.";
-
-        } catch (error) {
-
-          message.textContent =
-            "Audio initialization unavailable.";
-
-        } finally {
-
-          power.disabled = false;
+          collapse.focus({
+            preventScroll: true
+          });
 
         }
 
       }
 
-      updateInterface();
+    }
 
-    });
+    collapse.addEventListener(
+      "click",
+      function () {
 
-    /* VOLUME AND SOUND LAYERS */
-
-    volume.addEventListener("input", function () {
-
-      audio.setVolume(Number(volume.value) / 100);
-
-      updateInterface();
-
-    });
-
-    ambient.addEventListener("change", function () {
-
-      audio.setAmbient(ambient.checked);
-
-      updateInterface();
-
-    });
-
-    navigation.addEventListener("change", function () {
-
-      audio.setNavigation(navigation.checked);
-
-      updateInterface();
-
-    });
-
-    effects.addEventListener("change", function () {
-
-      audio.setInteraction(effects.checked);
-
-      if (effects.checked) {
-        audio.confirmation();
-      }
-
-      updateInterface();
-
-    });
-
-    /* WEBSITE INTERACTION SOUNDS */
-
-    document.addEventListener("click", function (event) {
-
-      if (!audio.getState().enabled) return;
-
-      if (!(event.target instanceof Element)) return;
-
-      if (root.contains(event.target)) return;
-
-      const link = event.target.closest("a[href]");
-
-      if (link) {
-
-        audio.navigation();
-        return;
+        setCollapsed(true);
 
       }
+    );
 
-      const button = event.target.closest("button");
+    edgeTab.addEventListener(
+      "click",
+      function () {
 
-      if (button && !button.disabled) {
-
-        audio.interaction();
+        setCollapsed(false);
 
       }
+    );
 
-    });
+    /* ESCAPE KEY SUPPORT */
+
+    root.addEventListener(
+      "keydown",
+      function (event) {
+
+        if (event.key !== "Escape") return;
+
+        if (settingsOpen) {
+
+          setSettingsOpen(false);
+
+          settingsToggle.focus();
+
+        } else if (!collapsed) {
+
+          setCollapsed(true);
+
+        }
+
+      }
+    );
+
+    /* ==================================================
+       AUDIO ACTIVATION
+       ================================================== */
+
+    play.addEventListener(
+      "click",
+      async function () {
+
+        if (starting) return;
+
+        if (audio.getState().enabled) {
+
+          audio.disable();
+
+          message.textContent =
+            "Audio disabled.";
+
+        } else {
+
+          starting = true;
+
+          play.disabled = true;
+
+          message.textContent =
+            "Starting Harmonic Sanctuary...";
+
+          try {
+
+            const success = await audio.enable();
+
+            message.textContent = success
+
+              ? "Harmonic Sanctuary · Audio enabled"
+
+              : "Audio could not start.";
+
+          } catch (error) {
+
+            message.textContent =
+              "Audio unavailable in this browser.";
+
+          } finally {
+
+            starting = false;
+
+            play.disabled = false;
+
+          }
+
+        }
+
+        updateInterface();
+
+      }
+    );
+
+    /* ==================================================
+       VOLUME AND SOUND OPTIONS
+       ================================================== */
+
+    volume.addEventListener(
+      "input",
+      function () {
+
+        audio.setVolume(
+          Number(volume.value) / 100
+        );
+
+        updateInterface();
+
+      }
+    );
+
+    ambient.addEventListener(
+      "change",
+      function () {
+
+        audio.setAmbient(ambient.checked);
+
+        updateInterface();
+
+      }
+    );
+
+    navigation.addEventListener(
+      "change",
+      function () {
+
+        audio.setNavigation(navigation.checked);
+
+        updateInterface();
+
+      }
+    );
+
+    effects.addEventListener(
+      "change",
+      function () {
+
+        audio.setInteraction(effects.checked);
+
+        if (effects.checked) {
+
+          audio.confirmation();
+
+        }
+
+        updateInterface();
+
+      }
+    );
+
+    /* ==================================================
+       WEBSITE INTERACTION SOUNDS
+       ================================================== */
+
+    document.addEventListener(
+      "click",
+      function (event) {
+
+        if (!audio.getState().enabled) return;
+
+        if (!(event.target instanceof Element)) return;
+
+        if (root.contains(event.target)) return;
+
+        const link =
+          event.target.closest("a[href]");
+
+        if (link) {
+
+          audio.navigation();
+
+          return;
+
+        }
+
+        const button =
+          event.target.closest("button");
+
+        if (button && !button.disabled) {
+
+          audio.interaction();
+
+        }
+
+      }
+    );
+
+    /* ==================================================
+       PAGE VISIBILITY OPTIMIZATION
+       ================================================== */
 
     document.addEventListener(
       "visibilitychange",
@@ -921,18 +1416,34 @@
       updateInterface
     );
 
+    /* ==================================================
+       DEFAULT WEBSITE PRESENTATION
+
+       Visualizer: Visible
+       Settings: Collapsed
+       Sound: Visitor controlled
+       ================================================== */
+
+    setSettingsOpen(false);
+
+    setCollapsed(false, false);
+
     updateInterface();
 
   }
 
-  /* START AFTER DOCUMENT IS READY */
+  /* INITIALIZATION */
 
   if (document.readyState === "loading") {
 
     document.addEventListener(
+
       "DOMContentLoaded",
+
       initializeAudioInterface,
+
       { once: true }
+
     );
 
   } else {
